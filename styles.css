@@ -296,6 +296,7 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .hscore, .detail-hero .hscore { font-size: 34px; }
   .hcenter { padding: 6px 8px; }
   .days button { min-width: 0; padding: 0 4px; }
+  .days button .d { font-size: 17px; white-space: nowrap; }
   .seg button { padding: 0 9px; }
   .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news-item { padding: 12px; gap: 10px; flex-wrap: wrap; }
