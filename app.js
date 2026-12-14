@@ -60,6 +60,16 @@
 
   var STANDINGS_KEYS = ['nba', 'gl', 'wnba'];
 
+  // Palabras para mostrar las noticias de cada liga que todavía no tiene resultados conectados.
+  var KEYWORDS = {
+    ln: ['Liga Nacional'], la: ['Liga Argentina'], fed: ['Liga Federal'], ldd: ['Liga de Desarrollo'], lfa: ['Liga Femenina'],
+    bcl: ['BCL Americas', 'BCL Américas', 'Champions League Americas'], lsb: ['Sudamericana'], lub: ['Liga Uruguaya', 'LUB'],
+    chi: ['Chile'], nbb: ['NBB'], mex: ['LNBP'], bsn: ['BSN'], eur: ['Euroliga', 'EuroLeague'], ecup: ['EuroCup', 'Eurocopa'],
+    bcle: ['Champions League'], acb: ['ACB', 'Liga Endesa'], ita: ['Serie A', 'Lega'], tur: ['Turquía'], gre: ['Grecia'],
+    fra: ['Francia'], ger: ['Alemania'], aba: ['ABA'], ltu: ['Lituania'], elw: ['Euroliga femenina', 'EuroLeague Women'],
+    lfe: ['Liga Femenina Endesa'], cba: ['CBA', 'China'], nbl: ['NBL', 'Australia'], jpn: ['B.League', 'Japón'], fiba: ['FIBA', 'Selección', 'AmeriCup', 'Eliminatorias']
+  };
+
   var state = {
     view: 'scores',     // scores | news
     offset: 0,          // días desde hoy (Argentina)
@@ -436,7 +446,16 @@
     var keys = state.league === 'all' ? LIVE_KEYS : [state.league];
     var L0 = LEAGUES[state.league];
     if (L0 && !L0.live) {
-      $('games').innerHTML = '<div class="card soon-card"><h2>' + esc(L0.name) + '</h2><p>' + esc(L0.note || 'Estamos sumando los resultados de esta liga. Muy pronto vas a ver acá sus partidos en vivo, el historial de la temporada y la tabla de posiciones.') + '</p></div>';
+      var kw = KEYWORDS[state.league] || [];
+      var related = ((state.news && state.news.items) || []).filter(function (i) {
+        var t = i.title.toLowerCase();
+        return kw.some(function (k) { return t.indexOf(k.toLowerCase()) >= 0; });
+      }).slice(0, 8);
+      $('games').innerHTML = '<div class="card soon-card"><h2>' + esc(L0.name) + '</h2><p>' + esc(L0.note || 'Estamos sumando los resultados de esta liga. Muy pronto vas a ver acá sus partidos en vivo, el historial de la temporada y la tabla de posiciones.') + '</p></div>' +
+        '<div class="card"><div class="ghead"><h2>Noticias de ' + esc(L0.name) + '</h2></div>' +
+        (related.length ? related.map(function (i) {
+          return '<a class="news-item" href="' + esc(i.url) + '" target="_blank" rel="noopener"><span><b>' + esc(i.title) + '</b><small>' + esc(i.source || 'Fuente') + ' · ' + esc(ago(i.date)) + '</small></span>' + EXT + '</a>';
+        }).join('') : '<div class="empty">Por ahora no hay noticias recientes de esta liga.</div>') + '</div>';
       return;
     }
     var html = '';

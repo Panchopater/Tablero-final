@@ -5,7 +5,9 @@ import { writeFile, readFile, mkdir } from 'node:fs/promises';
 
 const FEEDS = [
   { tag: 'Argentina', q: '"Liga Nacional" básquet' },
-  { tag: 'Argentina', q: '"Liga Argentina" básquet OR "Liga Federal" básquet OR "Liga Femenina" básquet' },
+  { tag: 'Argentina', q: '"Liga Argentina" básquet OR "Liga Federal" básquet OR "Liga Femenina" básquet OR "Liga de Desarrollo" básquet' },
+  { tag: 'Sudamérica', q: '"Liga Uruguaya" básquet OR "Liga Nacional" básquetbol Chile OR NBB basquete' },
+  { tag: 'Selecciones', q: 'FIBA selección básquet OR AmeriCup OR "Eliminatorias" básquet' },
   { tag: 'NBA', q: 'NBA básquet' },
   { tag: 'Europa', q: 'Euroliga OR "Liga Endesa" básquet' },
   { tag: 'Sudamérica', q: '"BCL Americas" OR "Liga Sudamericana" básquet OR "Liga Uruguaya de Básquetbol"' },
