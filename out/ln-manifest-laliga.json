@@ -1,0 +1,28 @@
+{
+  "name": "Liga Nacional de Básquetbol",
+  "short_name": "Liga Nacional de Básquetbol",
+  "icons": [
+    {
+      "src": "/imgs/laliga/icono-128x128.png?v=2",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/imgs/laliga/apple-icono-web.png?v=2",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/imgs/laliga/ms-icono-144x144.png?v=2",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/imgs/laliga/chrome-icono-web-192x192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/laliga/",
+  "display": "standalone"
+}
