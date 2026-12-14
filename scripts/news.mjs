@@ -1,0 +1,60 @@
+// Junta titulares de básquet desde Google Noticias (RSS) y los guarda en data/news.json.
+// Solo se guarda el titular, el medio, la fecha y el link: la nota se lee en el sitio del medio.
+// Lo corre GitHub Actions cada 30 minutos (.github/workflows/news.yml). Node 18+ sin dependencias.
+import { writeFile, readFile, mkdir } from 'node:fs/promises';
+
+const FEEDS = [
+  { tag: 'Argentina', q: '"Liga Nacional" básquet' },
+  { tag: 'Argentina', q: '"Liga Argentina" básquet OR "Liga Federal" básquet OR "Liga Femenina" básquet' },
+  { tag: 'NBA', q: 'NBA básquet' },
+  { tag: 'Europa', q: 'Euroliga OR "Liga Endesa" básquet' },
+  { tag: 'Sudamérica', q: '"BCL Americas" OR "Liga Sudamericana" básquet OR "Liga Uruguaya de Básquetbol"' },
+  { tag: 'Femenino', q: 'WNBA OR "básquet femenino"' }
+];
+const MAX_AGE_H = 72;
+const MAX_ITEMS = 80;
+
+const decode = (s) => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
+  .trim();
+const pick = (xml, tag) => { const m = new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)</' + tag + '>').exec(xml); return m ? decode(m[1]) : ''; };
+
+async function fetchFeed({ tag, q }) {
+  const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=es-419&gl=AR&ceid=AR:es-419';
+  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (TableroFinal news bot)' } });
+  if (!res.ok) throw new Error(tag + ': HTTP ' + res.status);
+  const xml = await res.text();
+  const items = xml.split('<item>').slice(1).map((chunk) => {
+    const source = pick(chunk, 'source');
+    let title = pick(chunk, 'title');
+    if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    return { tag, title, source, url: pick(chunk, 'link'), date: new Date(pick(chunk, 'pubDate')).toISOString() };
+  });
+  return items.filter((i) => i.title && i.url && i.date);
+}
+
+const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+let items = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+results.forEach((r) => { if (r.status === 'rejected') console.warn(String(r.reason)); });
+
+const cutoff = Date.now() - MAX_AGE_H * 3600 * 1000;
+const seen = new Set();
+items = items
+  .filter((i) => Date.parse(i.date) >= cutoff)
+  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  .filter((i) => { const k = i.title.toLowerCase().replace(/\W+/g, ' ').slice(0, 80); if (seen.has(k)) return false; seen.add(k); return true; })
+  .slice(0, MAX_ITEMS);
+
+if (!items.length) {
+  console.warn('Sin titulares nuevos; se deja el archivo anterior.');
+  process.exit(0);
+}
+
+await mkdir('data', { recursive: true });
+let prev = '';
+try { prev = JSON.stringify(JSON.parse(await readFile('data/news.json', 'utf8')).items); } catch {}
+if (prev === JSON.stringify(items)) { console.log('Sin cambios.'); process.exit(0); }
+await writeFile('data/news.json', JSON.stringify({ updated: new Date().toISOString(), items }, null, 1) + '\n');
+console.log('Guardados ' + items.length + ' titulares.');
