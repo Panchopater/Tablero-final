@@ -3,16 +3,21 @@
 // Lo corre GitHub Actions cada 30 minutos (.github/workflows/news.yml). Node 18+ sin dependencias.
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 
+// must: el titular tiene que cumplirlo. not: si lo cumple, se descarta.
+const OTHER_COUNTRIES = /per[uú]|huancayo|lima\b|paraguay|bolivia|ecuador|colombia|venezuela|m[eé]xico|chile|espa[ñn]a/i;
 const FEEDS = [
-  { tag: 'Argentina', q: '"Liga Nacional" básquet' },
-  { tag: 'Argentina', q: '"Liga Argentina" básquet OR "Liga Federal" básquet OR "Liga Femenina" básquet OR "Liga de Desarrollo" básquet' },
+  { tag: 'Argentina', q: '"Liga Nacional" básquet Argentina', must: /liga nacional|ln\b/i, not: OTHER_COUNTRIES },
+  { tag: 'Argentina', q: '"Liga Argentina" básquet OR "Liga Federal" básquet OR "Liga Femenina" básquet OR "Liga de Desarrollo" básquet', not: OTHER_COUNTRIES },
   { tag: 'Sudamérica', q: '"Liga Uruguaya" básquet OR "Liga Nacional" básquetbol Chile OR NBB basquete' },
-  { tag: 'Selecciones', q: 'FIBA selección básquet OR AmeriCup OR "Eliminatorias" básquet' },
-  { tag: 'NBA', q: 'NBA básquet' },
+  { tag: 'Selecciones', q: 'FIBA selección básquet OR AmeriCup OR "Eliminatorias" básquet', must: /fiba|selecci[oó]n|americup|eliminatoria|mundial/i },
+  { tag: 'NBA', q: 'NBA básquet', must: /nba|\b(lakers|celtics|warriors|knicks|bulls|heat|spurs|nuggets|thunder|mavericks|bucks|pistons|rockets|suns|cavaliers|76ers|magic|hawks|nets|raptors|hornets|wizards|pacers|grizzlies|pelicans|jazz|timberwolves|kings|clippers|blazers)\b/i },
   { tag: 'Europa', q: 'Euroliga OR "Liga Endesa" básquet' },
   { tag: 'Sudamérica', q: '"BCL Americas" OR "Liga Sudamericana" básquet OR "Liga Uruguaya de Básquetbol"' },
-  { tag: 'Femenino', q: 'WNBA OR "básquet femenino"' }
+  { tag: 'Femenino', q: 'WNBA OR "básquet femenino" OR "Liga Femenina de Básquet"', must: /wnba|femenin|mujeres|liga femenina/i }
 ];
+// Fuera de tema o de apuestas, en cualquier sección.
+const BLOCK = /pron[oó]stico|apuesta|cuota|betting|casino|golf|f[uú]tbol|tenis|predicci[oó]n/i;
+const BLOCK_SOURCES = /sportytrader|bet|apuesta|casino/i;
 const MAX_AGE_H = 72;
 const MAX_ITEMS = 80;
 
@@ -23,7 +28,7 @@ const decode = (s) => s
   .trim();
 const pick = (xml, tag) => { const m = new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)</' + tag + '>').exec(xml); return m ? decode(m[1]) : ''; };
 
-async function fetchFeed({ tag, q }) {
+async function fetchFeed({ tag, q, must, not }) {
   const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=es-419&gl=AR&ceid=AR:es-419';
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (TableroFinal news bot)' } });
   if (!res.ok) throw new Error(tag + ': HTTP ' + res.status);
@@ -34,7 +39,9 @@ async function fetchFeed({ tag, q }) {
     if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
     return { tag, title, source, url: pick(chunk, 'link'), date: new Date(pick(chunk, 'pubDate')).toISOString() };
   });
-  return items.filter((i) => i.title && i.url && i.date);
+  return items.filter((i) => i.title && i.url && i.date &&
+    !BLOCK.test(i.title) && !BLOCK_SOURCES.test(i.source) &&
+    (!must || must.test(i.title)) && (!not || !not.test(i.title)));
 }
 
 const results = await Promise.allSettled(FEEDS.map(fetchFeed));
