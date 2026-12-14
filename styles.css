@@ -140,6 +140,7 @@ h2 { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 800; 
 .inj-title { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 0 2px; }
 
 /* Groups and rows */
+#games { display: flex; flex-direction: column; gap: 16px; }
 .group { overflow: hidden; }
 .ghead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; background: var(--card-2); }
 .ghead h2 { font-size: 24px; }
