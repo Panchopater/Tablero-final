@@ -4,7 +4,7 @@
 import { writeFile, readFile, mkdir, readdir } from 'node:fs/promises';
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (TableroFinal; resultados de básquet)' };
-const MAX_PER_RUN = 45;          // fichas nuevas por corrida, para no cargar el sitio de la liga
+const MAX_PER_RUN = 120;         // fichas nuevas por corrida, para no cargar el sitio de la liga
 const PAUSE_MS = 800;
 
 const ent = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
