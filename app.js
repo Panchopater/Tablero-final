@@ -15,12 +15,12 @@
     ncaa:   { name: 'NCAA', abbr: 'NC', sub: 'Estados Unidos · universitario', color: '#B794F6', live: true, path: 'mens-college-basketball', period: 'T', reg: 2, extra: '&groups=50&limit=300' },
     wnba:   { name: 'WNBA', abbr: 'W', sub: 'Estados Unidos · femenino', color: '#FF9ECF', live: true, path: 'wnba', period: 'C', reg: 4 },
     ncaaw:  { name: 'NCAA femenina', abbr: 'NCW', sub: 'Estados Unidos · universitario femenino', color: '#E3A8FF', live: true, path: 'womens-college-basketball', period: 'C', reg: 4, extra: '&groups=50&limit=300' },
-    ln:     { name: 'Liga Nacional', abbr: 'LN', sub: 'Argentina', color: '#4FB3FF' },
-    la:     { name: 'Liga Argentina', abbr: 'LA', sub: 'Argentina · 2ª división', color: '#39D0C0' },
+    ln:     { name: 'Liga Nacional', abbr: 'LN', sub: 'Argentina · 1ª división', color: '#4FB3FF', adc: true, period: 'C', reg: 4 },
+    la:     { name: 'Liga Argentina', abbr: 'LA', sub: 'Argentina · 2ª división', color: '#39D0C0', adc: true, period: 'C', reg: 4 },
     fed:    { name: 'Liga Federal', abbr: 'LF', sub: 'Argentina · 3ª división', color: '#9BD54B', off: '2027',
               note: 'La Liga Federal se juega durante el año calendario: la edición 2026 ya terminó y la 2027 todavía no arrancó. Cuando empiece, acá vas a ver sus partidos, resultados y tablas.' },
-    ldd:    { name: 'Liga de Desarrollo', abbr: 'LDD', sub: 'Argentina · sub 21', color: '#8FD6FF' },
-    lfa:    { name: 'Liga Femenina', abbr: 'LFB', sub: 'Argentina · femenino', color: '#FFB3D9' },
+    ldd:    { name: 'Liga de Desarrollo', abbr: 'LDD', sub: 'Argentina · sub 21', color: '#8FD6FF', adc: true, period: 'C', reg: 4 },
+    lfa:    { name: 'Liga Femenina', abbr: 'LFB', sub: 'Argentina · femenino', color: '#FFB3D9', adc: true, period: 'C', reg: 4 },
     bcl:    { name: 'BCL Américas', abbr: 'BCL', sub: 'FIBA Américas', color: '#F5C542' },
     lsb:    { name: 'Liga Sudamericana', abbr: 'LSB', sub: 'FIBA Américas', color: '#E8B04A' },
     lub:    { name: 'Liga Uruguaya', abbr: 'LUB', sub: 'Uruguay', color: '#7CC4F2' },
@@ -56,9 +56,12 @@
     ['Selecciones', ['fiba']]
   ];
   var CHIP_ORDER = ['ln', 'la', 'lfa', 'ldd', 'fed', 'nba', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
-  var LIVE_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
+  var ESPN_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
+  var ADC_KEYS = ['ln', 'la', 'lfa', 'ldd'];
+  var LIVE_KEYS = ADC_KEYS.concat(ESPN_KEYS);   // ligas con datos conectados, en el orden en que se muestran
+  ADC_KEYS.forEach(function (k) { LEAGUES[k].live = true; });
 
-  var STANDINGS_KEYS = ['nba', 'gl', 'wnba'];
+  var STANDINGS_KEYS = ['ln', 'la', 'lfa', 'ldd', 'nba', 'gl', 'wnba'];
 
   // Palabras para mostrar las noticias de cada liga que todavía no tiene resultados conectados.
   var KEYWORDS = {
@@ -75,7 +78,8 @@
     offset: 0,          // días desde hoy (Argentina)
     league: 'all',
     filter: 'all',      // all | live | next | fin
-    stLeague: 'nba',    // liga de la tabla
+    stLeague: 'ln',     // liga de la tabla
+    arg: null,          // data/argentina.json
     conf: 0,            // grupo dentro de la tabla
     open: {},           // partidos con bajas desplegadas
     showAll: {},        // ligas con todos los partidos visibles
@@ -207,10 +211,45 @@
     };
   }
 
+  // ---------- ligas argentinas (data/argentina.json, lo arma GitHub Actions) ----------
+  var ARG_COLORS = ['#1F4E8C', '#8C1F2B', '#1F6B45', '#6B3FA0', '#B8572A', '#2A6F7F', '#7A5C12', '#3D3D8F', '#8C2F6B', '#2F5D2A'];
+  function argTeam(name, score, other) {
+    var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    var w = name.replace(/\(.*?\)/g, '').trim().split(/\s+/);
+    var abbr = (w.length > 1 ? w[0][0] + w[1][0] + (w[2] ? w[2][0] : (w[1][1] || '')) : w[0].slice(0, 3)).toUpperCase();
+    return { name: name, full: name, abbr: abbr, color: ARG_COLORS[h % ARG_COLORS.length].slice(1), score: score, record: '', home: false };
+  }
+  function argGames(key, dateStr) {
+    var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
+    if (!lg) return [];
+    var now = Date.now();
+    return lg.games.filter(function (x) { return x.date === dateStr; }).map(function (x, i) {
+      var start = x.time ? Date.parse(x.date + 'T' + x.time + ':00-03:00') : null;
+      var st, label, cls;
+      if (x.hs != null) { st = 'post'; cls = 'fin'; label = 'Final'; }
+      else if (start && now >= start && now < start + 3 * 3600000) { st = 'in'; cls = 'live'; label = 'En juego'; }
+      else { st = 'pre'; cls = 'pre'; label = x.time || 'A conf.'; }
+      var home = argTeam(x.home, x.hs), away = argTeam(x.away, x.as);
+      home.home = true;
+      return { id: key + x.date + i, key: key, date: start ? new Date(start).toISOString() : x.date, state: st, cls: cls, label: label,
+        home: home, away: away, venue: x.venue, ext: x.url };
+    });
+  }
+  function loadArg() {
+    return getJSON('data/argentina.json?t=' + Math.floor(Date.now() / 120000)).then(function (j) { state.arg = j; })
+      .catch(function () { state.arg = state.arg || { leagues: {} }; });
+  }
+  function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+
   function loadDay() {
     var token = ++loadToken;
     var d = ymd(dayDate(state.offset));
-    var jobs = LIVE_KEYS.map(function (key) {
+    var argJob = loadArg().then(function () {
+      if (token !== loadToken) return;
+      var ds = ymdDash(dayDate(state.offset));
+      ADC_KEYS.forEach(function (k) { state.games[k] = argGames(k, ds); });
+    });
+    var jobs = [argJob].concat(ESPN_KEYS.map(function (key) {
       var L = LEAGUES[key];
       return getJSON(ESPN + L.path + '/scoreboard?dates=' + d + (L.extra || ''))
         .then(function (j) {
@@ -224,7 +263,7 @@
           state.errors[key] = true;
           if (!state.games[key]) state.games[key] = [];
         });
-    });
+    }));
     return Promise.all(jobs).then(function () {
       if (token !== loadToken) return;
       renderAll();
@@ -401,8 +440,12 @@
       '<div class="gright">' + (inj.length ? '<button class="inj-btn" type="button" data-inj="' + g.id + '" aria-expanded="' + open + '">' +
         '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF8A45" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>' +
         (open ? 'Ocultar' : inj.length + (inj.length === 1 ? ' baja' : ' bajas')) + '</button>' : '') +
-        '<a class="ficha-btn" href="#partido/' + g.key + '/' + encodeURIComponent(g.eid) + '">' + (g.state === 'pre' ? 'Previa' : 'Ficha') +
-        '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></a></div></div>';
+        (g.ext
+          ? (g.state === 'pre' ? '' : '<a class="ficha-btn" href="' + esc(g.ext) + '" target="_blank" rel="noopener" title="Estadísticas en el sitio oficial de la liga">Ficha' +
+            '<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>')
+          : '<a class="ficha-btn" href="#partido/' + g.key + '/' + encodeURIComponent(g.eid) + '">' + (g.state === 'pre' ? 'Previa' : 'Ficha') +
+            '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></a>') +
+        '</div></div>';
     if (open && inj.length) {
       html += '<div class="inj-panel">' + inj.map(injRowHTML).join('') + '<div class="src">Fuente: partes de lesiones publicados por ESPN</div></div>';
     }
@@ -477,7 +520,7 @@
         return;
       }
       var limit = (k === 'ncaa' || k === 'ncaaw') && !state.showAll[k] && !state.q ? 10 : list.length;
-      html += '<div class="card group"><div class="ghead"><span class="lg-badge" style="background:' + L.color + '">' + esc(L.abbr) + '</span><h2>' + esc(L.name) + '</h2><span class="gsub">' + esc(L.sub) + ' · ' + list.length + (list.length === 1 ? ' partido' : ' partidos') + '</span><span class="tag">En vivo</span></div>' +
+      html += '<div class="card group"><div class="ghead"><span class="lg-badge" style="background:' + L.color + '">' + esc(L.abbr) + '</span><h2>' + esc(L.name) + '</h2><span class="gsub">' + esc(L.sub) + ' · ' + list.length + (list.length === 1 ? ' partido' : ' partidos') + '</span><span class="tag">' + (L.adc ? 'Oficial' : 'En vivo') + '</span></div>' +
         list.slice(0, limit).map(gameHTML).join('') +
         (limit < list.length ? '<button class="more" type="button" data-more="' + k + '">Ver los ' + list.length + ' partidos</button>' : '') + '</div>';
     });
@@ -493,15 +536,23 @@
       return '<button type="button" data-st="' + k + '" aria-pressed="' + (state.stLeague === k) + '">' + esc(LEAGUES[k].name) + '</button>';
     }).join('');
     var isNba = state.stLeague === 'nba';
+    var isAdc = !!LEAGUES[state.stLeague].adc;
     $('stLegend').style.display = isNba ? '' : 'none';
     var confs = state.standings[state.stLeague];
+    if (isAdc) {
+      var lg = state.arg && state.arg.leagues && state.arg.leagues[state.stLeague];
+      confs = !state.arg ? null : !lg ? [] : (lg.tables || []).map(function (t) {
+        return { name: t.name.replace(/^SERIE REGULAR · /i, '').replace(/^SERIE REGULAR$/i, 'Fase regular').toLowerCase().replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }),
+          rows: t.rows.map(function (r) { return { team: r.team, w: r.pg, l: r.pp, pct: r.pct, gb: r.pts }; }) };
+      });
+    }
     if (!confs) { $('standings').innerHTML = '<p class="muted">Cargando…</p>'; $('confTabs').innerHTML = ''; return; }
     if (!confs.length) { $('standings').innerHTML = '<p class="muted">No pudimos cargar la tabla.</p>'; $('confTabs').innerHTML = ''; return; }
     $('confTabs').innerHTML = confs.length > 1 ? confs.map(function (c, i) {
       return '<button type="button" data-conf="' + i + '" aria-pressed="' + (state.conf === i) + '">' + esc(c.name) + '</button>';
     }).join('') : '';
     var c = confs[state.conf] || confs[0];
-    $('standings').innerHTML = '<table class="t"><thead><tr><th scope="col" class="l" style="width:9%">#</th><th scope="col" class="l" style="width:43%">Equipo</th><th scope="col" style="width:12%">G</th><th scope="col" style="width:12%">P</th><th scope="col" style="width:12%">%</th><th scope="col" style="width:12%">Dif</th></tr></thead><tbody>' +
+    $('standings').innerHTML = '<table class="t"><thead><tr><th scope="col" class="l" style="width:9%">#</th><th scope="col" class="l" style="width:43%">Equipo</th><th scope="col" style="width:12%">G</th><th scope="col" style="width:12%">P</th><th scope="col" style="width:12%">%</th><th scope="col" style="width:12%">' + (isAdc ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
       c.rows.map(function (r, i) {
         var cls = !isNba ? '' : i < 6 ? 'po' : i < 10 ? 'pi' : '';
         return '<tr class="' + cls + '"><td class="seed">' + (i + 1) + '</td><th scope="row">' + esc(r.team) + '</th><td>' + r.w + '</td><td>' + r.l + '</td><td>' + esc(r.pct) + '</td><td>' + esc(r.gb) + '</td></tr>';
@@ -607,7 +658,7 @@
 
   function loadDetail() {
     var key = detail.key, eid = detail.eid;
-    if (!key || !LEAGUES[key] || !LEAGUES[key].live) return;
+    if (!key || ESPN_KEYS.indexOf(key) < 0) return;
     getJSON(ESPN + LEAGUES[key].path + '/summary?event=' + encodeURIComponent(eid)).then(function (j) {
       if (detail.eid !== eid) return;
       detail.data = j; detail.error = false;
@@ -751,7 +802,7 @@
 
   function route() {
     var m = /^#partido\/([a-z]+)\/([^/]+)$/.exec(location.hash);
-    if (m && LEAGUES[m[1]] && LEAGUES[m[1]].live) {
+    if (m && ESPN_KEYS.indexOf(m[1]) >= 0) {
       if (detail.eid !== decodeURIComponent(m[2]) || detail.key !== m[1]) {
         detail = { key: m[1], eid: decodeURIComponent(m[2]), data: null, error: false, team: 0, timer: null };
         loadDetail();
@@ -799,7 +850,7 @@
     if (b.dataset.ntag) { state.newsTag = b.dataset.ntag; renderNews(); return; }
     if (b.dataset.st) {
       state.stLeague = b.dataset.st; state.conf = 0; renderStandings();
-      if (!state.standings[state.stLeague]) loadStandings(state.stLeague).then(renderStandings);
+      if (!LEAGUES[state.stLeague].adc && !state.standings[state.stLeague]) loadStandings(state.stLeague).then(renderStandings);
       return;
     }
     if (b.dataset.league) {

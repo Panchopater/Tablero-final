@@ -1,0 +1,36 @@
+name: Ligas argentinas
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/argentina.mjs', '.github/workflows/argentina.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  argentina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/argentina.mjs
+      - name: Guardar datos
+        run: |
+          if [ -n "$(git status --porcelain data/argentina.json)" ]; then
+            git config user.name "tablero-final-bot"
+            git config user.email "tablero-final-bot@users.noreply.github.com"
+            git add data/argentina.json
+            git commit -m "Actualizar ligas argentinas"
+            git pull --rebase origin main
+            git push
+          fi
