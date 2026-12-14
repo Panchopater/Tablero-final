@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablero Final · Resultados de básquet en vivo</title>
+<title>Tablero Final: resultados de básquet en vivo</title>
 <meta name="description" content="Resultados de básquet en vivo: NBA, NCAA y el básquet argentino. Partidos de hoy, próximos, tablas de posiciones y bajas por lesión.">
-<meta name="theme-color" content="#120D0A">
-<meta property="og:title" content="Tablero Final · Resultados de básquet en vivo">
+<meta name="theme-color" content="#0C1730">
+<meta property="og:title" content="Tablero Final: resultados de básquet en vivo">
 <meta property="og:description" content="Partidos de hoy, en vivo, tablas y bajas. NBA, NCAA y básquet argentino.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-<div class="seams-wrap" aria-hidden="true"><svg class="seams" viewBox="0 0 1800 1800" fill="none"><circle cx="900" cy="900" r="860"/><path d="M40 900h1720M900 40v1720"/><path d="M280 290c260 300 260 920 0 1220M1520 290c-260 300-260 920 0 1220"/></svg></div>
+<div class="court" aria-hidden="true"><svg viewBox="0 0 1500 1100"><rect x="30" y="30" width="1440" height="1040"/><path d="M750 30v1040"/><circle cx="750" cy="550" r="120"/><rect x="30" y="400" width="380" height="300"/><circle cx="410" cy="550" r="120"/><path d="M30 120h110a430 430 0 0 1 0 860H30"/><rect x="1090" y="400" width="380" height="300"/><circle cx="1090" cy="550" r="120"/><path d="M1470 120h-110a430 430 0 0 0 0 860h110"/></svg></div>
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="./">
-      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="10" fill="#FF7A2F"/><circle cx="20" cy="20" r="11" stroke="#120D0A" stroke-width="2.2"/><path d="M9 20h22M20 9v22M12.5 12.5c3.5 4 3.5 11 0 15M27.5 12.5c-3.5 4-3.5 11 0 15" stroke="#120D0A" stroke-width="2"/></svg>
-      <span class="brand-text"><span class="brand-name">Tablero Final</span><span class="brand-sub">Todo el básquet, en vivo</span></span>
+    <a class="brand" href="./" aria-label="Tablero Final, inicio">
+      <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="2.5" y="4.5" width="27" height="19" rx="1.5" stroke="#F2F4F8" stroke-width="2.4"/><rect x="11" y="12" width="10" height="8" stroke="#F2F4F8" stroke-width="2"/><path d="M9 27.5h14" stroke="#E8622A" stroke-width="3" stroke-linecap="round"/><path d="M11 29l2 7M16 29v7M21 29l-2 7M12 33h8" stroke="#F2F4F8" stroke-width="1.4" stroke-linecap="round"/><circle cx="31" cy="25" r="7.2" fill="#E8622A" stroke="#0C1730" stroke-width="1.6"/><path d="M23.8 25h14.4M31 17.8v14.4M26.2 19.8c2.4 2.8 2.4 7.6 0 10.4M35.8 19.8c-2.4 2.8-2.4 7.6 0 10.4" stroke="#0C1730" stroke-width="1.3"/></svg>
+      <span class="brand-name">Tablero Final</span>
     </a>
     <div class="views" id="views" role="group" aria-label="Sección">
       <button type="button" data-view="scores" aria-pressed="true">Resultados</button>
@@ -29,10 +29,10 @@
     </div>
     <div class="search">
       <label for="q" class="sr">Buscar equipo</label>
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A89A8F" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Buscar equipo" autocomplete="off">
     </div>
-    <button id="liveBtn" class="live-btn" type="button"><span class="dot"></span><span id="liveTxt">En vivo ahora · 0</span></button>
+    <button id="liveBtn" class="live-btn" type="button"><span class="dot"></span><span id="liveTxt">En vivo: 0</span></button>
   </div>
   <nav class="wrap chips" id="chips" aria-label="Ligas"></nav>
 </header>
@@ -56,7 +56,7 @@
       <div class="seg days" id="days" role="group" aria-label="Fecha"></div>
       <div class="seg" id="filters" role="group" aria-label="Estado"></div>
     </div>
-    <p class="note" id="note">Horarios de Argentina · Se actualiza solo</p>
+    <p class="note" id="note">Horarios de Argentina. Los resultados se actualizan solos.</p>
     <div id="hero"></div>
     <div id="games"><div class="card loading">Cargando partidos…</div></div>
   </section>
@@ -74,8 +74,8 @@
       <div id="newsMini"><p class="muted">Cargando…</p></div>
     </div>
     <div class="card pad">
-      <div class="card-head"><h2>Bajas destacadas</h2></div>
-      <p class="muted small">NBA · Jugadores afuera en los equipos que juegan este día, los de regreso más lejano primero</p>
+      <div class="card-head"><h2>Bajas de la NBA</h2></div>
+      <p class="muted small">Jugadores de la NBA que no juegan, de los equipos que tienen partido este día.</p>
       <div id="outs"><p class="muted">Cargando…</p></div>
     </div>
   </aside>
@@ -89,6 +89,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
