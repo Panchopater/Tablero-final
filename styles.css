@@ -58,7 +58,8 @@ button { font: inherit; cursor: pointer; }
 .live-btn .dot, .vivo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(255,90,78,.2); animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(255,90,78,0); } }
 @media (prefers-reduced-motion: reduce) { .live-btn .dot, .vivo-dot { animation: none; } }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: thin; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; border: 1px solid var(--line-2); background: var(--card); color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
 .chip .cdot { width: 8px; height: 8px; border-radius: 50%; }

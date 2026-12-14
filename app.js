@@ -198,7 +198,11 @@
       label: label,
       home: normTeam(home),
       away: normTeam(away),
-      venue: [venue.fullName, venue.address && venue.address.city].filter(Boolean).join(', '),
+      venue: (function () {
+        var name = venue.fullName || '', city = (venue.address && venue.address.city) || '';
+        if (city && name.indexOf(city) >= 0) return name;
+        return [name, city].filter(Boolean).join(', ');
+      })(),
       note: (comp.notes && comp.notes[0] && comp.notes[0].headline) || ''
     };
   }
@@ -506,16 +510,21 @@
 
   function renderOuts() {
     if (!state.injuries) return;
+    // Solo equipos que juegan el día elegido; si no juega nadie, todos.
+    var playing = {};
+    (state.games.nba || []).forEach(function (g) { playing[g.home.full] = 1; playing[g.away.full] = 1; });
+    var teams = Object.keys(state.injuries).filter(function (t) { return playing[t]; });
+    if (!teams.length) teams = Object.keys(state.injuries);
     var all = [];
-    Object.keys(state.injuries).forEach(function (team) {
-      state.injuries[team].forEach(function (i) { if (String(i.status).toLowerCase() === 'out' && i.ret) all.push(i); });
+    teams.forEach(function (team) {
+      state.injuries[team].forEach(function (i) { if (String(i.status).toLowerCase() === 'out') all.push(i); });
     });
-    all.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    all.sort(function (a, b) { return (b.ret || '9') < (a.ret || '9') ? -1 : 1; });
     var colors = {};
     LIVE_KEYS.forEach(function (k) { (state.games[k] || []).forEach(function (g) { colors[g.home.abbr] = g.home.color; colors[g.away.abbr] = g.away.color; }); });
-    $('outs').innerHTML = all.length ? all.slice(0, 8).map(function (i) {
+    $('outs').innerHTML = all.length ? all.slice(0, 10).map(function (i) {
       var t = { abbr: i.team.abbr, color: colors[i.team.abbr] };
-      return '<div class="out-row">' + crest(t) + '<div><b>' + esc(i.player) + '</b><small>' + esc(partEs(i.part)) + ' · vuelve aprox. ' + esc(shortDate(i.ret)) + '</small></div><span class="pill out">Afuera</span></div>';
+      return '<div class="out-row">' + crest(t) + '<div><b>' + esc(i.player) + '</b><small>' + esc(partEs(i.part)) + (i.ret ? ' · vuelve aprox. ' + esc(shortDate(i.ret)) : ' · sin fecha de regreso') + '</small></div><span class="pill out">Afuera</span></div>';
     }).join('') : '<p class="muted">Sin bajas informadas.</p>';
   }
 
