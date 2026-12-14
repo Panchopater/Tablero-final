@@ -17,7 +17,9 @@
     ncaaw:  { name: 'NCAA femenina', abbr: 'NCW', sub: 'Estados Unidos · universitario femenino', color: '#E3A8FF', live: true, path: 'womens-college-basketball', period: 'C', reg: 4, extra: '&groups=50&limit=300' },
     ln:     { name: 'Liga Nacional', abbr: 'LN', sub: 'Argentina', color: '#4FB3FF' },
     la:     { name: 'Liga Argentina', abbr: 'LA', sub: 'Argentina · 2ª división', color: '#39D0C0' },
-    fed:    { name: 'Liga Federal', abbr: 'LF', sub: 'Argentina · 3ª división', color: '#9BD54B' },
+    fed:    { name: 'Liga Federal', abbr: 'LF', sub: 'Argentina · 3ª división', color: '#9BD54B', off: '2027',
+              note: 'La Liga Federal se juega durante el año calendario: la edición 2026 ya terminó y la 2027 todavía no arrancó. Cuando empiece, acá vas a ver sus partidos, resultados y tablas.' },
+    ldd:    { name: 'Liga de Desarrollo', abbr: 'LDD', sub: 'Argentina · sub 21', color: '#8FD6FF' },
     lfa:    { name: 'Liga Femenina', abbr: 'LFB', sub: 'Argentina · femenino', color: '#FFB3D9' },
     bcl:    { name: 'BCL Américas', abbr: 'BCL', sub: 'FIBA Américas', color: '#F5C542' },
     lsb:    { name: 'Liga Sudamericana', abbr: 'LSB', sub: 'FIBA Américas', color: '#E8B04A' },
@@ -45,7 +47,7 @@
     fiba:   { name: 'Selecciones FIBA', abbr: 'FIBA', sub: 'Eliminatorias y torneos', color: '#D7DCE4' }
   };
   var REGIONS = [
-    ['Argentina', ['ln', 'la', 'fed', 'lfa']],
+    ['Argentina', ['ln', 'la', 'fed', 'ldd', 'lfa']],
     ['Sudamérica', ['bcl', 'lsb', 'lub', 'chi', 'nbb']],
     ['Norteamérica y Caribe', ['nba', 'gl', 'ncaa', 'mex', 'bsn']],
     ['Europa', ['eur', 'ecup', 'bcle', 'acb', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu']],
@@ -53,7 +55,7 @@
     ['Femenino', ['wnba', 'ncaaw', 'lfa', 'elw', 'lfe']],
     ['Selecciones', ['fiba']]
   ];
-  var CHIP_ORDER = ['ln', 'la', 'fed', 'lfa', 'nba', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
+  var CHIP_ORDER = ['ln', 'la', 'lfa', 'ldd', 'fed', 'nba', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
   var LIVE_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
 
   var STANDINGS_KEYS = ['nba', 'gl', 'wnba'];
@@ -333,7 +335,7 @@
     var html = '<button class="chip" type="button" data-league="all" aria-pressed="' + (state.league === 'all') + '"><span class="cdot" style="background:#F7F1EC"></span>Todas</button>';
     CHIP_ORDER.forEach(function (k) {
       var L = LEAGUES[k];
-      html += '<button class="chip" type="button" data-league="' + k + '" aria-pressed="' + (state.league === k) + '"><span class="cdot" style="background:' + L.color + '"></span>' + esc(L.name) + (L.live ? '' : ' <span class="soon">pronto</span>') + '</button>';
+      html += '<button class="chip" type="button" data-league="' + k + '" aria-pressed="' + (state.league === k) + '"><span class="cdot" style="background:' + L.color + '"></span>' + esc(L.name) + (L.live ? '' : ' <span class="soon">' + (L.off || 'pronto') + '</span>') + '</button>';
     });
     $('chips').innerHTML = html;
   }
@@ -347,7 +349,7 @@
         var n = L.live ? (state.games[k] || []).length : null;
         html += '<button class="lg-btn" type="button" data-league="' + k + '" aria-pressed="' + (state.league === k) + '">' +
           '<span class="lg-badge" style="background:' + L.color + '">' + esc(L.abbr) + '</span><span class="lg-name">' + esc(L.name) + '</span>' +
-          (L.live ? '<span class="lg-count">' + (n || '—') + '</span>' : '<span class="lg-count soon">Pronto</span>') + '</button>';
+          (L.live ? '<span class="lg-count">' + (n || '—') + '</span>' : '<span class="lg-count soon">' + (L.off || 'Pronto') + '</span>') + '</button>';
       });
     });
     $('side').innerHTML = html;
@@ -434,7 +436,7 @@
     var keys = state.league === 'all' ? LIVE_KEYS : [state.league];
     var L0 = LEAGUES[state.league];
     if (L0 && !L0.live) {
-      $('games').innerHTML = '<div class="card soon-card"><h2>' + esc(L0.name) + '</h2><p>Estamos sumando los resultados de esta liga. Muy pronto vas a ver acá sus partidos en vivo, el historial de la temporada y la tabla de posiciones.</p></div>';
+      $('games').innerHTML = '<div class="card soon-card"><h2>' + esc(L0.name) + '</h2><p>' + esc(L0.note || 'Estamos sumando los resultados de esta liga. Muy pronto vas a ver acá sus partidos en vivo, el historial de la temporada y la tabla de posiciones.') + '</p></div>';
       return;
     }
     var html = '';
