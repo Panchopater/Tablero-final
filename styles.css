@@ -99,7 +99,16 @@ h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.01em; font-
 /* Fecha y filtros */
 .controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 4px; background: var(--noche); }
-.days { flex: 1 1 380px; }
+.days { flex: 1 1 100%; align-items: stretch; }
+.days .dnav { flex: 0 0 auto; min-width: 40px; padding: 0 8px; display: flex; align-items: center; justify-content: center; color: var(--tiza); }
+.days .dnav:disabled { opacity: .3; cursor: default; background: transparent; }
+.days .dday .d small { font-size: 13px; font-weight: 600; color: var(--gris); }
+.days .dday[aria-pressed="true"] .d small { color: var(--noche); }
+.days .dcal { position: relative; flex: 0 0 auto; min-width: 46px; display: flex; align-items: center; justify-content: center; color: var(--tiza); border-radius: 3px; cursor: pointer; }
+.days .dcal:hover { background: var(--tablero); }
+.days .dcal input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.days .dcal:focus-within { outline: 2px solid var(--ambar); outline-offset: -2px; }
+.days .dtoday { flex: 0 0 auto; background: var(--pelota) !important; color: var(--noche) !important; }
 .seg button { border: 0; border-radius: 3px; background: transparent; color: var(--tiza-2); font-weight: 700; font-size: 15px; min-height: 46px; padding: 0 14px; }
 .seg button:hover { color: var(--tiza); background: var(--tablero); }
 .seg button[aria-pressed="true"] { background: var(--raya); color: var(--tiza); }
@@ -277,6 +286,7 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
 /* Tablet y celular: las ligas quedan en las pestañas de arriba */
 @media (max-width: 900px) {
   .side { display: none; }
+  .days .far { display: none; }
 }
 @media (max-width: 640px) {
   .wrap { padding-left: 14px; padding-right: 14px; }
@@ -297,9 +307,56 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .hcenter { padding: 6px 8px; }
   .days button { min-width: 0; padding: 0 4px; }
   .days button .d { font-size: 17px; white-space: nowrap; }
+  .days .far, .days .mid { display: none; }
+  .days .dnav { min-width: 34px; padding: 0 4px; }
+  .days .dcal { min-width: 40px; }
+  .days .dtoday { padding: 0 10px; }
   .seg button { padding: 0 9px; }
   .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .news-item { padding: 12px; gap: 10px; flex-wrap: wrap; }
   .news-item .ntag { min-width: 0; }
   .news-item b { font-size: 16px; }
+}
+
+/* Página de cada liga */
+.lhead { padding: 14px 16px 6px; }
+.lh-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.lh-top .lg-badge { width: 40px; height: 28px; font-size: 12px; }
+.lh-top h2 { font-size: 24px; line-height: 1.1; }
+.ltabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 8px; scrollbar-width: none; }
+.ltabs button { flex: 1 0 auto; min-height: 44px; font-size: 15px; }
+.sec-title { margin: 6px 2px 0; font-size: 20px; font-weight: 800; color: var(--noche); }
+.big-t th, .big-t td { padding-top: 9px; padding-bottom: 9px; }
+.dots { display: inline-flex; gap: 3px; }
+.dot { width: 18px; height: 18px; border-radius: 2px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; }
+.dot.w { background: var(--ambar); color: var(--noche); }
+.dot.l { background: var(--raya); color: var(--gris); }
+.pill.win { background: rgba(255,178,30,.16); color: #FFCF73; font-variant-numeric: tabular-nums; }
+.pill.loss { background: rgba(147,163,194,.14); color: var(--gris); font-variant-numeric: tabular-nums; }
+
+/* Ficha argentina */
+.cmp { grid-template-columns: minmax(70px, auto) 1fr minmax(70px, auto); }
+.cmp .cv .dots { vertical-align: middle; }
+.story p { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: var(--tiza-2); max-width: 68ch; }
+.story p:first-of-type { color: var(--tiza); }
+.story p:last-child { margin-bottom: 2px; }
+.official { display: flex; align-items: center; gap: 12px; color: var(--tiza); text-decoration: none; }
+.official:hover { background: var(--tablero-2); color: var(--tiza); }
+.official b { display: block; font-size: 17px; }
+.official small { display: block; color: var(--gris); font-size: 14px; margin-top: 3px; }
+.official svg { margin-left: auto; flex: none; }
+@media (max-width: 640px) {
+  .hide-s { display: none; }
+  .cmp .cv .dots { gap: 2px; }
+  .dot { width: 15px; height: 16px; font-size: 9px; }
+  .story p { font-size: 16px; }
+}
+.more.solo { border: 0; border-radius: 4px; background: var(--noche); color: var(--tiza); }
+.more.solo:hover { background: var(--tablero); }
+.detail-hero .hname { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; font-size: clamp(18px, 2vw, 26px); }
+@media (max-width: 640px) { .detail-hero .hname { font-size: 18px; } }
+@media (max-width: 640px) {
+  .ltabs button { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 14px; }
+  .detail-hero .hsub { white-space: normal; }
+  .lh-top h2 { font-size: 21px; }
 }

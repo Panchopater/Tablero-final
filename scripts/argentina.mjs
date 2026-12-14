@@ -6,7 +6,7 @@ import { writeFile, readFile, mkdir } from 'node:fs/promises';
 const BASE = 'https://www.laliganacional.com.ar';
 const LEAGUES = { ln: 'laliga', la: 'laligaargentina', lfa: 'lfb', ldd: 'ligaproximo' };
 const SEASON_START = '2026-09-01';
-const DAYS_AHEAD = 45;
+const DAYS_AHEAD = 60;
 const UA = { 'User-Agent': 'Mozilla/5.0 (TableroFinal; resultados de básquet)' };
 
 const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
