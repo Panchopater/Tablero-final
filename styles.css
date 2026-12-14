@@ -180,6 +180,53 @@ h2 { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 800; 
 .soon-card h2 { margin-bottom: 6px; }
 .soon-card p { margin: 0; color: var(--text-2); max-width: 60ch; }
 
+/* Ficha del partido */
+.ficha-btn { margin-left: 8px; min-height: 40px; padding: 0 8px 0 12px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; text-decoration: none; }
+.ficha-btn:hover { background: #241A14; color: #FFB083; }
+.gright { gap: 0; flex-wrap: wrap; row-gap: 6px; }
+.back-btn { align-self: flex-start; min-height: 44px; padding: 0 16px 0 10px; border-radius: 10px; border: 0; background: var(--ink); color: var(--text); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.detail-hero { padding-bottom: 16px; }
+.detail-hero .hname { font-size: 30px; }
+.detail-hero .hscore { font-size: 48px; }
+.dteam { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.dteam.away { flex-direction: row-reverse; text-align: right; }
+.dteam > div { min-width: 0; }
+.dteam .crest { width: 64px; height: 64px; font-family: var(--display); font-size: 22px; font-weight: 800; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lines-t { position: relative; margin-top: 4px; }
+.lines-t td.tot { font-weight: 800; color: var(--text); }
+.leaders { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.leader { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 10px; background: var(--card-2); min-width: 0; }
+.lcat { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lval { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1; color: var(--accent); }
+.lval small { font-family: var(--body); font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; text-transform: uppercase; }
+.lval.sm { font-size: 24px; }
+.lwho { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; min-width: 0; }
+.lwho .crest { width: 22px; height: 22px; font-size: 7px; }
+.pre-leaders { display: flex; flex-wrap: wrap; gap: 0 32px; }
+.pre-leaders > div { flex: 1 1 260px; min-width: 0; }
+.pre-leaders .inj-title { display: flex; align-items: center; gap: 8px; }
+.pre-leaders .crest { width: 22px; height: 22px; font-size: 7px; }
+.cmp { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.cmp .cv { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.cmp .cv.r { text-align: right; }
+.cmp .cv.best { color: var(--accent); font-weight: 800; }
+.cmp .cl { text-align: center; font-size: 13px; color: var(--muted); }
+.cmp .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: #3A2C23; overflow: hidden; }
+.cmp .bar span { display: block; height: 100%; background: var(--accent); }
+.cmp-teams { margin-left: auto; font-weight: 700; }
+.box-t { min-width: 760px; }
+.box-t th, .box-t td { padding: 8px 6px; }
+.box-t .pl { position: sticky; left: 0; background: var(--card); z-index: 1; min-width: 140px; max-width: 170px; }
+.box-t thead .pl { background: var(--card); }
+.box-t .pn { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.box-t .pp { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.box-t td.pts { font-weight: 800; color: var(--text); }
+.box-t tr.dnp td { color: var(--muted); font-size: 13px; }
+.box-t tfoot th, .box-t tfoot td { font-weight: 800; color: var(--text); border-top: 2px solid var(--line-2); border-bottom: 0; }
+.box-t tfoot .pl { background: var(--card); }
+.glossary { margin: 10px 0 0; }
+
 /* Standings */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .tabs.sub button { min-height: 36px; font-size: 13px; padding: 0 10px; }
@@ -229,6 +276,13 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .hteam .crest { width: 52px; height: 52px; font-size: 18px; }
   .hname { font-size: 26px; }
   .hscore { font-size: 40px; }
+  .dteam, .dteam.away { flex-direction: column; gap: 8px; text-align: center; }
+  .dteam .crest { width: 52px; height: 52px; font-size: 18px; }
+  .detail-hero .hname { font-size: 24px; }
+  .detail-hero .hscore { font-size: 38px; }
+  .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ficha-btn { margin-left: 0; }
+  .gright { gap: 8px; }
   .views { order: 3; flex: 1 1 100%; }
   .views button { flex: 1; }
   .search { order: 4; max-width: none; }

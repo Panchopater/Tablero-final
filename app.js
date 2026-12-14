@@ -190,6 +190,7 @@
     var venue = comp.venue || {};
     return {
       id: key + ev.id,
+      eid: ev.id,
       key: key,
       date: ev.date,
       state: state,
@@ -395,7 +396,9 @@
       '<div class="lines">' + line(g.home, g.away) + line(g.away, g.home) + '</div>' +
       '<div class="gright">' + (inj.length ? '<button class="inj-btn" type="button" data-inj="' + g.id + '" aria-expanded="' + open + '">' +
         '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF8A45" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>' +
-        (open ? 'Ocultar' : inj.length + (inj.length === 1 ? ' baja' : ' bajas')) + '</button>' : '') + '</div></div>';
+        (open ? 'Ocultar' : inj.length + (inj.length === 1 ? ' baja' : ' bajas')) + '</button>' : '') +
+        '<a class="ficha-btn" href="#partido/' + g.key + '/' + encodeURIComponent(g.eid) + '">' + (g.state === 'pre' ? 'Previa' : 'Ficha') +
+        '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></a></div></div>';
     if (open && inj.length) {
       html += '<div class="inj-panel">' + inj.map(injRowHTML).join('') + '<div class="src">Fuente: partes de lesiones publicados por ESPN</div></div>';
     }
@@ -544,7 +547,219 @@
     }).join('') : '<p class="muted small">Muy pronto, los titulares del día.</p>';
   }
 
+  // ---------- ficha del partido ----------
+  var detail = { key: null, eid: null, data: null, error: false, team: 0, timer: null };
+
+  var BOX_COLS = [
+    ['MIN', 'MIN', ['minutes']], ['PTS', 'PTS', ['points']], ['REB', 'REB', ['rebounds']], ['AST', 'AST', ['assists']],
+    ['STL', 'ROB', ['steals']], ['TO', 'PÉR', ['turnovers']], ['BLK', 'TAP', ['blocks']], ['+/-', '+/-', ['plusMinus']],
+    ['FG', 'TC', ['fieldGoalsMade-fieldGoalsAttempted']], ['3PT', 'T3', ['threePointFieldGoalsMade-threePointFieldGoalsAttempted']],
+    ['FT', 'TL', ['freeThrowsMade-freeThrowsAttempted']], ['OREB', 'RO', ['offensiveRebounds']], ['DREB', 'RD', ['defensiveRebounds']], ['PF', 'FP', ['fouls']]
+  ];
+  var COL_TITLE = { MIN: 'Minutos', PTS: 'Puntos', REB: 'Rebotes', AST: 'Asistencias', ROB: 'Robos', 'PÉR': 'Pérdidas', TAP: 'Tapones', '+/-': 'Más/menos',
+    TC: 'Tiros de campo', T3: 'Triples', TL: 'Tiros libres', RO: 'Rebotes ofensivos', RD: 'Rebotes defensivos', FP: 'Faltas personales' };
+  var TEAM_STATS = [
+    ['fieldGoalPct', '% Tiros de campo', true], ['threePointFieldGoalPct', '% Triples', true], ['freeThrowPct', '% Tiros libres', true],
+    ['totalRebounds', 'Rebotes', true], ['offensiveRebounds', 'Rebotes ofensivos', true], ['assists', 'Asistencias', true],
+    ['steals', 'Robos', true], ['blocks', 'Tapones', true], ['turnovers', 'Pérdidas', false], ['fastBreakPoints', 'Puntos de contraataque', true],
+    ['pointsInPaint', 'Puntos en la pintura', true], ['turnoverPoints', 'Puntos tras pérdidas', true], ['largestLead', 'Mayor ventaja', true]
+  ];
+
+  function parseBox(j) {
+    var teams = ((j.boxscore || {}).players || []).map(function (p) {
+      var s = (p.statistics || [])[0] || {};
+      var labels = (s.labels || s.names || []).map(function (x) { return String(x).toUpperCase(); });
+      var keys = s.keys || [];
+      var idx = BOX_COLS.map(function (c) {
+        var i = labels.indexOf(c[0]);
+        if (i < 0) c[2].forEach(function (k) { if (i < 0) i = keys.indexOf(k); });
+        return i;
+      });
+      var t = p.team || {};
+      var players = (s.athletes || []).map(function (a) {
+        var ath = a.athlete || {};
+        var stats = a.stats || [];
+        return {
+          name: ath.shortName || ath.displayName || '',
+          full: ath.displayName || '',
+          pos: (ath.position || {}).abbreviation || '',
+          num: ath.jersey || '',
+          starter: !!a.starter,
+          dnp: !!a.didNotPlay || !stats.length,
+          reason: a.reason || '',
+          v: idx.map(function (i) { return i >= 0 && stats[i] != null ? String(stats[i]) : ''; })
+        };
+      });
+      var totals = idx.map(function (i) { return i >= 0 && (s.totals || [])[i] != null ? String(s.totals[i]) : ''; });
+      return { team: { abbr: t.abbreviation || '', name: t.shortDisplayName || t.displayName || '', color: t.color }, players: players, totals: totals };
+    });
+    return teams;
+  }
+
+  function loadDetail() {
+    var key = detail.key, eid = detail.eid;
+    if (!key || !LEAGUES[key] || !LEAGUES[key].live) return;
+    getJSON(ESPN + LEAGUES[key].path + '/summary?event=' + encodeURIComponent(eid)).then(function (j) {
+      if (detail.eid !== eid) return;
+      detail.data = j; detail.error = false;
+      renderDetail();
+      clearTimeout(detail.timer);
+      var st = ((((j.header || {}).competitions || [])[0] || {}).status || {}).type || {};
+      if (st.state === 'in') detail.timer = setTimeout(function () { if (!document.hidden) loadDetail(); else detail.timer = setTimeout(loadDetail, 30000); }, 30000);
+    }).catch(function () {
+      if (detail.eid !== eid) return;
+      detail.error = true; renderDetail();
+    });
+  }
+
+  function num(v) { var n = parseFloat(String(v).replace('+', '')); return isNaN(n) ? -Infinity : n; }
+
+  function renderDetail() {
+    var el = $('gameView');
+    var L = LEAGUES[detail.key] || {};
+    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver a los partidos</button>';
+    if (detail.error) { el.innerHTML = back + '<div class="card empty">No pudimos cargar la ficha de este partido. Probá de nuevo en un rato.</div>'; return; }
+    var j = detail.data;
+    if (!j) { el.innerHTML = back + '<div class="card empty">Cargando la ficha…</div>'; return; }
+
+    var comp = ((j.header || {}).competitions || [])[0] || {};
+    var cs = comp.competitors || [];
+    var home = cs.filter(function (c) { return c.homeAway === 'home'; })[0] || cs[0] || {};
+    var away = cs.filter(function (c) { return c.homeAway === 'away'; })[0] || cs[1] || {};
+    var g = normEvent({ id: detail.eid, date: comp.date, competitions: [{ competitors: [home, away], status: comp.status, venue: (j.gameInfo || {}).venue }] }, detail.key);
+    var stState = g.state;
+
+    // Marcador
+    function side(t, c, cls) {
+      var cc = crestColors(t.color);
+      return '<div class="dteam ' + cls + '"><span class="crest" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(t.abbr) + '</span>' +
+        '<div><div class="hname">' + esc(t.name) + '</div><div class="hsub">' + (t.home ? 'Local' : 'Visitante') + (t.record ? ' · ' + esc(t.record) : '') + '</div></div></div>';
+    }
+    var recOf = function (c) { var r = (c.record || [])[0]; return r ? (r.summary || r.displayValue || '') : ''; };
+    g.home.record = g.home.record || recOf(home); g.away.record = g.away.record || recOf(away);
+    var score = stState === 'pre' ? esc(g.label) : esc(g.home.score) + ' - ' + esc(g.away.score);
+    var html = back + '<section class="hero detail-hero">' +
+      '<div class="hero-top"><span class="kicker">' + (stState === 'in' ? 'En vivo' : stState === 'post' ? 'Finalizado' : 'Previa') + '</span><span class="muted small">' + esc(L.name) + (g.venue ? ' · ' + esc(g.venue) : '') + '</span></div>' +
+      '<div class="hero-mid">' + side(g.home, home, 'home') +
+      '<div class="hcenter"><div class="hscore' + (stState === 'in' ? ' live' : '') + '">' + score + '</div><div class="hstat">' + (stState === 'pre' ? esc(shortDate(comp.date)) : esc(g.label)) + '</div></div>' +
+      side(g.away, away, 'away') + '</div>';
+
+    // Resultado por período
+    var lh = home.linescores || [], la = away.linescores || [];
+    if (lh.length) {
+      var n = Math.max(lh.length, la.length);
+      var heads = '';
+      for (var i = 0; i < n; i++) heads += '<th scope="col">' + (i < L.reg ? (i + 1) + L.period : 'TS' + (n - L.reg > 1 ? (i - L.reg + 1) : '')) + '</th>';
+      var row = function (t, ls) {
+        var cells = '';
+        for (var k = 0; k < n; k++) cells += '<td>' + esc((ls[k] || {}).displayValue != null ? ls[k].displayValue : (ls[k] || {}).value != null ? ls[k].value : '') + '</td>';
+        return '<tr><th scope="row" class="l">' + esc(t.abbr) + '</th>' + cells + '<td class="tot">' + esc(t.score) + '</td></tr>';
+      };
+      html += '<div class="scroll"><table class="t lines-t"><thead><tr><th scope="col" class="l">Equipo</th>' + heads + '<th scope="col">Total</th></tr></thead><tbody>' + row(g.home, lh) + row(g.away, la) + '</tbody></table></div>';
+    }
+    html += '</section>';
+
+    var box = parseBox(j);
+    var hasBox = box.some(function (b) { return b.players.some(function (p) { return !p.dnp; }); });
+
+    // Destacados
+    if (hasBox) {
+      var cats = [['PTS', 1, 'Máximo goleador', 'pts'], ['REB', 2, 'Más rebotes', 'reb'], ['AST', 3, 'Más asistencias', 'ast'], ['ROB', 4, 'Más robos', 'rob'], ['TAP', 6, 'Más tapones', 'tap']];
+      html += '<div class="card pad"><div class="card-head"><h2>Destacados del partido</h2></div><div class="leaders">' + cats.map(function (c) {
+        var best = null;
+        box.forEach(function (b) { b.players.forEach(function (p) { if (!p.dnp && (!best || num(p.v[c[1]]) > num(best.p.v[c[1]]))) best = { p: p, t: b.team }; }); });
+        if (!best || num(best.p.v[c[1]]) <= 0) return '';
+        var cc = crestColors(best.t.color);
+        return '<div class="leader"><span class="lcat">' + c[2] + '</span><span class="lval">' + esc(best.p.v[c[1]]) + '<small>' + c[3] + '</small></span>' +
+          '<span class="lwho"><span class="crest" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(best.t.abbr) + '</span>' + esc(best.p.full || best.p.name) + '</span></div>';
+      }).join('') + '</div></div>';
+    } else if ((j.leaders || []).length) {
+      // Previa: promedios de la temporada de cada equipo
+      var NAMES = { pointsPerGame: 'Puntos por partido', reboundsPerGame: 'Rebotes por partido', assistsPerGame: 'Asistencias por partido', points: 'Puntos', rebounds: 'Rebotes', assists: 'Asistencias' };
+      html += '<div class="card pad"><div class="card-head"><h2>Figuras de la temporada</h2></div><div class="pre-leaders">' + j.leaders.map(function (tl) {
+        var t = tl.team || {};
+        var cc = crestColors(t.color);
+        return '<div><div class="inj-title"><span class="crest" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(t.abbreviation || '') + '</span> ' + esc(t.displayName || '') + '</div>' +
+          (tl.leaders || []).slice(0, 3).map(function (cat) {
+            var l = (cat.leaders || [])[0];
+            if (!l) return '';
+            return '<div class="inj"><div class="inj-txt"><span>' + esc(NAMES[cat.name] || cat.displayName || '') + '</span><br><b>' + esc((l.athlete || {}).displayName || '') + '</b></div><span class="lval sm">' + esc(l.displayValue || '') + '</span></div>';
+          }).join('') + '</div>';
+      }).join('') + '</div></div>';
+    }
+
+    // Estadísticas por equipo
+    var tstats = ((j.boxscore || {}).teams || []);
+    if (hasBox && tstats.length === 2) {
+      var get = function (t, name) { var s = (t.statistics || []).filter(function (x) { return x.name === name; })[0]; return s ? s.displayValue : null; };
+      var tA = tstats.filter(function (t) { return t.homeAway === 'home'; })[0] || tstats[1];
+      var tB = tstats.filter(function (t) { return t.homeAway === 'away'; })[0] || tstats[0];
+      var rows = TEAM_STATS.map(function (s) {
+        var a = get(tA, s[0]), b = get(tB, s[0]);
+        if (a == null || b == null) return '';
+        var na = num(a), nb = num(b), tot = Math.max(1, Math.abs(na) + Math.abs(nb));
+        var wa = Math.round(Math.abs(na) / tot * 100);
+        var aBetter = s[2] ? na > nb : na < nb, bBetter = s[2] ? nb > na : nb < na;
+        return '<div class="cmp"><span class="cv' + (aBetter ? ' best' : '') + '">' + esc(a) + '</span><span class="cl">' + s[1] + '</span><span class="cv r' + (bBetter ? ' best' : '') + '">' + esc(b) + '</span>' +
+          '<span class="bar"><span style="width:' + wa + '%"></span></span></div>';
+      }).join('');
+      if (rows) html += '<div class="card pad"><div class="card-head"><h2>Comparación</h2><span class="muted small cmp-teams">' + esc(g.home.abbr) + ' · ' + esc(g.away.abbr) + '</span></div>' + rows + '</div>';
+    }
+
+    // Planilla de jugadores
+    if (hasBox) {
+      var ti = Math.min(detail.team, box.length - 1);
+      var b = box[ti];
+      var cols = BOX_COLS.map(function (c) { return c[1]; });
+      var plRow = function (p) {
+        if (p.dnp) return '<tr class="dnp"><th scope="row" class="l pl"><span class="pn">' + esc(p.name) + '</span><span class="pp">' + esc(p.pos) + '</span></th><td colspan="' + cols.length + '" class="l">No jugó' + (p.reason ? ' · ' + esc(p.reason.toLowerCase()) : '') + '</td></tr>';
+        return '<tr' + (p.starter ? ' class="starter"' : '') + '><th scope="row" class="l pl"><span class="pn">' + esc(p.name) + '</span><span class="pp">' + esc(p.pos) + (p.starter ? ' · T' : '') + '</span></th>' +
+          p.v.map(function (v, k) { return '<td' + (k === 1 ? ' class="pts"' : '') + '>' + esc(v) + '</td>'; }).join('') + '</tr>';
+      };
+      var played = b.players.filter(function (p) { return !p.dnp; }), dnp = b.players.filter(function (p) { return p.dnp; });
+      played.sort(function (x, y) { return (y.starter - x.starter); });
+      html += '<div class="card pad"><div class="card-head"><h2>Planilla</h2></div>' +
+        '<div class="tabs" role="group" aria-label="Equipo">' + box.map(function (bx, k) {
+          return '<button type="button" data-dteam="' + k + '" aria-pressed="' + (k === ti) + '">' + esc(bx.team.name) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="scroll"><table class="t box-t"><thead><tr><th scope="col" class="l pl">Jugador</th>' +
+        cols.map(function (c) { return '<th scope="col" title="' + esc(COL_TITLE[c] || c) + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        played.map(plRow).join('') + dnp.map(plRow).join('') + '</tbody>' +
+        (b.totals.some(Boolean) ? '<tfoot><tr><th scope="row" class="l pl">Total</th>' + b.totals.map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr></tfoot>' : '') +
+        '</table></div>' +
+        '<p class="muted small glossary">T: titular · TC: tiros de campo · T3: triples · TL: tiros libres · RO/RD: rebotes ofensivos/defensivos · FP: faltas personales · ROB: robos · PÉR: pérdidas · TAP: tapones</p></div>';
+    } else if (stState === 'pre') {
+      html += '<div class="card empty">La planilla con las estadísticas de cada jugador aparece cuando empieza el partido.</div>';
+    }
+
+    // Bajas
+    var inj = injuriesFor({ key: detail.key, home: { full: (home.team || {}).displayName, abbr: g.home.abbr, color: g.home.color }, away: { full: (away.team || {}).displayName, abbr: g.away.abbr, color: g.away.color } });
+    if (inj.length) html += '<div class="card pad"><div class="card-head"><h2>Bajas</h2></div>' + inj.map(injRowHTML).join('') + '<div class="src">Fuente: partes de lesiones publicados por ESPN</div></div>';
+
+    html += '<p class="note">Datos: ESPN' + (stState === 'in' ? ' · Se actualiza cada 30 segundos' : '') + '</p>';
+    el.innerHTML = html;
+  }
+
+  function route() {
+    var m = /^#partido\/([a-z]+)\/([^/]+)$/.exec(location.hash);
+    if (m && LEAGUES[m[1]] && LEAGUES[m[1]].live) {
+      if (detail.eid !== decodeURIComponent(m[2]) || detail.key !== m[1]) {
+        detail = { key: m[1], eid: decodeURIComponent(m[2]), data: null, error: false, team: 0, timer: null };
+        loadDetail();
+      }
+      state.view = 'game';
+      renderDetail();
+    } else {
+      clearTimeout(detail.timer);
+      detail.eid = null;
+      if (state.view === 'game') state.view = 'scores';
+    }
+    renderView();
+    window.scrollTo(0, 0);
+  }
+
   function renderView() {
+    $('gameView').hidden = state.view !== 'game';
     $('scoresView').hidden = state.view !== 'scores';
     $('newsView').hidden = state.view !== 'news';
     Array.prototype.forEach.call(document.querySelectorAll('#views button'), function (b) {
@@ -569,14 +784,19 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.view) { state.view = b.dataset.view; renderView(); window.scrollTo(0, 0); return; }
+    if (b.dataset.back) { if (history.length > 1 && document.referrer.indexOf(location.host) >= 0) history.back(); else location.hash = ''; return; }
+    if (b.dataset.dteam != null) { detail.team = +b.dataset.dteam; renderDetail(); return; }
+    if (b.dataset.view) { if (/^#partido/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); state.view = b.dataset.view; renderView(); window.scrollTo(0, 0); return; }
     if (b.dataset.ntag) { state.newsTag = b.dataset.ntag; renderNews(); return; }
     if (b.dataset.st) {
       state.stLeague = b.dataset.st; state.conf = 0; renderStandings();
       if (!state.standings[state.stLeague]) loadStandings(state.stLeague).then(renderStandings);
       return;
     }
-    if (b.dataset.league) { state.league = b.dataset.league; state.view = 'scores'; renderAll(); return; }
+    if (b.dataset.league) {
+      if (/^#partido/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+      state.league = b.dataset.league; state.view = 'scores'; renderAll(); return;
+    }
     if (b.dataset.offset != null) {
       state.offset = +b.dataset.offset; state.filter = 'all'; state.games = {}; state.open = {};
       renderAll(); loadDay(); return;
@@ -594,8 +814,11 @@
   $('q').addEventListener('input', function (e) { state.q = e.target.value.trim(); renderHero(); renderGames(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && state.offset === 0) loadDay(); });
 
+  window.addEventListener('hashchange', route);
+
   // ---------- inicio ----------
   renderAll();
+  route();
   loadDay();
   Promise.all([loadInjuries(), loadStandings('nba'), loadNews()]).then(renderAll);
   setInterval(function () {
