@@ -1,6 +1,412 @@
 {
- "updated": "2026-12-14T16:48:03.307Z",
+ "updated": "2026-12-15T12:32:35.184Z",
  "items": [
+  {
+   "tag": "NBA",
+   "title": "Knicks, Heat y Lakers, los ganadores de la jornada en la NBA, mientras los Sixers se hunden",
+   "source": "ESPN Chile",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZzdPQVVhVFpXdUlaV1l6akVtOHR5RWdjbmRRMVMzaGRPT2ZoTXduT0dBMHk0dXFzbEJwbHBBdldaUnR4cHhlSHBuNHY1NTRIMW5fLThjdTNRMkRFSXFfZXIwd0VMUzRSNVdqWTExSGhEc3ZNdDJDYklNbTF5dGxWSVFoRVpyb25UNXJKY0MtYndsQTBPX2RMMmdjMnEwR2gxTkFMNWpYOUJTTk5QWlZJeE5LemJpbVFtUC1PYkln?oc=5",
+   "date": "2026-12-15T12:32:05.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Regatas volvió a festejar: campeón por cuarta vez consecutiva del básquet femenino local",
+   "source": "Corrientes Hoy",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOX1huQWZTOUdPQWdUeWJabUlKdDgyeC1pQ01KcFZTVkZIb0kzMVB5bnc4ZjgzeXFDWGx5WlBmQmxtSDlfVmtMYXFLR3FCbjl0ZXZ5cVdKNVZibUktN3NMOEVyTE1ra19lOGN6V3dQU0lOcy1NTTlOMEtvclBKOG83WENVU1dWNmItNXpDQl9SWTN3N3dWLVBEWldvNUc4dnpQU2pNb3JvbFBTTDhZS3hrZWctYjdMLXZfdDNsTXMyQkFFRGtGckl5TXV3?oc=5",
+   "date": "2026-12-15T12:07:33.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Importante victoria de Centenario de Venado Tuerto en Pergamino por la Liga Argentina de Básquet",
+   "source": "https://diariolaguia.com.ar/",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSHF3M0RuZ0NuSnRIZGdnNVlwZEVuZmh1UThaRWRJTDVkUm1HVlRrYmVQanRTeERwTzFBeHByTFF3anRBR0pVNHR3d1lxY1JXVWdlUzRQM3VqMzBhcDVzU1ZoWHF4R2xOemFMTlJPRjNGYXZGT2ZHXy13Z3RDazFudnNtbllHbFlRUDRCZVN0bnhYdllvV1pZRmludzZiQnQwZm1paGhEbkNJSUhUT3lGTXpFb080Z3A0TFhmRU5IazFCOFk?oc=5",
+   "date": "2026-12-15T11:41:00.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Centenario remontó nueve puntos y consiguió una agónica victoria en Pergamino",
+   "source": "Sur 24 Noticias",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSkZSbWlBVHRKcmlFZlI0S3JmQi16eFNmbzM5UVVfMi1jbVRjNFhlZzJGZEw1aWQtZFFRU0IxTUY5U3k5c2JNQmhzcWozRFNoSXVoNTAyUTBwSVNYSG4xT2pPemVDYVlta3ZQaHZvUmFqdnYzUkJEM05tZFVWWW81M3ZxaS1LWFpwTHE4ejFmNEs2dkNFeHEtZ1lGVm9ELVFjNzY4dTBIS01vZGdiY2Nuaw?oc=5",
+   "date": "2026-12-15T11:40:50.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Centenario se lo arrebató en el final y profundizó la crisis de Pergamino Básquet",
+   "source": "Corrientes Hoy",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTzBKNHVNN3ljTVAwVVJPalB3ZUtBLUFHODRPNjlrbnNOakF2ekhLYzJJY3d2Mkx6M3Nvc0g1S1pSUWd2NS1HNkduYTFHQVBZWE9wSFJORlZQQkc4aFRlVFhNbnVBVFVGbWRGYXpTZHNheDF4MjVlb1ZSVURhLWF4dTFudGpwaUtOOUxtV1VlY0FuYWFfSkFDb3BFS1pJd2d3VGZvRkIxQUhvUktWN1NjUjYzT3pnN2NQeVl6TGpKQ3FDZw?oc=5",
+   "date": "2026-12-15T11:40:35.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Liga Femenina de Básquet: Rocamora volvió a perder en el Cuadrangular Semifinal",
+   "source": "Análisis Digital",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQXU2TmE4Q1MtVVdOV09QYTZabXhWNWdtS1ZmT3RfM21rMUN1dDk1VXRHdVJNYzVCUnBrUk9xcjFIZHd6cmVHYm5IS3BfbW16aW8xcXJab1QwRHZJMUNCSDJGZzJxN0FiYVdTdEkyejBQTWFwaUtFcW13Z0FlMndwQUFhcWsxUW8yb0FjTnNEVjlUdUdPdDRKOEtVZjhTMTFUTkgya20xWl96OW9PcndXRDJRLVZpS1VmTFU3ZnpHaEZNTEVsRm1HSlFEdw?oc=5",
+   "date": "2026-12-15T11:39:44.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Liga Argentina de Básquet: Regatas juega en Mar del Plata con dos regresos importantes",
+   "source": "Diario El Norte - San Nicolás",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYW5PaWtYaTBxTHZ2MTc1U29VbnBIZl9TVkxUcDdYN3hKdF9mTGZobGN6eGxETUlUYU5CQ2NtMTRhRGk2N3d0b0hRZkhiOVU4STVnU1l2SHY3M21lZlBDYUNGTzJEVklZYjJmSWpNWnRGVWc4Mmg4WHVaY3BpQUlxRDNxYUt0SlB3VkFOWTQ0S0dkTzFuSVVwX0Y4M2MyTUktVlpLaTR1ZDlJMjMwb0U4SlI3XzBKZw?oc=5",
+   "date": "2026-12-15T11:00:00.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "La WNBA presenta su calendario para la temporada 2027: Toda la info",
+   "source": "Gigantes del Basket",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nV3ZzMzlzX2dIMUxmdlhiTk1LSzlFNHFPSEpZMGNobnRpenZpbExZWGhTYTlMa29ZY1JIVU1jLWlTek8zeEpDTHJCUUt2LWJCdXcyWVNrUEdBeTZTOS1aQVVNWWNxWVhsN2xNc2lR?oc=5",
+   "date": "2026-12-15T10:35:31.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "¿Cuándo y dónde ver el Valencia Basket - Dubai Basketball de la jornada 17 de la Euroliga?",
+   "source": "Nostresport",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPckxJRVRZTWs2NUxpMDZFbV90R3hxS2plV213ejdSbWxzdVhOQ2tiQnQxM3dra2NMUFlBd0ZGRTRuakJOckpSX3NxOUdOcnBBbzJJX0hLcWJFY1h3MWQ1SzczZXlFWjFqRHR6T2tRcUZoVUJHaFZDQUFPQnNXc0VWSU9FeVY4NW9hZXdZVVZTVXhWdnJnM3B3WDF0RjdLbDJzeG95YWdaU1Y2cHFwNzQtNA?oc=5",
+   "date": "2026-12-15T10:17:14.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Salta Basket dio otro golpe de visitante y se afianza en lo más alto de la Conferencia Norte",
+   "source": "Voces Criticas - Salta",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPX2Z5NzI1MzRUY3VkcXU1UGpNZFpoQk95alBsWWhiQk9LS2dGY2pjMnBIMDNMQlVOREVkSklaZ0ZHVDItbWxoMjA4Mm5xUWlPaFgtMHlQQ3lzd19ZUkVhRk5ma3BqLTB3bURFSkVsZjJ2VmREMlVndjNlM0tWSGluX04zMm80T2wzb1R6ZjE1emt4RFctSmhDZVBPWWNxdnB4ZGJQX1plNFdGS3pfcmlIRkFEYTNZc0pYSGUxUWhuQkJuSXYteE1TdGV2VWtUOFBhVGpYWmwyUjVhWXk1ZGoteVZfRdIB6AFBVV95cUxQX1FKZzQ3clRoSGs3M3cyQndXWXpWdGtHankyb09aUUlsMDA0X0NBbWFtWUJzcHg1XzZwcnNwMjlUVWNjb2FKN1ZmX1FHU2FSQmo2S2FBRm5kZDhwVmdiekVDbmRMODR5d09faWhvdVk1OGt5b01NU0ptdXlXYkFPa1BUVU4zYXhxLUxCdW9XZG9TSXNsS2w1TkdMTzItYTRFYTFhOXA5MTh5bXNrNlBIMG5SYTV2dVRoNzRmdDFyQUxHMkE5Z2MyMnBoRGt2UjRNNE1Lc0dEd21COEtMX2FfNi1hdUpyb2FW?oc=5",
+   "date": "2026-12-15T10:13:38.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "La Euroliga aprueba la ampliación a 24 equipos, dos conferencias y regresar a Israel a partir de enero",
+   "source": "kirolakeitb.eus",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeG9VM1FJQVBHbXBUSmJzdVc3SzFJUG5xeW9lQ2dNNjJLOTZ1TnlpNkJVd013VVBmbERRTnRBVF9Ed0cwY0l2bC0yQXNTbG9ZUWVJZWpocUV1OGpmdlgxSEh3YnA2eXJvV3Q5OVhRbGtkMWJ5OHVmMjg4bzNXYVZJRmhCUE9rSHVpb2oxZ1NIb3ZpRnV6WGtoVk1zZWFtbnhXVGQ3R1czUkRVVTZKV09FNXcwWDZWLVFJT19abQ?oc=5",
+   "date": "2026-12-15T10:01:46.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "NBA: Rollins y Washington expulsados tras un altercado",
+   "source": "KarloBag.eu",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcm9oQV9uVkpZbFlXaHluNmhWdnprOEE5MmZrVGVhVEZOUHctNExHaG85QWN5ZmZoWURPRU5uWTR2SWlwZDJPZGxMa0t3ZGRzYzFaT2pFMXZLSWNNYTRrNGdkdE1mU0NQNWQzLVYtMnJ3S0w4bjNFdUJTVjYzVTJvRk1XSlFUb293R2tDX0NzWHBhR0xySGZ6SnFvSDlCQVhwMVNxV3hlQUl4WVF2bTVtOGdyMFFpSVluZF9V?oc=5",
+   "date": "2026-12-15T08:06:10.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "Web oficial del Real Madrid CF",
+   "source": "Real Madrid CF | Web Oficial",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQm1XRS1aRjBsQTRlYUludHJmVUgyNVlUcmFXelVsaXhQYWZ6NWRsRE9FTFF6OGVHUmJReVJfRnFGbzkyZEh1cmtlZzJfY2tUcF80SHhUMnljS19VOTJFa0tvXzBKbUdwTFFEY1FMWjNXazFmWFM5Yi1PV25zSHhnX0NZTUZrVndV?oc=5",
+   "date": "2026-12-15T07:30:08.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Capitanes de CdMx recupera la calma en la NBA G-League y vence al Hustle en ausencia de Karim López",
+   "source": "MILENIO",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMFBQVlZCXy1YdUJFYl9FU2FjZHgyaHB1bV9fLWFCZ0l0b0pyZWZ6Q3czVzJfaVNXRENjNXRaSWw1eWl2UlBfZVNyVWJTMzJMMWFEZ0pIMW9pU0hSMXZZdlQ5dnI3eVZQaE1lakZ5N3dIbWxFSTlPSHREV2RYUU13NWpLNTRPZEJYTnh1NDRpZVkxU0FtbE53dF9oRQ?oc=5",
+   "date": "2026-12-15T05:49:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Wembanyama pierde su séptima final en la NBA con los San Antonio Spurs",
+   "source": "MUNDIARIO",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWjdEbUFBQjZlUDdkdWl5cFJrREZfY1J4UGN4cjUyWFppMTRTSG5EWkZ2VDFuNXRnb1N1c0lRWlB6UWVXZi12LUY0Y3I1eVJuZUtEU3o5VkJSUXRhUzdYb3Ywc1pNbnc2WGFHaFdiM0gydlRWM1l6SGR6STliQzJxZmozTVpIdVdEclBtSHdMREZtMVhmakhHYUg2TXNEaE9PM2Z0UktiTGQxbG55YUVaNTBkQzlieU0xdmfSAb8BQVVfeXFMTkI0aXpGY0RYRmx1Vk5WdThDa0Vxc2FmNUx1ODRrcktfLUppUlp6Z3o2Uy1xMTZzaFB1V0F6WFBRQ2NtYUNZNUNEVTVhRGtjQVk1MXRoaGU1WEhuR1lWN2dQQzdFdGRhYU54NHdSR0x5Q2VvYnkyaGV6azA4QWFmMVJ6M1FRMVV1QkIya2lwWC1YWU01UklMMTYwZFdUUFExcjdrZUl2S2JtU2pNVG1Jb3BtZ1pOWXZqbWpHUDFMSW8?oc=5",
+   "date": "2026-12-15T05:41:56.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Resultados NBA - 15 de Diciembre, 2026",
+   "source": "espn.com.pe",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1CclpMb3dDX2EyNnZLMWY5Q2pocDZSRDFiWmxYNmlSN1FqY2NpcHRBcHliVXlZLTB2Ym9MS2cxM0JfTnNGTTJBVURpTGFQMzRfX3VtRTd4ajdvZkRIcEt6a0Fnd19RZWVfTjdoS1JtR05UMkE?oc=5",
+   "date": "2026-12-15T05:28:45.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Lorena Torres, directora de rendimiento de Ibiza y campeona de la WNBA",
+   "source": "Diario de Ibiza",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ2FYT0xJenF5aXdUMW5oVS13cjJybGprcW8zbjVZLUhsbjJ4RFNsT2hFTW9TOEFIUFFLb2p2VWRrRkNfTlNSdVFydUNKblhZVWZFRWVSSEJXV2tTVi16a2EzX1ZkZThLVHgyN1ZUWEJfemhMRDlXb3pyblA5NFZUSTdWbkR2LWhZc0dHRWEzYzludm5EUDI4TG5fWjBCRXF2MEN1dg?oc=5",
+   "date": "2026-12-15T05:26:35.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Giannis y el Heat siguen imparables; ganaron en Chicago",
+   "source": "AGP Noticias",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRFZXN0FuNjQxQlFCNER6REh1ckhmV09XTFZhTWxBN3JNUHNzYlNvLXVHM09sZXg2NzZqMllZMVVHQURqMGZpcVpuWVhtcmxqNlo1SmNtLVBFVHZCbXJDemFCRVNtQkZ1U05tZ2VUUVNQY0JfLUZGWER0cHJ1ZmhDTDR4ZnU0X3JHUEp5Ug?oc=5",
+   "date": "2026-12-15T05:20:41.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Resultados NBA - 16 de Diciembre, 2026",
+   "source": "ESPN Argentina",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5Y19YOUJsN25zaTdaX0FFSFJzelQxeTEtZUUzUUJkUlJQU2RTLTcxOGdENjlvaHlwYUdHS3ZJTkxFNFY2SUo3VHlsa0JKVmNFRGEyRXNjMkd6QjZ3ZVZmajhUMllGLTR4YTRyMFNyTWYxck0?oc=5",
+   "date": "2026-12-15T05:03:41.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Lorena Torres, directora de rendimiento de Ibiza y campeona de la WNBA: «Me fui de la cantera del Barça porque me dijeron que nunca podría llegar al primer equipo»",
+   "source": "Diario de Ibiza",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQakEwRWhjN3FvRGJyRkVvSm43VHpOTVkzVEt0N0NCTlMyZFdRb2drQmc3MG1BOEY4QlZ1VXVzVVVNVVMwZlZuV19TajlNaElQdXBoMFpFRkRJZkVXOW9iaDRfc21rblRJSTJadXplV1BMWGdfVkxmOXNrUTFkajJ0bnhUaDgtcXU5dmk3MXlocWdKSTJqQ1hEbl8tVm5FRXNFd2hZMWx6VUfSAa4BQVVfeXFMUG1TUWVNUy1tQjdNR0RhcGpSRjBJQlBTalpVQ1pRUmR2ejlBd2lHQ0wtWFByQW4wcHlhYnhOWUlsWnI0OTZjeEZPc3F5SlQ0eGVtWDhWTEVxUWlWaFhhTEx3c1V2UUduZzNqUFBCbUFaTWpoZUVqckJGSXZrX3BTaTU1VVRnMkdhbGlCQXYwRTdSTkFpa0IzMWVQQk5hRlM5Y0lVWFVEemZVTTdBMy1R?oc=5",
+   "date": "2026-12-15T05:01:12.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Los Knicks despiertan en Houston",
+   "source": "AGP Noticias",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrOVV3cUtOell6cDFqWGRTcEplQXpERVFiSEFuZmlsNDRtWEVMQjBCZWczQVlEZFlpeVZnVTVLdm1mY3k4NVJWNHJ1WGJ3c3pmWWtHaTUwTXZhcVhOUHVrUWwydWtFNExqUE9OUU9abw?oc=5",
+   "date": "2026-12-15T04:59:15.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Sin Karim López, Hustle cae ante Capitanes en NBA G League",
+   "source": "ESPN Argentina",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMzRiZ05BWXB3aWhXbHg4WnpNSDF0MkxwMVA2RnRNWXlfbmZvTzR2RXo5eUtjM184STlJRzh4UHl6dUVoTGhNaVR1ZXBVWmZ0UVNibGR4Uzg3Zl9yS0MyNDV1LVlHRGt2NnE5WnBIVUdsT1RoZjNwZVlMNkdRdjdOY3NEcXFWYXg3cUs2MXphbS1TTGUxNzhwNjE4dw?oc=5",
+   "date": "2026-12-15T04:56:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Resultados NBA - 19 de Diciembre, 2026",
+   "source": "ESPN Costa Rica",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9MUGxvQ3l4SzhhMDU5QWk5aklveVFuNHZHSXA0czdSSERQNUNMOGZnNVJjZjMzaURvZ0lwYU1lbmtaa3BBUHdQdENHVXZNWGptMWJhVU9ZZDNYb3FDbXctUmotUlVydE5jWWwxSTN0VnFrQQ?oc=5",
+   "date": "2026-12-15T04:04:33.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "San Martín de Junín y Gimnasia de Pergamino clasificaron a Liga Federal",
+   "source": "Marca Personal Web",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeWY1bVVCZVd4RTZTNUUxTWt4VXFxR2t2bkotVVZBLXgtU3BOV1dwWDAxTFJONXJhaE9kXzQ3OXJlRDBTckZ6dC05RnJEU18ydkFOdHdlRUVMWWFMTmNsV1h5TkdlNFk5aDhKUDBRYld3anp2U1puM0dJR1lIa016aktzaXU4aXk4OTNaMUowcWZUSFNERVBDR21NWHBqN1ZJa2JoZE5YWFQzU08wNDdUeGdiZ1duZw?oc=5",
+   "date": "2026-12-15T04:00:18.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "El Básquet Coruña sondea el mercado y no descarta reforzarse",
+   "source": "DXT Campeón",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPNkUxakNtUHJnc0FyZFRLU3VScWRmZjdvaXdJSHg4eVRIMG9OQ3o3Z0ZpV1lUcUhJZy1WRVp5TF84RTZ6LTJGdDhjX0tnakxFVU16Y0lnWjZoR2kxSzNUbm0tS1VaS1NWTGphWHNGVDBCVlNCa1NKY3Uxbm1VZ0xuZXdlOGo0LUUwV2Q1VDdILVdhdzktMDJOcjRtQzV0Z2FmSUhJVlhkbG8tSElBOHBrZlhUV0txUmJOQUdJZlJYMTBzZ1JkZC1jcDBod1lkaGEtdEE?oc=5",
+   "date": "2026-12-15T04:00:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Casa de Duke acogería Final NBA Cup '27, fuente",
+   "source": "ESPN República Dominicana",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU0VhUnFzU0xCNWVGX05iYUs3Yi1MQVVxN1BnbUxRZHZLQTNlWElKQnZ1NGZ6Tm5PdmNYYnRzeVAyM29mbXg5UVd0MFhQS25aWWpaUWxiSGp0Vm44c0xFNE1kOUF0cmtMNWxBdEQzSldBcWdZOVNJb2c1cmdRYVAtd2NKTThNdk82TTRHT29NanhDMGhfYUdYNUN2ajg5TFoxZVQw?oc=5",
+   "date": "2026-12-15T03:50:57.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "NBA: Los Sixers de LeBron James sufren una nueva derrota",
+   "source": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOTFMcUJGM3VBV2ZucmUzb3prN2tRZEthdW9CZHAwX3RzYkVoVUZnSVVLWVE0YjlJaFpEdXJXVXVfQ2Fnc3I1SDhtTFA5dzVla0ZLaUFkUlBVU3lRRG5rUmUxOWJHVjVtbUs1Wnk1QUVTSEVtVXB1UFQ3RjExUW1JZzQ4d3JsUW1DLTlLYmd2MnZwQQ?oc=5",
+   "date": "2026-12-15T03:46:26.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Salta Basket venció a Mitre en Posadas para afirmarse en la cúspide de la Conferencia Norte",
+   "source": "Marca Personal Web",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNQXJSSXlSNmJLYTlBclFseWs2V1lxYi1OTV9EQl9zSC03ZW5mWTRpRmc2aGE4ZkJZeHFuNENRRnZRR3U0R3ZYZW0xZWsxLUtPYkNQZFFWVFdDdHRNU19idjNXckxVSDlRdEstR3lNeDlGbDg0Y3VaOGt4bENFMXJXeHZYUVBEVmFjZTBfZXMwS1NCSUJkWG9NcEd0WU9DbmRwZi16ZjE0cmhka0h1UGxGdGU4QWtLLWlZUWFiN3BJcEd2NTBNU2J6SkVRaFVSSmtk?oc=5",
+   "date": "2026-12-15T03:41:58.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Resultados NBA - 18 de Diciembre, 2026",
+   "source": "ESPN Costa Rica",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1kZGZfbElpWjdFQUNkUmh4bmxJYnRKVUpiampuZ2N1bVlvalBOSlYzU1VTVnNCVjlOZFFJY3RXak5xY29CNHZrMUFMNFBzWUZHaXNtYmNGbHYzcWRYNHN1Y0VKdmhVSFZfZDU5WjE0YjN3QQ?oc=5",
+   "date": "2026-12-15T02:58:07.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Liga Argentina de Básquet | Mitre no pudo sostener la ventaja y cayó ante el líder Salta Basket en Posadas",
+   "source": "MisionesOnline",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQYks3a1lPdjR0VHFKTGZOc3JrTVNyRUs0bkFzMmRjTFhPT1VhbVV5NDFxNHJfczZpenBTSVNfVXdVX21HSWtaVWgxV0JYakY0eE5STHBmSEZaRzUtYXpzVXFIbEhHV19TQ3FLYTF2SDFYd0FWMW8yYVZGNUxpTmNScVRLZnRnc0poOTdNeWNzU0Y4Z3hsMjNnVXNKUTRqMU5XRHZvZjFfZC1XLXQ2YXktbmNfaUo0emlsYXI3RHRybHNNMXhEdTdQZ0FKeUw1WU0?oc=5",
+   "date": "2026-12-15T02:46:47.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Ruiz, el dueño del último cuarto",
+   "source": "pickandroll.com.ar",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94bE9TZ3VYYWlENGdabUxBYy1FQUhVS0NpZlNPOVRDNTRObkZtcjk4bzN0RDdsS1FQUHptNmMwT01uSWwtWXBhUk5LSjNham1uX0lOWVpvYUwxVmotOWQwYnN2SHpKZTdSTmFB?oc=5",
+   "date": "2026-12-15T02:38:14.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Hawks vs. Suns (14 Dic., 2026) Resultados en Vivo - - ESPN (EC)",
+   "source": "ESPN Ecuador",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1PWl8xSXBOWUNtWGZZQkY3Yll3Wmw0eUVwT2N5RnlsaGJCbkNBWTdsRnFSZG5ORU80MzlUQmlKRTFQZUZZbUQzVDNrSGNlT29uc0J3SHBKbTlEWFhtMVVORURFZFZLcGV4NTl2RzJCX2RsZw?oc=5",
+   "date": "2026-12-15T02:12:11.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Básquet femenino: Regatas consiguió su cuarto título al hilo en la ABSN",
+   "source": "Diario El Norte - San Nicolás",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObmxDNTRrTnZoRlE1ci1LNnlBdXNfaXhnR0V2Nm9leS1Felg2N3piejRyUG9uYmRVWFk4SUJlZ0lTYkNSSHk1UEdwcjFfMkN0WVlqekZoWU8zRVNjMk5OWF84dHEyVG5wcnl6YWU5MFA3S1lNU0RRSDZ4SThuRjk4N0xVNFA2TVRlUzBjTjB3VF9sWV9MejcyUEVjeWJkTjBfV0E?oc=5",
+   "date": "2026-12-15T01:45:29.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Liga Argentina de Básquet: Regatas llegó a Mar del Plata con buenas noticias",
+   "source": "Diario El Norte - San Nicolás",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNT05CN2xXTndHcDZUa0JyaE5rTzRDWGlqZG8yOTZZQzgwd2RVVEx1bEpLNl84c0FiWVZLTzhUYnp0eXMxeDRVcEdPQnlYLUg2Q1Q3czlYLUpVR1lMYjFLSWtCX3VVQmVXdkV6MTlNZkZ2WVAtX3RoQmxVS2ZBai1yRlp4ZmRKTzEzLXVTSEdLWmFWLWROeG5aQ0hNZ3VSSHdXQTJRMHVGOVo?oc=5",
+   "date": "2026-12-15T00:23:38.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "Baloncesto Europeo y Asiático en Vivo: Euroliga, Liga Endesa ACB, BSL, B.LEAGUE, KBL y NBL | All Football",
+   "source": "懂球帝",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9abGxtcFk1OHM1TmRtWGw4NC02OTlkX0hEVlpaejFucVlpc0Nib3YxV2x1ellwZVRNOTRSX2hhOWx3am40WUhrNTZOQkpjdw?oc=5",
+   "date": "2026-12-15T00:08:22.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "Euroliga: Resultados en vivo, partidos y tablas",
+   "source": "365Scores",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBodnh3Z0pVV00xWE9DOHBSeDBfNGZMMlZrOHo2Z21Bd0V1SE5yel9WbVZsWDBvaW1saTdHVE1pRFlhU0xFWnJmcm5HWHpHT2RtQ1Z2X2pxS1h5RURUXzVqUEZNX3JuOWRITXVsX2xn?oc=5",
+   "date": "2026-12-14T23:59:29.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Wembanyama enloqueció a la NBA con 46 puntos en triunfo de los Spurs",
+   "source": "PrensaFútbol",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1tanpkREFHWmpGcFpxcVZ1VHNsYVFsY3FLZzZBdnZMUkJyQmZLRXlxQWF0a3ZhS3M5czZsTGwyVmowUGRFcDV5Y0ZWT01GSF9mMEpLVnp4TGl4aHotYmZpNnREZ2JVaTg5ak1YcVdEcmk?oc=5",
+   "date": "2026-12-14T23:36:21.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Celtics - Wizards en directo | Última hora de NBA en vivo hoy",
+   "source": "MARCA",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdkJWNVRSMXhmUzhTN2ZIdGFWR3lMTHMxX1BIUHdKeV82dURvS09BODgta0FLWHVQVldPVkdvamVPYlVad2ROYlc4andfVHFQNDZSOVFXTmRmYl9rLUFNOWNZbXlsbHVEc2JZaGo0TzhSRGN2d0tQM2tVRzhxTEdOcVh6QXlTRDc2SGljclJQa09EM2NYS25nNml3bGNkME81SVB3WHZYZWJLdWVSVTQtZFNid3lMR01IeElTb250cWotUkJpSDdJ0gGmAUFVX3lxTE5TMFNXUkFkVGJ3VHFSLVlvcExXeTZ3RFMtSEg2WlZvazVCOHBEY1BCV3RyWnlpT0pRcDE5R2xjNG9OcU03R3NpdmY4bWFZeDlsczdEWG05YzJWUGk3TFBydUJ5QmZQTXpYb2lBbThCTkh4QWwzeEdxSU5aODhvcERXUG14TFhINjRGdXhPcmcwb1ZqUVVUSTlKZEQ0ajRya0xrXzVvWEE?oc=5",
+   "date": "2026-12-14T23:00:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Magic - 76ers en directo | Última hora de NBA en vivo hoy",
+   "source": "MARCA",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUUY3eDJkS2VuejRCdVpEVzJUaURaOHZzemlmVmZnbm12NVM2RDAxTDFKMFpSY3hzZ19CVW1CUnFkTmd3R3FtN3dyVTdCbm9VWjBXWEp2czZ1aTZzaXFpejRBcm9CQVFKWHVia21CM0txUTNBMlUxSTNvNk1DdUpNeUxrUUtnZDZMMHg1eDgzWmszRktibk0xcDlRRXNQSGdj0gGgAUFVX3lxTE9RRjd4MmRLZW56NEJ1WkRXMlRpRFo4dnN6aWZWZmdubXY1UzZEMDFMMUowWlJjeHNnX0JVbUJScWROZ3dHcW03d3JVN0Jub1VaMFdYSnZzNnVpNnNpcWl6NEFyb0JBUUpYdWJrbUIzS3FRM0EyVTFJM282TUN1Sk15TGtRS2dkNkwweDV4ODNaazNGS2JuTTFwOVFFc1BIZ2M?oc=5",
+   "date": "2026-12-14T22:30:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Con vista a Paseo de la Reforma: Así es el lujoso departamento de Shaquille O’Neal, leyenda de la NBA, en CDMX",
+   "source": "El Financiero",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdVc0bVdZeHZqWmZna1B0VmhCREU5TXJGWC1qcy1PZ2pORHBZNm52aXdjSlhabUhRdzhZWTdWcmhWdGRYSUxKMVNsLTEyeHJaQkUzQU81WlZkdDQ0QXROSFpnbDJtQXZTRVE4S3BZWmpsLTZYc1VwY09DYng5WlVpN1d4UjlheWdwa3JVNzMtS0xUcWtkdGdZNDlzSlBfbHhVUjdDaFpuNHF6RlVZRzVGcm1VbVU2R3NDVFBjMzZXNTR0T0ZMUUlZaEhn?oc=5",
+   "date": "2026-12-14T22:22:09.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Un domingo a puro básquet en la NBA: Wembanyama brilló en una jornada de remontadas y sorpresas",
+   "source": "Diario Panorama",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUlh3T3JSeFhFRzU2X19PQmwybU1yQ2tYbTZ6clF3ZFBNNEJiNTJWSkRGR1JTRzBsRWlPYkEwNE5VNkhSc0hDT2Y5bVBMRXE3WlotNTQzaGlCRGptaFFOcE9TT3AtSlJ5TVU3R0VheXlHVEk4RDJwTUFXYW0tS1VQUGNwU0dScHVYOGhsd1F5WHRtTXdTV1o4UDhCdzRIUm9BOVlCM0xzM2FiQld0RmxSMC13S3dqMkRX?oc=5",
+   "date": "2026-12-14T22:18:07.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Sophie Cunningham revela su realidad financiera durante la temporada baja de la WNBA",
+   "source": "marca usa",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNaDM4YzdicFV5VWhwSHYyTUYydEc2Zkp0YmZ1b1RCSjJFZHI5b2VkRnJiTWxqckpSN3M3Vm5Vc1A5NHpKVjJnNnVqWkYxRkVjcWdJTDlqd1V1TDZmSllEVGNxSzB6bDEwOUxGZUg2NkFnZGs1cHVDdVBhSDBTS2ZRV19UNlcyYTFleGFTcHZXY2hVSzNuOXpsWm5OcUxnSGVudGlSSFlzS2diWDFuem1US0dmdEU1TkNqNHN5c9IBwgFBVV95cUxNLV8xZGxyWUxhcGpBT3UwaW5pWllQZVptZG9HczZER0ozcnRDMlMxT2JuckkxRTNCT3FrN1JHMzdSVVIzVG9YSzBvSkdnTnFiQzFxU05ua1hEUUlsdHYwSjJtYXYtYkE5anZsODlKVzZLdU96QklIM1p1MklnYXpldFU0ZlJSRG1aU2gtTGdiblUtWXhSTkoxaTNDSFFPZ1dNZjZ6Z2UwbHZyUEdVRHB3c0NHYlFHQXhaUlhsYURuSlhDdw?oc=5",
+   "date": "2026-12-14T21:25:07.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Ránking NBA: George, Davis y las mejores nuevas adhesiones",
+   "source": "ESPN República Dominicana",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYXRTMlFvdThRTTkwZk9ZWjk0MVM0RUQzVE1yQWM1V2d3TzBESl9sbHN1bUNvSGFtZ2QxanJsRl96T1ZyelYwOGxOemRBQXNWOF9BcGg1cmYxRnZRU0xod3YxQkl5T1dNejg1Y1NrMFVNLVBPenZtczVLc0k3NjZlZFZ5LUNaWTZCMzA5UHg5bUVQVncwLW83SFAwOUZ1a0hPY0d5NUsyMzFLckU?oc=5",
+   "date": "2026-12-14T21:16:03.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Nets vs. Kings (31 de Dic., 2026) Resultados en Vivo",
+   "source": "espn.com.pe",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUWxNVjVBRUQ4THJ6eHduV1huN1Q5R2VXbnd4X2NjWWJvU0loM3RvNTRnNTEzZGNtTHNRczM1SnRZUnNFTnI4d1dHem00dHhWVlljOHdpQlJ0dHJCYmxpdnJYYWlfemk2WXJHQnpsVnRDNWVTdzRlLUJsTXgyeXd6OQ?oc=5",
+   "date": "2026-12-14T21:15:25.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "WNBA to open its 31st season May 7 with the Houston Comets’ return and a 50-game schedule",
+   "source": "La Nación",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUzMwekFIOWpxOFp2TDY2eHVGdmhWMVlZV3dzaU5VV3ViQlBiWWY2S0pnTjhENUFsLWpOd0dCUVFDOHFpeUZJdXBTd2lUWXQydTVTX0F0NjB2NnczeERqRjNXbllITkpsMTdncm12cVVSX1l3RkRXdzBnWDZCNG1KWXVVT0dORkhVcUJoTzAwOV90d1paUWd3SGhfeEt1Mnhla0Fmc1pybjB0MU16S3VZZmozYUVGV1ctWGhaaVVrWElZN2NmVVVobDdnSVFMUQ?oc=5",
+   "date": "2026-12-14T20:52:00.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "La Euroliga confirmó el formato con 24 elencos para la temporada 2027/28",
+   "source": "Marca Personal Web",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU2VtRVdWclNkM2tvNkRUcjdiWmVUX0c2N2N4a3h3MGZuSG1id2QzZVJVVTBMT2FCTEtmcEkyeGhCUkRkUUgxM0NIdzRlNjlLMmVoRHRnVTlYX2hzRG9XVFAwTFhpakRaV3VYdVVjVjJUa1JqUjdZRUU3UHBSUktsY1pVX2dHYnJtVmZsMTBpaTNyazVsOVlOUGNua2FDamM3bGNab3ZiYnNOSU04SWJwZlY0MUphZkU?oc=5",
+   "date": "2026-12-14T20:38:42.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "La reforma de la lotería de la NBA podría cambiar la trade deadline",
+   "source": "懂球帝",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81ZlU1VjRQM0FNZ0JydnhSdzh6cE92ZXd1T1dyZ3BDX050dy1HbEpiam9ZOVc0bENjT2IwZEJVUGVRU29tZ1BPWDR1aTlvblk?oc=5",
+   "date": "2026-12-14T20:38:18.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Un Comu entonadísimo espera por Barrio Parque",
+   "source": "República de Corrientes",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZldoU29IVDlZMlM4TjM5SVpUZkpBdlI0UFZJU081Y1ZhVmxQYXJSSkU3TEdaUmo1cldSdVJuelprVnNCUFJVNk01bHU4MGxSTFUtS3RZQXh1bGdrLXlvcGw3MGJmTlNjUGRrdkVWbENtZ2NMUHNXVUFzNEFJLS1uM3FQQnBZOU5kUVJCM2V2UlFFZzg?oc=5",
+   "date": "2026-12-14T20:36:29.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "YPF vuelve a ser sponsor de la Selección Argentina de Básquet",
+   "source": "Marca Personal Web",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcEc2SDBUekNMbmtDeFF1eWNrMTNKNC1aUlY0UHg2bXNpNVpVejdQZi1rcGRnak45YWhKajB5alVUeGViaVRHNE1ELXdZMk93SGVjTWdqNUJvS0RZLVRlNFhkY2syYUFBMkIyRVc2MEtER0RUYU1Pa3pLOXZ3Q1VaNTJYZWxRNzNPUGk2Z2RnZzhuRWxvQWxCWVo3b0dWalRVRmlkUHhPYnU?oc=5",
+   "date": "2026-12-14T20:33:06.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "Real Madrid - Bayern",
+   "source": "Flashscore.es",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSWl3SlotYkNpaGNHZFFfMm9abFd5UERrSHAzcEt0dlFmaUltM0xuazhTdHRkQUplNnhIQVlORjZBQmV6QnlkWkdSdTR4QXctMXZUMmt3amJMWE51b01lZGxjSjVSSkw1ZWh6MWtKMkFEc2dwVVlfcmhoT0hZUXllZTFHSkxmSVE5NUE?oc=5",
+   "date": "2026-12-14T20:16:53.000Z"
+  },
+  {
+   "tag": "Selecciones",
+   "title": "Portada | Noticia | La Selección Argentina de Básquet presentó a YPF como nuevo main sponsor en Neuquén",
+   "source": "Confederación Argentina de Básquetbol",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQY2hvT3JTY1JyWVpLcHY5d0Q3UEVweXhxZVdtVFZIY2YtbGE2Q0ZGMW5TQ1hsZnZDYU9kdHVoQUhhS2tkcTl4TzczeEVtZV9fbVVHeTd2d2d4QUhYZVNyMEdaay1Va2twWV9yOUxFSlhHb3NrVjV0dUR3NEdzYXJhWVBzREJxSDUtcERBWEFuLWJiTGFTUHFqQXNOdXRpSmFtMC1GRjV6Z3p4WmtkWHJ2VFp6T0dLdm5vZjc5bDNxV3VoWmUtWm01MUtkZE9lcTlHU3BkSA?oc=5",
+   "date": "2026-12-14T20:06:54.000Z"
+  },
+  {
+   "tag": "Femenino",
+   "title": "Caitlin Clark y Sophie Cunningham podrían tener un comienzo complicado en 2027 con la nueva realidad de la WNBA",
+   "source": "marca usa",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzh1RjBlb1RCa0RQV29NM21tb2poWWFkS2V4N1I2MVlnWUZvVXkzdXYwMEVFQ29lNl82VGdfQTZiZ1ZlRHJXbzBXVEc4dFpmdTdGYkg1blBMS0FuQmQydFVXSk9qUFBaT3hqMkxtSWxIS1V0ZmFLTHN2Yng4aTV5cWozejc1MUxWNF9kVkJkekxZQk1XazJJaUt5bjc3czRZVDExQmtTSXdtUElyY0h1ZHp1Z0J4cnNJbTVmSU5wd282cS1V0gHKAUFVX3lxTE5QMVo3d3hjRDBUdEhsdjdPMy05OEVid0NZUmFRQzVuOWJWLVVKalUzaUJlVlJhWktfaVFEYWRLNzJ4cmotQ2E2NGQ1WFlJVWpMZWd4QnRPbHZHSko2Uy0ybm95Z3RZbnJMaTIzWEhfdGZOZFFIV2MtZUVkZVlKTWcwLWRYR01NelVDZ3EzUlVNMThrTHR0WFhuakt5elp2ZHM0QWI1Vm16cEtaS0F5b2EtNXpUSFZobEd6dWdXUTJlV3ZSNUdNWUJ3RGc?oc=5",
+   "date": "2026-12-14T20:02:08.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Tras caer en Corrientes, Salta Basket enfrenta a Mitre en Misiones",
+   "source": "Informate Salta",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcFZjTlNERVRUZDVLaU5xWmJ2bUM4aDFnZTFfMGs0RklqUmtCZFpPeEZ4WDJNa3E4aGJVZTA4UFktd2lyR2h3dUVWc2EzUHpPOXlMRmZObjBYV2k0amlvWElLVmkydFlfNlh4em5HWWFXUEttLWp2cXJrY09VbmNfUWc3SUdiZ1RDbVpVWFRyT0lYTmVXV00wUDZHSzhpVi1OV29MWmIzMVJTVmhkT0FCSXVJd25GbFlQUTVPUHZySXFNVnphVS1UYVdNWdIB2gFBVV95cUxObmRHNGhNbTNpMFJsdk14QUxyZWU4VkpXVzJGYy1GY0hzcXlSSzhKTVQ5WnlnRURCRDlURGRlRFdWZ3BFeG0taXpxaGVMN09fSWs4cEUyeHRweWZpa0FQTkl0eWlSd0tnZ2dDTnhXWWR2WTY5ZDdQMUIwekxRRDdqYTdPQzB5RG9pcndQSVM3WTIwbXd1WDN1MmF4c0ktQW12bElHcVVzSnpORUJzVGdFWjhJYWtfdjdvY3RwZHhOajV5bXBvanN3eUEwc3dnb2pibE12enVkZ09yZw?oc=5",
+   "date": "2026-12-14T19:30:00.000Z"
+  },
+  {
+   "tag": "Selecciones",
+   "title": "YPF vuelve a ser main sponsor de la Selección",
+   "source": "Uno Contra Uno",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYlB0N0VJU3V4LUoxUU1IVzFPLWwtOVc2cFFZencxaVNLNGJtdl9OY3l6SmhxNWF5UDJ1aDl5SHlXYVpzMk5RYjFab2xiMFlqSXkyeS16RW83NGpPX0Y4RmxobXRFd3JLVXVDTjNSY183dm1iakY0bjJuUGZ1eXg4aVk2NkZkaFo5R0ZkX3l5VzlJNUE?oc=5",
+   "date": "2026-12-14T19:05:54.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Ránking NBA: Paul George, Anthony Davis y las mejores nuevas incorporaciones",
+   "source": "ESPN Argentina",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVTRXTXY2U3NpQU9SME5tSnF1V0VPSVk5QzRaS1dSYlZscUY0bWUzLU5vN1UybkVPcDFMS2J4aWI1RmZaMmFzNldvWGhwZWIzbXhHMUxQYkc3ZXNsRGpPdm5Uc19MUDBTdThCOXBSM1pnRlZRT1VqcDg1NmJ3ZzRtXzh0bE9RLU9zTXdOcl9tYkxhdzFBczRKTTdvNkpIU09ycDZWU2RlWVMweFk?oc=5",
+   "date": "2026-12-14T19:02:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Houston Rockets cae ante Chicago Bulls con 5/29 en triples y termina su racha de siete triunfos",
+   "source": "懂球帝",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5QM0tpcVRadkIxb2I5VTBEM2VYcWpYSHk1c0pidi1YQTRHMkpBQ0t4cHhORTViR3ZSSC1LbmRjSlppWlhFaF9PX0ZPTDMtdG8?oc=5",
+   "date": "2026-12-14T18:21:21.000Z"
+  },
+  {
+   "tag": "Europa",
+   "title": "Pedro Martínez confirma una salida antes de enfrentarse a Valencia Basket en Euroliga",
+   "source": "Superdeporte",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPa204RnJSRTRIN1UteUR6RHVSYzRYMjlqdVVpdmNObGNtbkJya09HWWE5b2xiQ2VwT3FiWmlWTWN1RDJoTlRUNmdLX2lRWkxnVi1UcGh4N2d4bVpJVHlXMmVvSzJmUmZVUnFpMUViYl80QlI4dmlvRVlTSFFSREhDWjJfU2p0bzFHc2NtTEdiWmxrb0NqOVhteHhIME5tMlFDaUhfenJQNXNOMDdIektCX2tn0gG3AUFVX3lxTE5NbkVvSWVHOGdmb0p2dy0zR051OEUyZTk0WGZ6WWZlNEZ2NUJBbzlvRlpjMS1ETDBvSE5PRjdFMEtWSXNGcDhTdld4dkZDR043a01sTjVTdGFRZE9kdHRtSUw2X3hGNkJ2dTBwZ09lZlcxUTZFekFPSGt5M01sblgtLUhDai1HX3ljRmFRVlk3YkR6Qm1GNFE4MkxSQjFVRWRVMWllWG5Gdy1jZUc1dU9aZWFOS2xJNA?oc=5",
+   "date": "2026-12-14T17:44:56.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Liga Nacional: Atenas sigue en racha y Oberá se impuso en Mar del Plata",
+   "source": "Olé",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMlR6NlBZLVhIMnp1WGZLMTVTVWh2M3g0SjBwV3VlWFY2SHktd1lRZVd1NVRzY2lQaWtJc3N0em55QjAzRGNsNUZtOXh6S2VJN1MtMDlQVjJ3ck13WmVZR0daMlMteEEtWHpVYUU0WUZ6R2doSVNhUnpoUzBOQ0hEWTZ3dTZwRzN5alBjRkhhbVZMT0wwX1ZlTnNEQkVQSWt1Z2Rj0gGoAUFVX3lxTFBuTVp2MXpUeGF0dVBJUEk2bWt2MFJzVUtaVERXOTctNFN0VkJ2R3JLNTBoMVF2YVRDU2laZWpPYjBhbXBxdHE2Si1HQ0hLQUdxamZfeDhaWFI1dmRlUUN6eGtYR0E4bUE1Y2NOY1NrT3cwQ1dDNEZ3SnItVGFTMDd1N0s1RkRlcmRFMmpELWFJUHRjSjIxeW4tdTFBWkF2WDVYVXZVaTZmYg?oc=5",
+   "date": "2026-12-14T16:30:12.000Z"
+  },
   {
    "tag": "NBA",
    "title": "Los Spurs reviven con Wembanyama",
@@ -30,6 +436,34 @@
    "date": "2026-12-14T15:17:11.000Z"
   },
   {
+   "tag": "Europa",
+   "title": "Leyma Coruña - Real Madrid, en directo: partido de la Liga Endesa, hoy en vivo",
+   "source": "SPORT",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONW1ZdzFuMkVPSDVLNDYteU5kRHZ0dkRBTWN4TEljeUMyY09ZU1FxOEdWaWMtd2NMdmxLeFE4U1RxLVNrT1NXSmRHS1VNRHhZR1Nac0NPZy1wQ2s2Zldub1hUT1E3bnZxNER2ejRuRzVzT2JvUTYzZ0kwb1FYNkZ2Q3kzbV95TlhjZlVFMC1WSdIBjwFBVV95cUxOTEZMWE9HaVk4eTZvSGJweURWeTFaRzhZQWNBeWRhLV9JY1JmUUtISUxGbE90X1o5RFM2dlFtNjFPMDVvOV8tMDlKeTBTRi1leXM3cVFEWmZDTDBDMEZWYmRKZF9xYkZWMUhBQmRxNi02eDZ2Qy1YaGpWdWNlb2d5OXh3c2UxTDNFMFlSck1RUQ?oc=5",
+   "date": "2026-12-14T15:09:13.000Z"
+  },
+  {
+   "tag": "Argentina",
+   "title": "Villa San Martín cerró el 2026 con una derrota de local",
+   "source": "DataChaco",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbmpDR3lOSlowZjFDM1UxbUUtSERWWm9TWGNyUG13RUgxU3BUTnhSS0VqRDBwOG1RNmNjYVo2aVlfTXRBRE1hS0FrN3A1c1VXYUVMOUUxaWdoUlFSQUFEeVJzMERpa00zZUhSUkZfQlEwLTJxd0RBdklTNDlNZjJwNVhDejF0UG8ycWpuVGt6S2doUQ?oc=5",
+   "date": "2026-12-14T15:02:58.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Derrotan Celtics a Nets con 36 puntos de Tatum",
+   "source": "El Mañana de Reynosa",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcGdYNG9VS19UckVFa3NVTGQ5eEM2TjktZFItS01WUTZyVnhwRmhwY2k2MTdyeVdZcFBPN2xyLUhyTFl4Wl9PMzBMZkhqdWpwQWRXQVJ2UVpIbkpLcnkwVjFBUFRxSkltQU9Pa2c2X0pFdUVGaHYyaGVMOC10UnU0M3FDYUNHX1duYkRobVgyLWZQLTZjdWV1ZNIBngFBVV95cUxQQUdKYV91OWFfenpJZm9tSVY2dmx4Wno2Q3VFdzBaTkpJd2gwNmtFY1lvb191ZVZuUllQdkpqZ1NzTHAxZVlhdE9oMFVjMkdqWWpPUF93WVEyMWJVbXlDbHJua1h1RVR6Nm95bVB4UzJRQkRNQWdlR1pmTHJJV09YZzZLX2ZzOVh1T1ZHWjJNOVNUZ2t0ZmkyTkdkT0tqZw?oc=5",
+   "date": "2026-12-14T14:50:00.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "Celtics ganan su primera Copa NBA con triunfo ante los Spurs",
+   "source": "El Deportivo",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZlEyUFZ2V05KeE9oY3RXdnpBV2VNX3lrQzRtOXgyLW9LbXFkbm9IX0lGYy1wR0VYUUFLV1lnaEpRZ3BUU0pkTVdxd0F1SkdsQkE0QVU2YmdaLVM0Tjh1bFh2MHJCZGk2VnlDdm9CbTJuQlJRMmlzVEl1UnZ3QUxRaUZwVnRqQXlNSmZKZzFoMWEwTEZOSzNNbEFNOGNhRFNIWFpZ?oc=5",
+   "date": "2026-12-14T14:36:29.000Z"
+  },
+  {
    "tag": "Argentina",
    "title": "Ciclista tampoco pudo contra Villa Mitre",
    "source": "Diario Democracia",
@@ -42,13 +476,6 @@
    "source": "NoticiasNet",
    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPdDV2MFE2VDJ4Um54TlFqbFpRaWYwWWYzQ0xObkVGeV8xVmZhcklBaDduRi1TeUM5OGV5SEhKOGVLeXZIOUplOEg4MGM4MnZQZFV5SFVIQnB4YkJNTWpCXzBUeFg1NHpFVEhLYkJPRjNiMko0R0NMcU1jb1FrUmp1TlRHNjJSdGliWS1JU1JYVGhRRnZ0eElVMkx6bk16M0FXQzZiNTBhRWVBU0JpUXl1WWZDQjZvTi0zdkhBQWhkcVNsYWNFWEMzaF9yb1FubHdYeVl5eGtpb1EzTkpIcHZUM3VCTWVnUktNdTA3emdR0gHzAUFVX3lxTE9tdTlITDhCM2xFc0FZU0dVMTIwWTJvdVNPX3JsUzJHb3I0aFlGY2xIbzBkMHdSQnNxZ0FBZjRyS1pxQ3g5QUJpUy03YmNmcDZTblRadGdGajMwaW4xd2pkQmxyQl9zTnlTZHFYU09CZC1QYzlMLTR0QnVyQ0NQYnB1aDdiMXBTWm5sZ0pXek1BTEFJc1ZqV1Biekc4dEJwLTR5WC1GWHpWMk5uejh4TVg2MHZnSFVNNG1NdEN1dE5ZWDROeWZCTTNVZW1rSzlxbUVJM3U3dGswYzZzQVFSUVd1cmpCZEpoOHlKWjNLRllEaFZGbw?oc=5",
    "date": "2026-12-14T14:03:59.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "San Antonio Spurs remontó una enorme desventaja y Chicago Bulls consiguió un gran triunfo en la NBA",
-   "source": "ESPN República Dominicana",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObDBXX2ZMbnhHc0lyemFpMERPNG9OeTFxM2lRQmFHQjBUcFU1SHZ6YW9OQ0huSzhUN3dQRWpxMU9UT2twWGxVdmgzajlWZlBESWx6WHlPc2VlWmZmSWotZmloSjh2bHp6TWVvOUJLWXRQSWMtOGtCbGRJSVF5UEk5UGM5UUhMMjhSS2hRb0tHSllsMDJxMVgzQ0dIYTRLNDQza0M3WHdpb2VsRmxPYndnM1I5YURmdXRwU0NZUg?oc=5",
-   "date": "2026-12-14T13:27:13.000Z"
   },
   {
    "tag": "Europa",
@@ -90,7 +517,7 @@
    "title": "Liga Femenina: Boca superó a San José en el cuadrangular",
    "source": "Diario Xeneize",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWFROcXBLSkR3UEtSOGZvQ2I3bEZmb2dlYmk4NlZmaGZ6N1g4Z3JQSlVTS0FCemJIWDk1ZXRpNXlqU0Jxa29uQkVZVG1HeWE0UHdvN2VCRmxZck9qOUVtVUdGZHVjWHROU25UU3pXa0VhT3ZRRFItdWFRdzhqV1p4My16ZDJuUVFDejhSdTJtel9KQngxT0ZNMjZVMnZlc0Z0QkJN?oc=5",
-   "date": "2026-12-14T12:59:15.000Z"
+   "date": "2026-12-14T12:58:44.000Z"
   },
   {
    "tag": "Europa",
@@ -103,8 +530,15 @@
    "tag": "NBA",
    "title": "Rosario Arena Sports consolida su Club Social y prepara su expansión regional junto a la NBA",
    "source": "InfoFunes",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxORk1DX3lBeFBfRlE3b0dDeXE4RWo3ZC15VUpQSHNVQUNjczdpUWhSc1RvbU51Z2x5bTlHNzhkR05fU1B6dHpsQjhyZkFOUkt0N1Yyb3ZVRjZzTDJjcm9jdHBBSXhKRTJiSWV5QklpYWFzZlJ6Y1g5aVN6X1FlNzZfS09MZ09hS0FNVHFaMTlNeGk4VkhobnV4ZVN6Y3NRbWFRdXcyR0JwM2ljQk1uUFAtcjlub0tWX2ZYVDR0STU0NWdnOUNhRkdJaUl0Z0U4V2FGVVRUb0lSZmh4T0xSRWpRTkJRcHFWVlM1bVZ4UlFsZVJ1VVFWTEZ30gH3AUFVX3lxTE5GTUNfeUF4UF9GUTdvR0N5cThFajdkLXlVSlBIc1VBQ2NzN2lRaFJzVG9tTnVnbHltOUc3OGRHTl9TUHp0emxCOHJmQU5SS3Q3VjJvdlVGNnNMMmNyb2N0cEFJeEpFMmJJZXlCSWlhYXNmUnpjWDlpU3pfUWU3Nl9LT0xnT2FLQU1UcVoxOU14aThWSGhudXhlU3pjc1FtYVF1dzJHQnAzaWNCTW5QUC1yOW5vS1ZfZlhUNHRJNTQ1Z2c5Q2FGR0lpSXRnRThXYUZVVFRvSVJmaHhPTFJFalFOQlFwcVZWUzVtVnhSUWxlUnVVUVZMRnc?oc=5",
-   "date": "2026-12-14T11:25:00.000Z"
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPYXNQSTB1VmVrazJYYzU0QXRuTmFyS05wNHFBYWlpbUxXOHRJd1oycXltRFdTMlZ4UEdYbXJuLWtyUzh6alRwOTNlSDk4LVZrQnl6SURRS2xhSGkydjl6OThocFFudDNQSE5aM1hraG16LUVpYXptMUI5c2J4aURxN3lucHRJS2VHX0RoSTlsWWZxWmFSZEdlVGRjRUlFSGY5WnVMQUotWnBfei0welJyaWlWRU85YTRrTmdST0lEZTV1RFJfWTdpa0IzQmJUMDRGUXROLU1WLVdKVmlWd2xXdl9TTWZ3SVF10gH3AUFVX3lxTE5GTUNfeUF4UF9GUTdvR0N5cThFajdkLXlVSlBIc1VBQ2NzN2lRaFJzVG9tTnVnbHltOUc3OGRHTl9TUHp0emxCOHJmQU5SS3Q3VjJvdlVGNnNMMmNyb2N0cEFJeEpFMmJJZXlCSWlhYXNmUnpjWDlpU3pfUWU3Nl9LT0xnT2FLQU1UcVoxOU14aThWSGhudXhlU3pjc1FtYVF1dzJHQnAzaWNCTW5QUC1yOW5vS1ZfZlhUNHRJNTQ1Z2c5Q2FGR0lpSXRnRThXYUZVVFRvSVJmaHhPTFJFalFOQlFwcVZWUzVtVnhSUWxlUnVVUVZMRnc?oc=5",
+   "date": "2026-12-14T11:25:51.000Z"
+  },
+  {
+   "tag": "NBA",
+   "title": "San Antonio Spurs remontó una enorme desventaja y Chicago Bulls consiguió un gran triunfo en la NBA",
+   "source": "ESPN Deportes",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU3liT1lkYXRHZmkzemNmVDdLVTV3b3d6ZlJqRTRGd09XYnFXUjk0bDRVMFdka21ieS04ZTVkLTkyTGQ3QUFqcXNFbVJFYkR0ZFNuOGxOWnA5NXNVN2JfOHFBTVVOYUFPNWRYNmFPQjNvV0hGTnZXYm5JbGFGd0xGWndGZ2pxS2V5dWxFM2lfSWsyWlNDc01OeEUwQTVKRmxYbHozeDdUNWhJRWowMVUwS1FsdmFSbGNJdUgtVGdwaDF1SXJy?oc=5",
+   "date": "2026-12-14T11:14:00.000Z"
   },
   {
    "tag": "Argentina",
@@ -114,452 +548,18 @@
    "date": "2026-12-14T10:50:27.000Z"
   },
   {
+   "tag": "NBA",
+   "title": "Michael Porter Jr. brilla en su debut con los New Orleans Pelicans",
+   "source": "KarloBag.eu",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbkt3NVA5d1BsbDA1b0tCTkdzZkRSZDlTTEE3UWQwSHFGaF9WYlFEYmtaOE5FYTNiNWxGaGo3cVhlbDZQdzZvajNocUxDOW1ha0ZKMkZQSnE5OTAzNlpVYlhOUHEtREl4WmtZZjdCUmppYnFHLVJXX2NRS2d6NXZVZk9wU1Y3TEU4LVhOZFhqVDhRd2tBQklETG1GdHJCeFVybDFQX0ZpOXIwSm1vdDl4OFBIQ0JudDZrdG1J?oc=5",
+   "date": "2026-12-14T08:21:49.000Z"
+  },
+  {
    "tag": "Europa",
    "title": "Christopher Theoret firma 39 puntos y el Baskonia se impone en A Coruña tras remontar",
    "source": "Mate al Aro",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMFZNcERMamV3Z3hWSjdhaVphNnpqeEpadkhMQWhaOUY1enVyNU9lb1k2c2RlQ3pWWDdBOFZHWUJ6NklEaDIyREQ1VXpsLXBlTUpnWVN5ZWI2U0UyS0hsOWZMS3lXckpxdlZjTHdsRVc4QkJZX0IwbVMwTXQ4Nk9iUmxlX3YwOWlnNUxyN1JORm5HVkpwV3c?oc=5",
    "date": "2026-12-14T07:47:56.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Boston Celtics vencen a Brooklyn con 36 puntos de Tatum",
-   "source": "KarloBag.eu",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcWQ3dTdwLVM1M3V3UVphV1dFMEJ3YjluTXd3SGU2TU1iaDJHWXF3RmxWMFF0eUhZZVE3MEJLSjBCV2Q2ZDJtQlJ2elZhcmJJUkFGdW81NkIxM3dNNWN2VGlPR0VneTN6bDJrajE3YmVLTW01MTMybENPaFEyMThMVGVFdGV2S2MwNXFiWlJmTWY3WlJjR1c0RXVieUV0VXRDZzd2cTZ6dFdkM1dKeG1PSVpPQnJUd19vTjl3?oc=5",
-   "date": "2026-12-14T06:10:44.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Gigantes con pies de barro",
-   "source": "Diario AS",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90dGtlT2Z2VzRYS2ZkZm9aYTlnV1c0OExQRjF4ak5nUmw0SDItaFBTZkZ0TWpwSExtclVkRnQtQnJvM0lrWHhLeHduUFpaXy1WcHhtWGItOElVemlrNk5CRWtZb1lSTVFVS1ZCSEVxSUJtelJXV0xZa2dNemrSAZABQVVfeXFMTXZFUGVtR2V4QWFfOEJvd0RSMXFzRFFLXzNNMHhsMlE2blE3RG4tUS13VkxWTHYtMWNpZ2dLRUxLVk54dEFjT2RYazltM1hDVDFrYTJHRFlLOTVLUjFsc2ozZmhCYkpDNWR3RjM0YklTcXlxa0VVMlhQRXZqRVBPTW11c2M5MnFicVpXZWpSeDBY?oc=5",
-   "date": "2026-12-14T05:27:28.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Ganó Jujuy Básquet",
-   "source": "El Tribuno de Jujuy",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQV0hxS2szNWg0MHJtdldXbHFGUlA1akpWcGljZFBVUXhDb0NsOUFFZGIzTENaTzgzQjdFMEVqcjNfcVNYVXNtSDlSelVRV28ycXk2M3JTWDZDazE0Z3c0UGR6bnJHQ1RBQmdJV1UxOWIwX0F3MVM2YmREcEctZEh6b9IBhgFBVV95cUxQZlV1ZFVVZXJRVDNXNmtiWTl6R2NkVnkwSUtLTlZEOGNRWjlKUGhrZEdJOEo1MVJUU1Nja1BDS3dKd0xIMzdfZmR2bXNGcHZiSlRCZmxSVHNLMEtOcjhMMHJySnByUzZCM3RuQlJkN1pkVFUwbkNJQ1p2Sk5rN0drUFFSdmtDZw?oc=5",
-   "date": "2026-12-14T04:59:57.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Resultados NBA - 16 de Diciembre, 2026",
-   "source": "ESPN Venezuela",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kR2VuclZlZ2o3QkM0R21RUkp3SXBib3lmNkFZVE9Jdm5xcDJTT2E2SzYtTTVyM0JqcFZuSlZMUUNJSHZiT2xXOVJCTnhYUDBBd2syN082RDRxV0NES0R4NkdZY241WUZkZV91VTY5SmlyZw?oc=5",
-   "date": "2026-12-14T04:20:01.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Basketball | Zaragoza vs. Manresa",
-   "source": "DAZN",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXYxY3dJLXMtUlY2NHRYUTBvMTFMdFVrd0xGVXhoOTNGVGdwSmVaMHFHT1Axb1drN0ZTYS1BQ2N6SWNtSVdRTHU5cjA5dmtRemtoWEs0eWVRbUdDQ1RVeEV5NTZXaURNZ3Z2UnBISVhXWkZPX1lFbWpfUVFYMjlSc3gtaUJaTjhlSHZqWWtHVVZmU250M1Ryb3htZUdzTWM?oc=5",
-   "date": "2026-12-14T03:56:30.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Resultados NBA - 17 de Diciembre, 2026",
-   "source": "espn.com.pe",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1DZkw0dE9mZkwzRVYtVExqWXVvVjFZWld4TEVUTjZ1XzZ0ZHJ3NFBLZ29BYThzaU45dFQxYTJSTG5lbDQyN1pxS01pY014bktSY2N3YkR0cEVxaEptZFFfa0w1dUxtYTR3azdnME9JQjNLY0E?oc=5",
-   "date": "2026-12-14T03:31:27.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "ACB x UCU: El Madrid no detiene su marcha",
-   "source": "Uno Contra Uno",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9LMlh3eEU0a3FHdi1KMXNFc1EyWk1DaEZoclduV09BcUpxbmIwMjU0SWQ0NG5DYWtoR0dldzRHSWJHNEZMWnl2MEl1anhDM3ZJSDZYMjhZUVd5bDFJZFI3TDhDWWY0ZGtpWkpkQkp4aGtCbVZnb3E4YjB0Mi13bms?oc=5",
-   "date": "2026-12-14T02:03:37.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Golpe al orgullo",
-   "source": "DiarioSports",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE41R2dvV25VM3FDMWQxUllzYUx5ajQ3eklMYXVWX3AtWG9IMUNzUHFCWnNVNmdycmVOekMxQk94UXA5RUo4Nk91VXFwcFZsa091SjBKcnViOGg?oc=5",
-   "date": "2026-12-14T01:37:03.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Liga Argentina: San Isidro cayó ante Santa Paula en el Antonio Manno",
-   "source": "El Periódico - San Francisco",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZkM3bVkzOWpQdGw1dGFLX3IzTW1GZGFEVy1pZm5hX2M1T3F5SzFzYWNMaG1lelRwbjQxa2NUVEVONlFVOXFmeGFhNXl3dC1ua0pWeTZPc3ppUTZLY0d6NU5ibDgzUDlFZlZXUVJyMnk4RHkyN0FCWmRMeFBVNEFJSjNoSXdGZlkxWHNoUUpGQ1pmVm95N2psRUNkdVZWemR5YlJ1RkZyaE1hTWJvTVJzQWFCeGxkTmk0ck5lODVrV2Nyb3NEZnhMNkZiQdIB2gFBVV95cUxQWjNPQ1p1U21XVUJzeW1lcE5pTWVMd1dwQ1NxaUlLV3UxUlNfSkdSSW1lYUYyRHJ3VExPSFNmbk5kVmNfOE90QjRhS1lfalk0S3dNQWNFNzc3WTJpR3pncUJQRkpYSGFUVy1LdFBHdVg2amxRMFVnWElDbUtCeXpiV3ZSczBkOHpIX3VIbjhLT1JpUkNTb2YxT2JZbXlOdW5qcXo0bmJtUEViZkFoRFlOVGlGa0praFpOQ1kybnpYRXoybDZMR2JodC1ETWVSQ3RxekZWMjNWcDNpUQ?oc=5",
-   "date": "2026-12-14T01:36:00.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "NBA: Jayson Tatum anotó 36 puntos en victoria de Celtics 115-105 sobre Nets",
-   "source": "Sports Illustrated",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdkFuUlNmZUpBb2VsRUpNT3Q3bk1QeUNVTDhXTUduR2xIeW5VMzBYMmdQak1iUl9yZUhXOG0zdUJfbnNGRmRMZmxlRU93Y1AybGlKTlJPRTVJdEZ6MGpUYWhUWGZKRVhhUVgtVVZ1TEdDVnJteTJpM3V3aTc3dmt3U1hpZzBZQXRneXlycUNpV3h6M0dva2NPVC1DYkZqWnU2QW9ldVZKSW80SW8?oc=5",
-   "date": "2026-12-14T01:21:39.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Celtics sigue en estado de gracia: Los Brooklyn Nets cayeron ante Boston",
-   "source": "El Sol de México",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRGJ0a0Y4MllNOGNZQXJLSXRiQkxpdUpQWV82bjgyTlhDamlCODlsUl94NUVRWnhTNTVmNXVpOFFONlhzY0R5Tzg4VGhfUG1RVjYzWExZTVFQd2FJSXRmdmlLZW0wTnZaSl91akx6dmxOODVtcUwzdHY2M1NiT045b21BVmR0VW1NeWRTd19iZVJwYldObkhZYzV5eFY?oc=5",
-   "date": "2026-12-14T01:10:29.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Resultados NBA - 19 de Diciembre, 2026",
-   "source": "ESPN Venezuela",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBFeGdwTDFwaEp6clRBWTVscXBnVWhkZ21sMlUwRURWTGdYWFZ4cVJzX2lDY2R6S1hpeE1pd21qN1ZNcENYVWY5dEtwbVo0aTdDOHc4RHctanlqTFV5RGVHU2RFTm1VM014U1pzR2ZDQkdzbnZs?oc=5",
-   "date": "2026-12-14T00:14:19.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Clippers vs. Spurs (13 de Dic., 2026) Resultados en Vivo",
-   "source": "ESPN México",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1zQkN5blgydC0zcUdIanlmMmptajc5SFBYcDEycU0wUHVuS2hOYnRidm1TaDhQQWFFYkdReW40c0xtR0VTLVdhdVZTTzQ4MnBuNjRlbU5wbDMtOUxpemtQTS1mZjdsVk43SzhCcDRneVNZQQ?oc=5",
-   "date": "2026-12-14T00:11:26.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Tatum amargó el debut de los 'nuevos' Nets",
-   "source": "Uno Contra Uno",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcTNtZEM3cWowNXFkSFlpS2duQzhWS3JXWVlGTkJTWWlpVFJUQjY1Z1VVU2VreU0zaFgwOXFtMDBHSmdNTllLVlRSck85SGkzVTEwOUNVRVdxQndORm5xU1o4Rzl5UU9wV3dUU2JzV1JieDhkZ184aVNOM09mN29ibXRXQTJneGtjR0tXRw?oc=5",
-   "date": "2026-12-13T23:30:10.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Rockets vs. Bulls (13 de Dic., 2026) Resultados en Vivo",
-   "source": "ESPN México",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBkdnpFREh1VzFUc2NJS0pJNHAzM00zb0s5ZUcxMC1Ma2praW9vV0Rialp1NVVjcEN1UnhPeGZuemR6bE4zbmlzVDNib3Q4M3ozWm5JNnFkVUJwQkNuX3N0Y3VQM3pEaDBmTHFhRFJ5cG1WUQ?oc=5",
-   "date": "2026-12-13T23:11:47.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Resultados NBA - 14 de Diciembre, 2026",
-   "source": "espn.com.pe",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4wY1ZZaGtOclQxTEg2UHB3eHJqQ0VDOENUSllBNndLMEt3MEVHZG5BY2xWdEswV2txbTNET1dEc0QteWdCZktIVUFpNUFwY2ZzUXl2MTdfZDRRTksxQ3VBdnZIQUFVOUt0cmYzQWlvekdXSTg?oc=5",
-   "date": "2026-12-13T22:42:03.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Pergamino Básquet cierra el año en casa ante Centenario de Venado Tuerto por la Liga Argentina",
-   "source": "Diario Núcleo",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNUpMSkdWeDdTSEVjWlIyU2syTm1ZVFV4Z3Fsa1JXZkR2WUFDdmZUaldCZ3BETDFMdEoyeDhwdVhfMWF0eTQ3V0hwVDdYM3ZPcnhtZm4wVHVMbFk2c0dILWJ2RDFJS1U4ZXdkelJ5TVd1Q0FUMlJndWczOU93V3ExS0RzcnRUazBGNzVkcFE3c2tVUDFFUWpBZnNoblUwTzZhN0czNmFvZFo?oc=5",
-   "date": "2026-12-13T22:30:47.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Pergamino Básquet recibe a Centenario en su último partido del año como local",
-   "source": "La Opinión | Pergamino",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQWFBdTRjOFdrRi0ybjY0Y091LXVldGROb0RlejZXUzJLX0FsdGJMZzlNTlAtRTVVcEptNnpxZndTTkxlQWZMcklld3gxcnI5SjFDWS1SLUxtSm1NSE9pY2JjbzJFZ2djRXpJX1RKckZwWl9RLXhqd3dVMVl1cFZ4OU1fbTNYRFhhQXRMbWRpbG1jWFJVdFlHSVkydjdSMGNTLVZ5UXRyUklnNXJtYk5rLQ?oc=5",
-   "date": "2026-12-13T21:30:00.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Liga Argentina de Básquet: Regatas viaja mañana rumbo a Mar del Plata",
-   "source": "Diario El Norte - San Nicolás",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSVRicEdzamNQM1FVb1k1WmlVQ25zemY2LUQzUVhtbHM0anFKWXlSb2x3R0x5Q1V2QVAtLXZCOWNZc1JkaE1peEpyeERieVBlUTZjcDA0U0JZNWhiaHNCYWFmZTlhNG5GbGttVUdCTTUwbzB4ZVZHeVE4ZTJfRTFITHlXMDYtdXF4OXJNeUlSVUJIcC1zcXZ1WHU0M3RURGc?oc=5",
-   "date": "2026-12-13T21:24:00.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Básquet: Quimsa, Olímpico e Independiente BBC tuvieron acción durante el fin de semana",
-   "source": "Exclusiva | Plataforma de noticias",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNeExIWUNIY0E4MVAzSkg3emR4N0lQNGFtbnJxODlBVlV0RTNrTk1JRDlUY3F2aTBGZGNsUTRkTnZ1dTcwRVQtT2w2VlhaNVhoT0FkY09RM0xzMmNzM3MwdmNISXg5MkxCRWhyMzVDTFRHdVo3MnR6M3d1S2ZmbWJZSFVCemh3N3dxVXRIeEg1d2JCLVIxS191OXo5TkdOdmloZndIM1VTbGNZUU1kYW9fYzkwSTBfZGd4T3B3X3JQTVpUVlZ1?oc=5",
-   "date": "2026-12-13T21:21:54.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Qué ha pasado en la jornada 12 de Liga Endesa: Pleno de victorias visitantes en la tarde del domingo",
-   "source": "Gigantes del Basket",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1xdTMyU0dmVzBpa193MlFFVDdCU1V1TUhDS1BXZDEwNGdYRDhjYWMyVi1DOUp0ZkRCTDRoRVpWQ0Q4aDBtdHFpSHgxdjBsQXhSeUdkaVF6S1RDdXFTaDk1YngxQmR4bWdsZjdsWXl6ZURXM3JWeDFv?oc=5",
-   "date": "2026-12-13T20:21:22.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Un CB Canarias agotado física y mentalmente, pierde su segundo partido consecutivo (77-95)",
-   "source": "Cadena SER",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOX0UtZXB4Z2tVWURWdUtPMkxPVWhFa1h2a0w3M0FaUUxsdzgydGlxUjlhTnJ1RlpaWGdKNHViQWZ4bTlaUHZwWWNIc0JPbDZoa1FxVkktOTEzd180alJENmFQRmhBZHdpOUFseXFva3FuLXRGQXRkYUQtOXZrdmNUclhaaUxXRTUycXZsX1AtR1MxRUZfandNQmVUUy1QU255RGdRVS1UV3dfaG9xS3B4SDlRUlZxYU9aOU95NGZOWU1lRENIeUQ2WU9nMEhPNW0zWGFCMVhhNzRPaC1XcjlfSWh0dUd1VUFnU1NGQlRqRGFFM1V1MG8wZtIB-AFBVV95cUxOX0UtZXB4Z2tVWURWdUtPMkxPVWhFa1h2a0w3M0FaUUxsdzgydGlxUjlhTnJ1RlpaWGdKNHViQWZ4bTlaUHZwWWNIc0JPbDZoa1FxVkktOTEzd180alJENmFQRmhBZHdpOUFseXFva3FuLXRGQXRkYUQtOXZrdmNUclhaaUxXRTUycXZsX1AtR1MxRUZfandNQmVUUy1QU255RGdRVS1UV3dfaG9xS3B4SDlRUlZxYU9aOU95NGZOWU1lRENIeUQ2WU9nMEhPNW0zWGFCMVhhNzRPaC1XcjlfSWh0dUd1VUFnU1NGQlRqRGFFM1V1MG8wZg?oc=5",
-   "date": "2026-12-13T20:18:34.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Gimnasia de Pergamino venció a Porteño y jugará el Torneo Federal de Básquet 2027",
-   "source": "Diario Núcleo",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeHg0X2xRUFIwUURLQ3V0dFJGTDcwYUhodkZBUVpzQjU1dnZDc2c2U250V01iT0p1WDVfZXpoem9pWkNOcFZCd3dGanVlR2tIQkZzeGVvMms2clZoMk5Wd1JUTklJeXdaYWZOalFaZG12WDMzbFFUZDl4ZkR5NkpVc21pTGhtWEpBb2wzTnBieGdFQVVrMmhwOEVETDk2UXl1MnU4NW1ydVE?oc=5",
-   "date": "2026-12-13T20:00:18.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Hugo González conquista la Copa NBA con los Boston Celtics en Indianápolis",
-   "source": "MUNDIARIO",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdE11YkxQS1QyLUF3MHdCWk9oMkRHbGJhcVZFczV4ZWFSZWpWX1pVclh1Z05xelNrX004UzVjWmNjaVpUc0EwMkNXcl9yazZCUXdHU2VuWFNzS054OFpxNjN4NjFZSXg3WXdFaWlJRkxZUzJYZFM5Rnh3WXVFV21MdlhEbUMwa2pFNG1POEJyakhBdFlmeU9wbEp3TXlobkJDYTUwd0MwUVppTUlrNVFWa29FMVV3UdIBuwFBVV95cUxNTWVHOHJuZ3hPY0hYSmF1STU5RUstN3otRXlsRS1JWlJQN1pCdzBoUU1oR2FkMm55dXlxWTBlRXRYcVljWkVIWldfRUpILVBKbktiTmxSSmh3RWhFTWMtSDl6RThwRHFwZmx1NWhSNUNoVE1kOXVBcHNOSWc2ZGRzNW5sNHRvMmtlQUF4dFJRV01HN0dmUjhzSW53X05BOU9aaU5qV01femgxOGZvRURic3FYMUZYODZDWlZZ?oc=5",
-   "date": "2026-12-13T19:57:13.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "77-95 | El Bàsquet Girona agrava la crisis de resultados de La Laguna Tenerife",
-   "source": "Radio Televisión Canaria",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB4NGtIOTUwaGgwZ1JHZG1Ebk9VOXdCTnZDMS16R2wyekFJeFJOVWd0OTBmZlhIdTEtRXJ6U3ByVW80Zjd4V0NWTnY0b3lHREhFUU01czNRdzBqQzB3YkdLT3Zqc2NmTTZNNUFCaVZMdUdBLVZnNjBlZg?oc=5",
-   "date": "2026-12-13T19:50:27.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Magic Johnson busca inversores para liderar una franquicia de expansión de la NBA en Seattle",
-   "source": "2Playbook",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTTBOSEIxQzNLbC1aWGtBUVR3VWxPUkJCME5kYi1Ydmd2blg0bm9nT09fbm5fdmpaWVU4VFFvNzV4QnA3ZWNyYVFhUncwVmVJZ01BSjVfcnVhMENvaWowbWozODFHeWR6czNqcXdWZzc4MzQ1a21QSWl2ZDhzOHpyXzQ4dldnVDcxdVJvNmN3YnNaa2hfOXg2b2pNN0hPVlo2UXc0WnlNb0FwdFAwUEZ4MG52Ym5BWnRuUUlKTWdBUmw1OW9oWUc4RNIBzgFBVV95cUxNNl85dC0tdVRiV0w4RTFYXzFHcU5uczZxZEJxX0V2VEVNdERCN1RYQUNIV2VRdzFNbmszWXVVU1J5SkFqR1FEakVyRmRITnlISHRkem9sQ1UwMDFGMGdvRjE2NHJvR29CTklUUXNQaS1NYjBwc2Fqcmd1aFRHNjlzTDBZYkYzdFYzT1ZiUm5ya2QyWG10WDZiN0hnMEY3U01XXzJkbWFBQWhiRUZfWWROaWViSXVrelFsdEFNeWNaaGhxS2loMjVRamcycjRuUQ?oc=5",
-   "date": "2026-12-13T19:06:16.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Jujuy Básquet superó los cien puntos en La Rioja y aplastó a Riachuelo",
-   "source": "El Submarino Jujuy",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSFZ5Z0xHODlRV0hLaUU3MEJ3MnFpOXlqWnVPVTkzcG5tSFFMZUVSaUFONk9oaW1BSThobU16WVZKeC01azlJaWUzT2o0QWlUZTBsQk5TeTcxdlpNdFRacVdQc1FkZ2VEd0EzZXFMYWs5bzdQU1pJN0I5M0puWTVtcWpsdHpmekJUdHNtb1B2RGJzUkRpV2VNalYxam5pUmItMGljUjh30gGrAUFVX3lxTFBMdkRXdk4tUGJzalFYbV9RdXFqQ0dPUzhnUGFNWVBObEk1Y1g4R3hBX09SdEZ4OU9TQXR3TVRfMVZrdFNYQVpXREFvN05JNGhWWTVEeG1nRHQxbGR2OVFqdHhmLXRBd0pXUnp4U0NtRjd2aXZFNVBCMXlMVjF4YVl2X0ppbVZjMlpNT1NLLVlMMWVxLXRJc0dVLWNkTElNb3NtYUI2YkMyRlIwZw?oc=5",
-   "date": "2026-12-13T18:11:50.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Horario, canal y dónde ver por TV el San Pablo Burgos - Barça de la Liga Endesa de baloncesto",
-   "source": "Mundo Deportivo",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSklNN3VTeFZIQmlYSG93VXg1ZmljMkkzZzVwZ0pGTndLdUt1ZGdnQzNha0N3Q1VReG1RYTFNVnRGdndGUERrOW1vd3hDWjhZV2EycGE3SDFaR3c2RVhtSXVIZ1FjQzhBZ2lUd2tpM0YzQ0FocGo4UGc1VzNVWjVYQVEzX0l4OHpybDZxYnFERFVTOExuSnBwYUNGY3l5UTZVVUtnWkRwY0ZzSXAtd1hJNHZIWEJncXAzZnE4ckc0NWtzLS1DbjFyNk1NQUNoWi15T1B6aVhBSGdWQdIB5wFBVV95cUxNcEh4OENQaG1JUHE2T25leVFIU2hUVTJqTlRxSy1BUDhYbkk3aUgzazZNMTNnc2FBMURNZm92Q2NjZUFTOFhaRUxEZDdnaWNXM3pVSktDM20xa3RFOU1QU1RvUFM2Qk91U0pFaURuM2NsSVk1dGVDQ1hFYzB1U010Y29MVklrYTJNZnZlYnJPczEwQ3M3Vm9FalNteVVkaENxM1V1dXNUTmZGV09mZXJPM1BuMlhqNVBhWnFFbDNfYVFuZk9fZnNlSnVuNld3RGRkT09aWFI5eDcyN2hFbWI2M2lZXzQ4TXM?oc=5",
-   "date": "2026-12-13T17:38:56.000Z"
-  },
-  {
-   "tag": "Sudamérica",
-   "title": "Básquet: Somisa va por su tercer título provincial ante el histórico Estudiantes de Olavarría",
-   "source": "Diario El Norte",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVnNtdTV1REVTRlByNnQ3S0IxdmxfOS1pZmNwV2dhZl9ZXzdUd1F3c0RXMGhWdXRwVjF4MUFjcno4QWVGX2VJa096VmZrc2xzWkE2RUdoOC1OUWFCUk5FLUtHM0VFNGRBaTNtVENwSW5YQU5zWG9MVXBxTWxOQlFwcHA2ZTdvb3pHSUQxZVRnMzhmc2lpWUhkbmJVWUxVLTZLN3d1VVlPTnZ2VGh3b1ZpWlBqOGJFdHY4c1Rudm45aw?oc=5",
-   "date": "2026-12-13T17:09:16.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Tiene 25 años, firmó un contrato por US$ 269 millones y construye su imperio más allá de la NBA",
-   "source": "Forbes Argentina",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZ0NtZnhRQUhWVVh6RUlnbHA5c0pFVkp4dkpaQy1SSmVma2ZlZTRVSjVtM2pZNm1XbUpUNzNzUXh2NHAtWjNJUy1qemRndk9faVlpa0FfNmJoRXhsN0ZvMDBRcEVFRXZyMWJzeWRWYkhkQkxtTmdIZkVodWpJZzM1dVJsR25RRmV5SVBJS2NvWUpuM0lDcjBTbjNna29BUXFscDhvU0gwZXRmWktEc1lBWnFOQThGWlhEMU1PNVMtMVZRcUNNMVHSAcsBQVVfeXFMT0FXd0tNMEI4M2ZkWE9VYWhFd3YydFdtWURIay0wd29BVjdXWTRQQVFWV3N2MkY5ZTAxRkk3V3ZiOFVOUnpNY184dFp0c01rRE5XcmNtY29kZHJ6OTZSVVdGWWFYMTRscEMxVlB2a1RMemU5X1VCelpuYnBheXhaREhLTTF5ZTdYMzR1ZGFRZWMyaTZvMHFsdHRfaThsWUlPMjZLbTFsbjRYTDNGN0lJT3dXd3ZxZEtJUTlTY0RJc0dnMXRVVWl5X3Y0dW8?oc=5",
-   "date": "2026-12-13T17:00:00.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Buena producción de Yarza para el triunfo de Villa Mitre",
-   "source": "El Eco",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMDAtMlNEMm5iTVY2NXNhZU9nSlZyNGY2X1EwcDJBM0R2YU1jS2djX1dUbUlfZHhjQ183QWU0a3ZyR1o2ZE82NzAwdGJUYkJISjVPUE1vRVdLZi1lYm90NjB5a0JCWG5oMTg3RVl1ZU12QlN5WGRYRjVveEwzc19WZmJ4UGRVbEFWUkpUREFRZjBwYzFo?oc=5",
-   "date": "2026-12-13T16:57:02.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Liga Argentina: San Isidro recibe a Santa Paula para volver al triunfo",
-   "source": "El Periódico - San Francisco",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORmJrLTR1TEVvQS0yblByWWdnVDJHRjBEMWZ5aXhuV1J5MzdwWkp5RGVRUEJUcjNWWEtsQm9DZjY0b0UtbzNMX2xFUkZ1YldKbGp6Qlhpa0k4YVN6eWV1VXlLZ1VCbVNZYjQ2R1JkLTBucXJmdHIzYmVReG4wYVkxZU1lMjJObGR6bHJkXzdUa1ZLckhTdnNMMnh5TmxTRjE3SnctS1FSczByQkFnekpNd3dGdTl6QW9OUk1uWmxIRU9qX2dLYnctallEWVhKUdIB3AFBVV95cUxNZGFlQ2U5VzdIUElmQzdaMlNEQXJVeUM2aUVheFh2cGhUelpOMWhOdGZ3M1poaFVrTElLSkU1YlNXWEZNd3JMMkpEVm9uVUxNaFd0NGx5eTR5R20tbjVmbzFkUlVPa2lQODNDN0pYdmJ1eUNsWG43V0t4TVY2Q1RMZkVHdnM1SWluZTZxTHdGbWRJWlQzSl96OXBEVnFEMzU0eVBaM3ltOUlIYUF2Skd1b1Z6WkZDQXh4dTB6V2ZzcVN2ZzRqYUxHMUhsbmdneEZyM2g4cGVMNkUyXzhH?oc=5",
-   "date": "2026-12-13T16:56:55.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Duarte firma la mayor valoración baskonista desde Scola y lidera el triunfo en A Coruña",
-   "source": "naiz:",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMTZsVk13OC1JOThQNGQ4aDlRQkkza3M2OEZRZFcyS2xsMlBUQ0FOemxJaWVJd2gtb2RBTTQ1MHBmZlFsZkF1VXFvelhYNzg0dVRRZ3F3ZXVFU1RpVzJQZDhHNnNzRHphX21hNWtndzNoQWVpemF4dVBNNndsTXJ1V0VhWEt1UUNicVYyMUE4eUtsQ0trVDZCOGVtNVY4M2RKT0ZYX2RSWUVoZjRSLXFJUEpOTVlVYVRIaVFXZm5raGRIb25mT2hiZng0S0xCd9IBzwFBVV95cUxNS3VhbGNyOEZydjNIRmE0bUZqWG9xTDlZcERnZDNOWHAtc0ZEQU4xRDFXbjVlNERMb2hMM0R6aEVkWXQzdXB5VDZCSlJOTTZqdkRCYmN6TFV6VFZfeFZSV1FvODVBaVRQVnpWaWV5UVVGbjBDSVo5VUtJNm9kQzRhdEl0cGQ3LU5xUmk2VmR4VkNHQ3VtM1k4MG9kQnlkN21jSHVHWG1JdXh5MnI4aXkwcVhHelFIVVJHcVo2WFp3SWVHUHpPczI0aVh4dTJkRmc?oc=5",
-   "date": "2026-12-13T16:12:00.000Z"
-  },
-  {
-   "tag": "Femenino",
-   "title": "{teamFullName} Calendario WNBA Postemporada 2026",
-   "source": "ESPN Panamá",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1henkwSEFDTWZNc1RPU0w3UTRVWGFMY19oLVlMOG82S1dzOXVKY08wVVQ4RjBRNjdlblR1SXRrRWJZcy1MMGZzMi1sYmljM1FyRlpLeW9weWFQMHBocHJSY0NYLWRDa1BJeURXOC1Vbw?oc=5",
-   "date": "2026-12-13T16:00:41.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Knicks y Sixers siguen sin levantar cabeza en la NBA",
-   "source": "La Nación Costa Rica",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNWp5MV9CU2RhaXhyR0d5UDhteU02OWJhdjhDSGN1ampzTWVvUHd0dUp6d2FXTE05QTFVSmQtbWJkMEtsTE1uZ0xKdkZpZ2xIaDF4UGo5MmM0Y3FuUUtuTl9TYy1KMUZ2QlFVc1poZHRERlNNMTUwOHZiZXV1dExpczh1NGVUcHFTNDNnaWNvbGQ4Y0hRWXFMeXpTRUtQTFhub3ZISXZNN1FEQWJHQVlvcHhVcUQ3VHlja0E?oc=5",
-   "date": "2026-12-13T15:50:44.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Giannis dominó a los Knicks, los Sixers tropezaron y los Timberwolves acelelraron en la NBA",
-   "source": "ESPN República Dominicana",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQVdLbm1hSVhzVkJ2T1VMdWEtRGZ2YW4tQ3YzZ1otNnM3NElMc3BIcENKS1Rwbmxya0NSNnBVNm1GYzc2ZGRjZ0pwa2NzOVY5cWlKWjc4UUhNNkhqRnRYT0IwNXl5NG5tcHQzOVVSLTBKWmhDSEp6UHhHTUZ0bnQ0d0xvNURtbThpMThaU25KZDRCcTFrNXhxNktWSGczLVY1NXFMd2VNYUpMeDgzV1ZKUjJtYTc2aWZjS1VzS2kyZWFPTEhlazFidw?oc=5",
-   "date": "2026-12-13T15:16:22.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Liga Argentina: Villa San Martín busca cerrar el año con una sonrisa",
-   "source": "DataChaco",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVDEzR0ZKRXpsRHdGUEhLZTNDV2o4Z0VxZkdkM05FQXRsMk1SbFJVdU5hYWhZUWxzSWZrZDBPYmhEQUtuU2tXT0pRNWZYTF82cUF3ZXgtd3I0ZUhpQ3ZmSi1mX1paX0VnR3JsRVNhSDRyeUk4VEtyTkpjTHhBWE80SzdFQlZCX0RLS19DYWlHS1hWXzFOT1NuRlo3aDVqYVJvVXc?oc=5",
-   "date": "2026-12-13T14:48:59.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Última función del Rojo en casa",
-   "source": "Radio Estación 102.5",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1VVlJDWWRyZUF2YVJQSjZsWlJEX0c4R0pnczVCclZvQlFkV0ZIRTBzVFJ5Rk41Q0YwX2NqQ3V5ZzI4Wnc2NWpuSHpTRzJwNDQ3S0gxWTdkdnVwQU9OZzUwc0Z4a1dIT2o0Rnl5d1d5OXJXU1E?oc=5",
-   "date": "2026-12-13T14:42:43.000Z"
-  },
-  {
-   "tag": "Femenino",
-   "title": "OTC y Bartolomé Mitre definen al campeón del Provincial Femenino en Oberá",
-   "source": "Diario Noticias De La Calle de Misiones",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcHBGRnU4T1MtRU1xSWt1STdRSW5kTWpyb3hnLTdqcjE1S21Cdm1OQ0xPOS1rMG8yUDhNODhFX1NfZ1VWbEZYcWZDbFhwYlRXNUNnRS1qV3VRY0ZDZkpSZ28ycWVNNHc4RTBKX1RaOVBydkFFOUFXQ1FlN0RodzJGelo1ZWhBc05MUWt3dlVLY2tWME9VcF9RdGZ5NFh2U1FGekY3Q0l2Nk45TGs2VHA1MWltRHRWZ2w5VXVFZFFXMDFLdXdXeXVPSXpPZVVGY0dfQWxz0gHYAUFVX3lxTE5IY2RhRTVoSUlJUWJyN09CYzJSb3FOaHNjckt1RWhGSUIxZXk0enBIcy1LMTBGbDA2d21EV0Z1eFJnZ2pUYzFKTDV3MHE0SkZxZ2VVdVF2R05ESHZKNUNHcWk2S0RkMko4b080SVIzaDBRaFBWT1BwcXhCVUJ6SjduUHN0RUtwMXZac25jMnVuZjBnbzVNbVZGTk10WG9HbTliTXVtOXFYNTU1ZHROejF4VHBXWElDbUlyY2dwWnlnMVQtZEFQbGRxTVVScW9EdmZZUEhNQlp3Sw?oc=5",
-   "date": "2026-12-13T14:27:30.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Chris Duarte alarga la racha triunfal del Kosner Baskonia (91-99)",
-   "source": "kirolakeitb.eus",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNLVpGaE00bzBaNU5TLXFNZFN3dVhLQm1UY2xldFJqUnNVVG05ODZuQ3k3UlluU1daT3BPVzNUSHVKNFNiZFpHMGZXV1VqLVBrMDBIa2hUYzRhb0pDdjViOVotSFA0TFNXSEU5RXd0ZXU3YUhKanN2UEJPMmxFbWQ2djhZSXpNaEZsbV9iVjB2VHQtUDhmVlg4TE1SWlp2Y255WVNDNzljdG83TkM3cHNRMW5XbTc5T1VJZEtveDdTaFZyR1lQUGlOd1BR?oc=5",
-   "date": "2026-12-13T14:18:09.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Duarte toma el Coliseum",
-   "source": "Diario AS",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5nb25PZEQ3Rko2QW9DdGlEZ2gtUVJVS0JrN2x3NEdTV1NRV3M0eUF0ZjFUMlNSaTRSdGtmNXBYVkE3N2dnTEcyTWNYTXE0ZkViVlpfdFV0b1ZnX1JYZVRzalFfYWQtdUNVdUhLZE81NDluQdIBhgFBVV95cUxPY3FJVlVtRmNQOEZmZFE3bm1zR0g3X0Qwa0pKR3JwOUg3QTNzdTMxWUxmS2ZRR2p3YmxRcmYzbHNRTUx4N2hZWndPNGNCdWFvdmpuN1FORXBfQTRuZDd1M2VzbV9KS1p0aWhvVndZR1ViQXNZNHh6TkVhaFZNNmlraVVUbnBFdw?oc=5",
-   "date": "2026-12-13T14:06:31.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Jujuy Básquet logró un contundente triunfo ante Riachuelo en La Rioja",
-   "source": "Página Central Jujuy",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUUpGTDdYNk1Dd2gwRy12ZHk0Q0FJcDJmckxxd1pONUItY0UyVzlhQnZoQWtvcnNCeElkeTZ6bHF6bkJ2VXU4dU9NSUlLQWRoXzU4d2ZHWmpoQTFaMlRIQWxBRkVYSDZza3VfdzZfenJLZTdabzBLMWlmSzlaY3I1VWF4U0xFU0hKODUzZ3I3SWQtZzRoNjdXbXdFRFJZRWVmb2lXOUQ2YTk4ZnhFUDZPSk5R0gG3AUFVX3lxTE1KVFh1RmpDQXBNUmlBc3kwQXc5QlNMVTZROURBSmpXbGFuS0owVFF1cko3QmdsRkFNZ1Q0S3oyNEdOcU92aU9DLXBtQ1B1OG1iXzRKdVBmMDh6M2hhODV2aHk0dVZUb1RIdlFhSzRHcmtSdkROOUptandiWi1zNGpvRXlrMUpOVl9FSjA0VFV1RUdOa1dxUmI2TjIxdEtCVll5UnlrWW1mRHNFZHRsb1lGSWw1SmVVUQ?oc=5",
-   "date": "2026-12-13T13:58:29.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "El Talar es el primer clasificado al cuadrangular final",
-   "source": "Uno Contra Uno",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSFd4TGtyRThfaHJ5ZVlTMHd2bF9idUZiTGlnNmVIRXRMRmVFUDU1UFBjT2Uyamh1bGZwcDlBSUx0U3RJMFNlRkRPaUVHOHRKSE1tMXZWeUpFREpmRElCR3Awd2pWaUdnRUdBR3BlZHk3ZjVBQXlIblBxZEMyQlhaTm9OeW41VVRyUWFOLWt0TnB6VWVYTlZ1SFRhVVJlTW0t?oc=5",
-   "date": "2026-12-13T13:23:58.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Expansión de la NBA se perfila para 2029",
-   "source": "El Informador",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQU1dMSThzMzJuT25FVlJ3Q0U0YWhuY01zWmwzUy1UbFlRc1FTRkNGaF9NV1JlazVxNmJ5NjhiUG9VT05taTVGd1V3NFpsSzJMa0tpOXNiaGQ5ZHVkRkVMWDVQV2JUVGc2WFctcENOVElEODZkSVNZT2VNcnNaNTFDQUlWbDc2Q3k0RWpqejB6NHVJaVpfT25rNkZR0gGfAUFVX3lxTE54NFR3b1NmNDFrZlBkQjJSSGxTclhkeDAzMmFJVU1mX0lPUnBHbmk4VHNyUHkxd3FIUVNTd3VoWl9lZG04eDBQVDZramhsX3RFR3FUM3E1ako5N2lFOXg4TDZnallzSndxUVZUYlhVOGpJNm15aEtQdEI4MFlTWFNWanNtcjhXYlBRb0hmSzlDZUtnOTNNbFpteDZKSlBObw?oc=5",
-   "date": "2026-12-13T13:20:40.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Olímpico ganó en Formosa y estiró su invicto como visitante en la Liga Nacional",
-   "source": "Uno Contra Uno",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRU9NTzJXbU43Y1YwN3pmRlJKWHlqcTBUdFNQX3NWR2ktdUJZQ00tSW5xXzZuWlgwYmo4TWoxU1BxZXJUUHkxejlwZm82akoxeHltRnJ6YjJwMkJVNzJkeF9pNlE3bTFBb3JxYTc5WlMyS0hmbEdVRWdXdUlkMDA0eE5BZVFPZlNUV3pYS3lIVGMyeEFKWmhzQnRObVlLdjVwX1hLQm9lakVIWWhKOGFfX0Q0RXJ5cWl6WHE0dlFFazU?oc=5",
-   "date": "2026-12-13T13:20:10.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Racing pisó fuerte en Oliva y derrotó con autoridad a Independiente",
-   "source": "Uno Contra Uno",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaVlSMTE2WnRobG1JbmNDWWdRZkRsbHR5aUpPbnUwNDRYR0xBcmttSkNYLW92UWREWWpsT0V2NWxPSnVrdzZPR2lxY05INEpQbzNJWnZYREpMQjU3SndBRVFXb2ROcXZqZU1PbGZDXzNSWU5SaVo2Z2JzMy1UOGs3WHlUc2RNNDFpeDFtQWo0QTlzVlJmckJPR3MtTGlhZjk1OTV0R1JmOW1CUE1PTmJlMg?oc=5",
-   "date": "2026-12-13T13:15:09.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Central Entrerriano se despidió de su público con una victoria",
-   "source": "Análisis Digital",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNWVxai1kOUIwVEFmN3NkR3FGbEp4bURXSjEzM3NQVy1rdU15QW96aDRlY1pKU05mRTBIdnRscm9wM2lFMk1YMUtoMF9mY2lpbjE0d3A1WHhXdjNoQ09xZHluRk9ETGdQdU41TDRMa0FBeExKOWV5N0tYc09CZ0pnTzJHMy1PVENUbi1vbENBRWdIZFVJM0E0eFZMRXFSVmc5UWxsWFlEckl5UUdsem1oVnkyRmt6NjlE?oc=5",
-   "date": "2026-12-13T13:12:37.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "NBA: Los Sixers se estrellan y Giannis Antetokounmpo domina",
-   "source": "RPC TV",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWGI2ZTF5eGctQy16Y293ekJVNzhrODhOWktOWFVENDRpc1MzRWlzQzRrQ01QeEMycnZ3ZHNfVGl0M2VOS29MclB0ZU9vanhTU1VkV1NWY0dIMVlWWVIxcGFKT1lvN1FKeFRFWThETnpPcFVoWll1Y0V2Z2lWRHl2WV9yWUowMGpfSjgzekhlOTJHSFVoYjRzWkoxRjRXNDJaUHhadHpuUdIBrAFBVV95cUxNakVJV1pJaDZ6OVZZV0E5X1hnM09wcWlEY0Z0NkFWbm5vZWd6ZHlLbl9yeG1YaTNTdlljYjB6eHpvUE1xNkR6WW9jV1c1eEU0REZQcVhxa1JELWdDTVVIclZnSVk3WXdvdnBhRjFwREp4aS1iMGg2VVBFSFFYdHlRN182a0dhLWEyWmlsTmFkV1VEeHlFN3NwMG1nb0JNTFFWczZPTXU0WVZDWXNu?oc=5",
-   "date": "2026-12-13T13:11:00.000Z"
-  },
-  {
-   "tag": "Sudamérica",
-   "title": "Es el hermano de Lautaro Martínez, la rompe en la Liga Nacional y sueña con jugar en la Selección",
-   "source": "Diario Época Corrientes",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNNmcyVy14NnJaZ01aaEw0ajk0aFU4SmRfb19WWmtpOENLaGh1NHFjUFNWUGUyVkpVaHlwZWFoX0lCc2o2cjVHMHBfc2lnUkw4ckt5ckU1VTVHWUR2ZnhxLUxOdDNBdkVjeTRGa1Fvd2wyam5na3A1SEZaVGp6Z01zTlpjd0pjQ1VUREo5b3FZTlZlS2hpckVVcV8wMlhPbXltYUtFMjBEMExHc052RTl2eHVJYm1HZlNRYXliS1RqcEI3STJBZDhQX3lMd2g?oc=5",
-   "date": "2026-12-13T12:46:57.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Jujuy Básquet consiguió un triunfo clave ante Riachuelo en La Rioja",
-   "source": "Todo Jujuy",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbzZFN2JyZUxmNDBqQlc4c3kybEg2SGFOd2llUjBrcklCRG5mLWVSOWFUVVpoaFhOMTdocjQycG81eDlzUFlzdWx3WlpYQVNJSGgzY3laZGdRWmFGbXE0SzFFaFpCYi1LX2NkTjNYeUM0R2RnNzZ2T2ZVTnlXR1gtRmJ6Z2hsdXhzQ29Nbk5xWjJSVkpMNEhhTGdaOG91ZEw4TUZrNdIBqgFBVV95cUxQT1BlWFpBckdDMm9fazBDQ0t3SWZiM2hjaUV5eTRMUFlpVW9LWENVUVRSVHVXaDJ0OEljSjM2Z0dNWWUtVkcteVVUeXNXQk1MSWU4dUZoTndobGc4Z0ZDbnNvRFJ4UUJROTRtQmVJZ2R5aXFNbXBUcUp1d3pEM2FQaFZMNlRTVjhuWGFLTndKZEJzUWJZSlAzVV8tQTJ5WGRnZkRLWHJlYmpWUQ?oc=5",
-   "date": "2026-12-13T12:36:00.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Un festejo a pura danza “griega”",
-   "source": "El Diario del centro del país",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNd2U4NlpUX0RpbnhaWGktdWVSUjg1Wmk3Q2t1bGRIRTI4X2FWUEVfOUZNbzBVZGQ0Y0RPRnlqemRNeTFpRzM0X01WYmVPM2l1RGZkQkVDZWxPemEwQlNTbk9oWnBqU3prRnVqR3lxS2NpOHdmc3BfbTktNFJRQm1RYzRhZV9XZGRZMHBzNkdiRUpTbU9pR2dHUkdlZDNobzh4cjl3Tg?oc=5",
-   "date": "2026-12-13T11:30:00.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Real Madrid, primer clasificado para la Copa ACB Valencia 2027",
-   "source": "deportevalenciano.com",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUTJoMXY3RUhlS1c2S1hiNUtLcVRKeUdfZDZiTjFzVFJ1ZnRua3VVZVh1QXN2di1QcGZZZF9uMl9pRzRmQnFaN3hlc0xsb2M2Nkd6QnhueFIyanE5U2FlR3J3cThxN2xDZmVpX0Z4MF93eUl0ZEJCRHlobGl0Z1dUWm5fSTdiZGVyUTd0MjI0LXZfR3pIQWhHeXN2b0lRbTA?oc=5",
-   "date": "2026-12-13T10:17:42.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Barcelona suma su quinta derrota seguida en la Euroliga tras caer 76-83 ante Partizan",
-   "source": "懂球帝",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBBaDYzYzNXMTh1eUV2eFRCR3ZWNUM4Vk5HYmVNbGttN291ajVtTVJ2Unk1cW1rbE9IeTY5YmxJRUpPZEY5ZUU4ZmZLelQxekE?oc=5",
-   "date": "2026-12-13T09:23:59.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Anotados",
-   "source": "El Territorio",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DY193MTZaSXZpV3JJMjBQQ0FEbkJaRWFYNmgyM00yZGlIcnhRak13d3h5VjNFMW04a1V6Yy1kcFFaR0NfamQwOTN5dC1YZXV2eEFvQzNaaXU2Ujltd1dCZ1NmMENBQTA5d2RGMUI1djE5SlBVRGfSAXtBVV95cUxOdGFHRjFrUVo3QmtOQ2IyTG9zbWFCMW5aNlNWNWpCdHF4ZE0tRmtuLThVV0Y1cExnUDNoUWJXOWl5eUh3dmtwTnhETmJsd25mS3RHNXNtNTFBUFBnNjVLbjZOU2F0ZVVRSzd4aWNvaGFtaURFT1dUQWNOM2c?oc=5",
-   "date": "2026-12-13T09:03:42.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "La Unión de Colón recibe a Unión de Mar del Plata por la Liga Argentina",
-   "source": "Uno Entre Rios",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRHFGaHBIbVlLN01iVkZYcllHM2NqMDV0ekVZTmstdWFybFdBWV9PUmxRVFRaY3ZGV0liTF8tcE03M19jdGhVclAxdklTRGNIRW5BdjMyN0FpTm5wenozc2wwYmpNeEJsM0FCaWNEaFRYMGlGNFNMZ0twcWp2TmZNYnhaUmZJbHduazJtWV9iRHFoWVN0eTZjZFZKMkV6bW1HdWowak5mYTcxZ0o3S0dUQVNma2HSAboBQVVfeXFMT2ZGU0ZzQ0hhWndRbEVTbmk4YnF6enZsdjdZZ1JmbTh6MkQyaEtibXN1MjdxS1F1c1d1eHJGejZ2Vnh1NnZuNFYwamxMZVcxbnlobGlfUXo3b2ZPbVB1eDFlMXRNS3lMTDlwZFp0clpFUDF2VUp4Sm1OcU1BN0lrTXBhaTlGRl9ESFBWN2RLMU1mdzdKQ2JiVkNHVERUd3JFYWFzSHFXODllT0xFZ0xKTnhuUXFNdm51QTdB?oc=5",
-   "date": "2026-12-13T08:39:12.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Philadelphia 76ers pierden 100-118 ante Orlando Magic",
-   "source": "KarloBag.eu",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPT3FyZU1OOUhlTzZhX283RFBVRlFESVhKb050NlFkMDFTR2ZEejdlenppYXF0VFFEQ0ZXOXdjNTZORHl2S1lsRGg3OE5McndiSXNaemJPTnYtWlA5ZDBUY2FOMDdRZDQ1Qks4MVRGbFFSS3ktZ3ZZNFBvYlROSWlEWGpyWkExVWg2blQ3bGs3eHZkaHZUdlBRTXBMd0xVeEhaU1pFZUxnWFF1ZklHUVZ3ZXBQZi1falNEbVEw?oc=5",
-   "date": "2026-12-13T08:08:12.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Será el mejor del Barça en 2028, pero, como Luka Doncic, su futuro está en la NBA",
-   "source": "El Nacional.cat",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOY2ZDUzZuM2xTOGkyZDMwZnpKUnFlUDhPSHB4eTJ3QXVIZHpwWEZJcW1EUnR5SGhfVU9NRkwyRXJpSnlsU0g5bEhscEE1dm1PSFRsMVN6VHlETk1RUGczdElwbFBTaFR1ZU1mLU0xR3JnYlM4bG1mdi00OHVUOUUwQVA4QTdra2MyNFFBeHZrdzVPOVM1NGh2OTFjRE9seF9iaXZmSmN4UTNvbjBRYVlqRkV6ZDkxM3Q4VXczdTV4QkFlZw?oc=5",
-   "date": "2026-12-13T07:40:00.000Z"
-  },
-  {
-   "tag": "NBA",
-   "title": "Anthony Davis pasa a Mavericks y Luka Doncic a Lakers en un traspaso de tres equipos",
-   "source": "懂球帝",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBBNlQ5a21ZOERfU1h0bk9Yd3QyU2hvYnJzZ2MydjlDTHNzNWRoTVRndUFKZ0dCM3ExMWFseVd2RV9NMk5RUGF1eGRsU1FMM00?oc=5",
-   "date": "2026-12-13T06:26:01.000Z"
-  },
-  {
-   "tag": "Femenino",
-   "title": "La WNBA no tendrá nueva comisionada antes de 2027; Mark Tatum asumirá de forma interina",
-   "source": "懂球帝",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9EdERVdjhGb1haLU8wdWVHOUw3cTZUR1lSZlpnN2E0WEx3QzQ3d3JNZWljS08wTk5WSTJCeVhrN2hGTWMtR2VTa0ZwS1BWU0k?oc=5",
-   "date": "2026-12-13T06:06:57.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Perrin, tras los pasos de Scariolo en el Coliseum",
-   "source": "DXT Campeón",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ0lRSFJuTTF6T3JXLV9mMm5mR0ZCekg2Nm5qa2ZMYXBWU0RHa3VJVmttZnl1OW5pN0cweXpiekw2cnRfVFk4NVRxLVJONk1KSl9Ockg3S3VyTml5UjZmQlVXLXBndXF0YnVSc3VOZWFhcWNULUo4aElBZUdTVlRxb3JWU18xTjFwLXhDV3N2aHBLZk1scXFidEo4RmM3ZHNRdk5kYnBRbXY1UTZjLXBJT0dwRWI0dl9lOXpYcG1pSURHQQ?oc=5",
-   "date": "2026-12-13T04:00:00.000Z"
-  },
-  {
-   "tag": "Europa",
-   "title": "Cómo y dónde ver el Leyma Básquet Coruña-Baskonia: horario, TV y streaming",
-   "source": "DXT Campeón",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOV1dVMkhweDlfWkE2Q1RFRTY2YkhjSFllZWZzOTdYekpZQ2RvaXZlTHM3Y3oyYkFfbmNhX3hkOHFEeHNlRDVJbTFXUXlkanJ4ajlXUThoeGMtVmdub3RWUTdqbGNwanNfSncyTWJieFNUZHdNY0k0cjFWZ0pkaHJ2ZEQzZUlSb01KcGh2Ym1obTRicU5UYmJ0anpvdU9MLWhRdVNmaFZncGFvU084VVJUcGNXRWRUSGkwVTZfSVk4bTh2b3pheUJhWlVUWkhDUXhJNGNJNmhTWFJHNUFwWEY4NEtB?oc=5",
-   "date": "2026-12-13T04:00:00.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "Jujuy Básquet superó a Riachuelo y Mitre se lo ganó sobre el final a Hindú",
-   "source": "Marca Personal Web",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ1JKYVg3eUtBNmllU2ZLeTRnUTU2ZFZkZXV0LU80cklOandQR3ZscGZXbUNhdHFReDRvay1FdExmN0NtZDN3b05NLXRmOWlNVXZoeU5wQkJmUzdNN19IdHFPWUZaR196SDBIbHV5Z0tIREp1WHBWakxSNEZSQTh5WkNtN3pPNXAyd0FNQl9JVXBGLThMWFVpanFEZXhrY3JONnQ4QThzdnpTR1VrNVBFdGNhOVY0SDAwVnc?oc=5",
-   "date": "2026-12-13T03:55:06.000Z"
-  },
-  {
-   "tag": "Argentina",
-   "title": "La Liga Argentina de Básquetbol | Noticia | Jujuy Básquet se impuso ante Riachuelo en el Polideportivo Evita",
-   "source": "Liga Nacional de Básquet",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUnlxYXlwNjlyVnlFSTVLUHE2TWtOdUd0UnEyVkVZQmFuVDRMYXNacXRmV2dmWERNdEtRUEM2dWNpNk9WSUdELXZDT01IZzNaWDJ0RVJ6ZlM3WFhtaWF2V0IwcnZnaXZtelUtaVR2VFI3WWZYOWRZS3FTOEI5Z1BJTmFhdzlLRHFXajhBdG02M0VXODRlLThlU2ZnbHIwaFJSWWloVlNYbEprUWtmcnNrU2NzWVdPdFNfemxBTE5JV1FoZjdjRFZN?oc=5",
-   "date": "2026-12-13T03:47:10.000Z"
   }
  ]
 }
