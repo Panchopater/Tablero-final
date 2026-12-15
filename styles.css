@@ -397,3 +397,32 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .fform b { min-width: 0; width: 100%; }
 }
 .tvline { position: relative; margin: 6px 0 0; font-size: 14px; color: var(--tiza-2); }
+
+/* Sección Ligas */
+.lv-head h2 { font-size: 26px; margin: 0 0 4px; }
+.lv-head p { margin: 0; font-size: 16px; }
+.lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.lv-card { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 14px; border: 0; border-radius: 4px; background: var(--noche); color: var(--tiza); cursor: pointer; border-top: 4px solid transparent; }
+.lv-card:hover { background: var(--tablero); border-top-color: var(--ambar); }
+.lv-card:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+.lv-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.lv-top .lg-badge { width: 40px; height: 28px; font-size: 12px; }
+.lv-top b { display: block; font-size: 18px; line-height: 1.15; }
+.lv-top small { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+.lv-top svg { color: var(--gris); }
+.lv-info { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--tiza-2); border-top: 1px solid var(--raya); padding-top: 9px; line-height: 1.4; }
+.lc-live { color: var(--rojo); font-weight: 700; }
+.lv-soon { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.lv-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--tiza-2); }
+.lv-chip .lg-badge { width: 34px; height: 22px; font-size: 10px; opacity: .7; }
+.lv-chip small { color: var(--gris); }
+/* Selector Este / Oeste */
+.confsw { display: inline-flex; gap: 0; padding: 3px; background: #060D1C; border-radius: 4px; margin-bottom: 10px; }
+.confsw.two { display: grid; grid-template-columns: 1fr 1fr; max-width: 320px; }
+.tabs.sub.confsw button { font-size: 15px; border: 0; border-radius: 3px; min-height: 38px; font-weight: 700; }
+.tabs.sub.confsw button[aria-pressed="true"] { background: var(--ambar); color: var(--noche); }
+@media (max-width: 640px) {
+  .lv-grid { grid-template-columns: 1fr; }
+  .confsw.two { max-width: none; }
+}
+.lpage-gap, #lpage .sec-title { margin-top: 18px; }

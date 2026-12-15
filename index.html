@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <div class="court" aria-hidden="true"><svg viewBox="0 0 1500 1100"><rect x="30" y="30" width="1440" height="1040"/><path d="M750 30v1040"/><circle cx="750" cy="550" r="120"/><rect x="30" y="400" width="380" height="300"/><circle cx="410" cy="550" r="120"/><path d="M30 120h110a430 430 0 0 1 0 860H30"/><rect x="1090" y="400" width="380" height="300"/><circle cx="1090" cy="550" r="120"/><path d="M1470 120h-110a430 430 0 0 0 0 860h110"/></svg></div>
@@ -25,6 +25,7 @@
     </a>
     <div class="views" id="views" role="group" aria-label="Sección">
       <button type="button" data-view="scores" aria-pressed="true">Resultados</button>
+      <button type="button" data-view="leagues" aria-pressed="false">Ligas</button>
       <button type="button" data-view="news" aria-pressed="false">Noticias</button>
     </div>
     <div class="search">
@@ -40,6 +41,7 @@
 <main class="wrap layout">
   <aside class="card side" id="side" aria-label="Competencias"></aside>
 
+  <section class="center" id="leaguesView" aria-label="Ligas" hidden></section>
   <section class="center" id="newsView" aria-label="Noticias" hidden>
     <div class="card pad news-head">
       <h2>Noticias de básquet</h2>
@@ -91,6 +93,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
