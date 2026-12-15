@@ -786,7 +786,7 @@
     $('lhead').hidden = !on;
     ['controls', 'note', 'hero', 'games'].forEach(function (id) { $(id).hidden = tab !== 'res'; });
     if (!on) { $('lpage').innerHTML = ''; return; }
-    var T = [['res', 'Resumen'], ['tabla', 'Posiciones'], ['prox', 'Próximos'], ['ult', 'Resultados']];
+    var T = [['res', 'Partidos'], ['tabla', 'Posiciones'], ['prox', 'Próximos'], ['ult', 'Resultados']];
     $('lhead').innerHTML = '<div class="lh-top"><span class="lg-badge" style="background:' + L.color + '">' + esc(L.abbr) + '</span><div><h2>' + esc(L.name) + '</h2><span class="gsub">' + esc(L.sub) + '</span></div></div>' +
       '<div class="tabs ltabs" role="group" aria-label="Sección de la liga">' + T.map(function (t) {
         return '<button type="button" data-ltab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + '</button>';
