@@ -47,21 +47,22 @@
     fiba:   { name: 'Selecciones FIBA', abbr: 'FIBA', sub: 'Eliminatorias y torneos', color: '#D7DCE4' }
   };
   var REGIONS = [
-    ['Argentina', ['ln', 'la', 'fed', 'ldd', 'lfa']],
+    ['Principales', ['nba', 'ln', 'la']],
+    ['Más de Argentina', ['lfa', 'ldd', 'fed']],
+    ['Norteamérica y Caribe', ['gl', 'ncaa', 'mex', 'bsn']],
     ['Sudamérica', ['bcl', 'lsb', 'lub', 'chi', 'nbb']],
-    ['Norteamérica y Caribe', ['nba', 'gl', 'ncaa', 'mex', 'bsn']],
     ['Europa', ['eur', 'ecup', 'bcle', 'acb', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu']],
     ['Asia y Oceanía', ['cba', 'nbl', 'jpn']],
     ['Femenino', ['wnba', 'ncaaw', 'lfa', 'elw', 'lfe']],
     ['Selecciones', ['fiba']]
   ];
-  var CHIP_ORDER = ['ln', 'la', 'lfa', 'ldd', 'fed', 'nba', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
+  var CHIP_ORDER = ['nba', 'ln', 'la', 'lfa', 'ldd', 'fed', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
   var ESPN_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
   var ADC_KEYS = ['ln', 'la', 'lfa', 'ldd'];
-  var LIVE_KEYS = ADC_KEYS.concat(ESPN_KEYS);   // ligas con datos conectados, en el orden en que se muestran
+  var LIVE_KEYS = ['nba', 'ln', 'la', 'lfa', 'ldd', 'gl', 'ncaa', 'wnba', 'ncaaw'];   // ligas con datos conectados, en el orden en que se muestran
   ADC_KEYS.forEach(function (k) { LEAGUES[k].live = true; });
 
-  var STANDINGS_KEYS = ['ln', 'la', 'lfa', 'ldd', 'nba', 'gl', 'wnba'];
+  var STANDINGS_KEYS = ['nba', 'ln', 'la', 'lfa', 'ldd', 'gl', 'wnba'];
 
   // Palabras para mostrar las noticias de cada liga que todavía no tiene resultados conectados.
   var KEYWORDS = {
@@ -78,7 +79,7 @@
     offset: 0,          // días desde hoy (Argentina)
     league: 'all',
     filter: 'all',      // all | live | next | fin
-    stLeague: 'ln',     // liga de la tabla
+    stLeague: 'nba',    // liga de la tabla
     arg: null,          // data/argentina.json
     conf: 0,            // grupo dentro de la tabla
     open: {},           // partidos con bajas desplegadas
