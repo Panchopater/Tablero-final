@@ -241,7 +241,7 @@
   function argIndex(key) {
     var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
     if (!lg) return null;
-    var ck = key + '|' + (state.arg.updated || '');
+    var ck = key + '|' + (state.arg.updated || '') + '|' + (state.arg.rev || 0);
     if (argIdx[ck]) return argIdx[ck];
     var teams = {};
     function T(n) { return teams[n] || (teams[n] = []); }
@@ -281,7 +281,15 @@
     var now = Date.now();
     var start = x.time ? Date.parse(x.date + 'T' + x.time + ':00-03:00') : null;
     var st, label, cls;
-    if (x.hs != null) { st = 'post'; cls = 'fin'; label = 'Final'; }
+    var lv = live[key + '|' + x.date + '|' + x.home + '|' + x.away];
+    if (lv && lv.status === 'vivo') {
+      x = Object.assign({}, x, { hs: lv.hs, as: lv.as });
+      st = 'in'; cls = 'live'; label = lv.periods && lv.periods.length ? (lv.periods.length <= 4 ? lv.periods.length + 'C' : 'Suplementario') : 'En juego';
+    }
+    else if (x.hs != null || (lv && lv.status === 'final')) {
+      if (x.hs == null) x = Object.assign({}, x, { hs: lv.hs, as: lv.as });
+      st = 'post'; cls = 'fin'; label = 'Final';
+    }
     else if (start && now >= start && now < start + 3 * 3600000) { st = 'in'; cls = 'live'; label = 'En juego'; }
     else if (start && now >= start + 3 * 3600000) { st = 'pre'; cls = 'pre'; label = 'Sin resultado'; }
     else { st = 'pre'; cls = 'pre'; label = x.time || 'A conf.'; }
@@ -302,9 +310,56 @@
     if (!lg) return [];
     return lg.games.filter(function (x) { return x.date === dateStr; }).map(function (x) { return argNorm(key, x); });
   }
+  // Servidor de Cloudflare (worker/): datos del momento de las ligas argentinas. Vacío: solo lo que guarda el bot de GitHub.
+  var API = '';
+  var live = {};          // partido -> { status: 'vivo' | 'final', hs, as, periods }
+  var tablaAt = 0;
   function loadArg() {
     return getJSON('data/argentina.json?t=' + Math.floor(Date.now() / 120000)).then(function (j) { state.arg = j; })
-      .catch(function () { state.arg = state.arg || { leagues: {} }; });
+      .catch(function () { state.arg = state.arg || { leagues: {} }; })
+      .then(function () { if (API) return loadArgLive(); });
+  }
+  function gameStart(x) { return x.time ? Date.parse(x.date + 'T' + x.time + ':00-03:00') : null; }
+  // Mezcla los partidos que trae el servidor con la temporada guardada.
+  function mergeArg(key, games, tables) {
+    var lg = state.arg.leagues[key] || (state.arg.leagues[key] = { games: [], tables: [] });
+    if (games) {
+      var idx = {};
+      lg.games.forEach(function (x, i) { idx[x.date + '|' + x.home + '|' + x.away] = i; });
+      games.forEach(function (x) {
+        var i = idx[x.date + '|' + x.home + '|' + x.away];
+        if (i == null) lg.games.push(x); else lg.games[i] = x;
+      });
+    }
+    if (tables && tables.length) lg.tables = tables;
+    state.arg.rev = (state.arg.rev || 0) + 1;
+  }
+  function loadArgLive() {
+    var withTables = Date.now() - tablaAt > 300000;
+    if (withTables) tablaAt = Date.now();
+    return Promise.all(ADC_KEYS.map(function (k) {
+      return Promise.all([
+        getJSON(API + '/vivo?liga=' + k).catch(function () { return null; }),
+        withTables ? getJSON(API + '/tabla?liga=' + k).catch(function () { return null; }) : null
+      ]).then(function (r) { mergeArg(k, r[0] && r[0].games, r[1] && r[1].tables); });
+    })).then(loadLiveBoxes);
+  }
+  // Para los partidos que empezaron hace menos de 4 horas, la planilla dice si siguen en juego y cómo van.
+  function loadLiveBoxes() {
+    var now = Date.now(), jobs = [];
+    ADC_KEYS.forEach(function (k) {
+      var lg = state.arg.leagues[k];
+      (lg ? lg.games : []).forEach(function (x) {
+        var st = gameStart(x), id = k + '|' + x.date + '|' + x.home + '|' + x.away;
+        if (!st || now < st || now > st + 4 * 3600e3 || !/\/partido\//.test(x.url || '')) return;
+        if (live[id] && live[id].status === 'final') return;
+        jobs.push(getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (f) {
+          if (!f || !f.home || !f.home.totals) return;
+          live[id] = { status: f.status, hs: f.home.totals.pts, as: f.away.totals.pts, periods: f.periods };
+        }).catch(function () {}));
+      });
+    });
+    return Promise.all(jobs).then(function () { state.arg.rev = (state.arg.rev || 0) + 1; });
   }
   function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
 
@@ -955,11 +1010,14 @@
   function loadArgBox(key, x) {
     var eid = detail.eid;
     if (!x || !x.url || !/\/partido\//.test(x.url)) { detail.box = null; return; }
-    getJSON(boxFile(key, x) + '?t=' + Math.floor(Date.now() / 60000)).then(function (j) {
+    var file = function () { return getJSON(boxFile(key, x) + '?t=' + Math.floor(Date.now() / 60000)); };
+    // Primero el servidor (al momento); si no responde, la planilla que guardó el bot.
+    var job = API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
+    job.then(function (j) {
       if (detail.eid !== eid) return;
       detail.box = j; renderDetail();
       clearTimeout(detail.timer);
-      if (j.status !== 'final') detail.timer = setTimeout(function () { loadArgBox(key, x); }, 120000);
+      if (j.status !== 'final') detail.timer = setTimeout(function () { loadArgBox(key, x); }, API ? 30000 : 120000);
     }).catch(function () { if (detail.eid !== eid) return; detail.box = null; renderDetail(); });
   }
   var ARG_COLS = [['min', 'MIN', 'Minutos'], ['pts', 'PTS', 'Puntos'], ['reb', 'REB', 'Rebotes'], ['ast', 'AST', 'Asistencias'], ['rob', 'ROB', 'Robos'],

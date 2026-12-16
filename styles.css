@@ -426,3 +426,4 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .confsw.two { max-width: none; }
 }
 .lpage-gap, #lpage .sec-title { margin-top: 18px; }
+.detail-hero .hname { hyphens: manual; -webkit-hyphens: manual; }

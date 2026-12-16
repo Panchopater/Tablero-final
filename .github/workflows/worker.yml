@@ -1,0 +1,19 @@
+name: Servidor Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', 'scripts/adc.mjs', '.github/workflows/worker.yml']
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar en Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker

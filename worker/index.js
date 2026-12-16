@@ -1,0 +1,76 @@
+// Servidor de Tablero Final en Cloudflare Workers.
+// Trae los datos del momento del sitio oficial de la Asociación de Clubes y los guarda unos segundos,
+// así la página no depende de los horarios de GitHub. Rutas (todas GET, responden JSON):
+//   /vivo?liga=ln|la|lfa|ldd   partidos desde dos días atrás hasta dos adelante
+//   /tabla?liga=ln|la|lfa|ldd  tablas de posiciones
+//   /ficha?url=<link oficial>  planilla de un partido: estado (vivo o final), cuartos y jugadores
+import { BASE, LEAGUES, get, parseGames, fixtureURL, tables, parseFicha } from '../scripts/adc.mjs';
+
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
+
+function json(body, seconds, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=' + seconds }
+  });
+}
+
+// Fecha de Argentina (UTC-3) corrida n días.
+function day(n) {
+  return new Date(Date.now() - 3 * 3600e3 + n * 864e5).toISOString().slice(0, 10);
+}
+
+async function vivo(key) {
+  const slug = LEAGUES[key];
+  const games = parseGames(await get(fixtureURL(slug, day(-2), day(2))), slug);
+  return json({ updated: new Date().toISOString(), liga: key, games }, 30);
+}
+
+async function tabla(key) {
+  return json({ updated: new Date().toISOString(), liga: key, tables: await tables(LEAGUES[key]) }, 300);
+}
+
+async function ficha(raw) {
+  let u;
+  try { u = new URL(raw, BASE); } catch { return json({ error: 'Link inválido' }, 3600, 400); }
+  // Solo fichas de partidos del sitio oficial: el servidor no sirve para pedir cualquier otra página.
+  const slugs = Object.values(LEAGUES).join('|');
+  if (u.origin !== BASE || !new RegExp('^/(' + slugs + ')/partido/[^/]+/[a-z0-9-]+$', 'i').test(u.pathname)) {
+    return json({ error: 'Solo partidos de laliganacional.com.ar' }, 3600, 400);
+  }
+  const f = parseFicha(await get(u.origin + u.pathname));
+  if (!f) return json({ status: 'pre' }, 60);
+  f.updated = new Date().toISOString();
+  // Terminado: se guarda un día. En juego: 30 segundos.
+  return json(f, f.status === 'final' ? 86400 : 30);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (request.method !== 'GET') return json({ error: 'Solo GET' }, 0, 405);
+    const url = new URL(request.url);
+    const cache = caches.default;
+    const hit = await cache.match(request);
+    if (hit) return hit;
+
+    let res;
+    try {
+      const key = url.searchParams.get('liga');
+      if (url.pathname === '/vivo' || url.pathname === '/tabla') {
+        if (!LEAGUES[key]) return json({ error: 'Liga desconocida' }, 3600, 400);
+        res = url.pathname === '/vivo' ? await vivo(key) : await tabla(key);
+      } else if (url.pathname === '/ficha') {
+        res = await ficha(url.searchParams.get('url') || '');
+      } else if (url.pathname === '/') {
+        return json({ ok: true, rutas: ['/vivo?liga=ln', '/tabla?liga=ln', '/ficha?url=...'] }, 60);
+      } else {
+        return json({ error: 'No existe' }, 3600, 404);
+      }
+    } catch (e) {
+      return json({ error: 'No se pudo leer el sitio de la liga', detalle: String(e.message || e) }, 15, 502);
+    }
+    if (res.ok) ctx.waitUntil(cache.put(request, res.clone()));
+    return res;
+  }
+};
