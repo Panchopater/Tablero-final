@@ -1,0 +1,18 @@
+name: Sonda fixture
+on:
+  push:
+    branches: [sonda2]
+permissions:
+  contents: write
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node sonda.mjs
+      - run: |
+          git config user.name "tablero-final-bot"
+          git config user.email "tablero-final-bot@users.noreply.github.com"
+          git add out && git commit -m "Resultado sonda" && git push
