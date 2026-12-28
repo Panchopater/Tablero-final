@@ -427,3 +427,4 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
 }
 .lpage-gap, #lpage .sec-title { margin-top: 18px; }
 .detail-hero .hname { hyphens: manual; -webkit-hyphens: manual; }
+@media (min-width: 641px) { .detail-hero .hname { font-size: clamp(17px, 1.55vw, 21px); } }

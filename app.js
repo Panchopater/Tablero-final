@@ -282,7 +282,7 @@
     var start = x.time ? Date.parse(x.date + 'T' + x.time + ':00-03:00') : null;
     var st, label, cls;
     var lv = live[key + '|' + x.date + '|' + x.home + '|' + x.away];
-    if (lv && lv.status === 'vivo') {
+    if (lv && lv.status === 'vivo' && now < lv.until) {
       x = Object.assign({}, x, { hs: lv.hs, as: lv.as });
       st = 'in'; cls = 'live'; label = lv.periods && lv.periods.length ? (lv.periods.length <= 4 ? lv.periods.length + 'C' : 'Suplementario') : 'En juego';
     }
@@ -345,6 +345,12 @@
     })).then(loadLiveBoxes);
   }
   // Para los partidos que empezaron hace menos de 4 horas, la planilla dice si siguen en juego y cómo van.
+  // La liga manda siempre los cuatro cuartos, con 0-0 en los que faltan: se sacan los que no empezaron.
+  function playedPeriods(ps) {
+    ps = (ps || []).slice();
+    while (ps.length > 1 && !(+ps[ps.length - 1][0]) && !(+ps[ps.length - 1][1])) ps.pop();
+    return ps;
+  }
   function loadLiveBoxes() {
     var now = Date.now(), jobs = [];
     ADC_KEYS.forEach(function (k) {
@@ -355,8 +361,11 @@
         if (live[id] && live[id].status === 'final') return;
         jobs.push(getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (f) {
           if (!f || !f.home || !f.home.totals) return;
-          live[id] = { status: f.status, hs: f.home.totals.pts, as: f.away.totals.pts, periods: f.periods };
-        }).catch(function () {}));
+          live[id] = { status: f.status, until: st + 4 * 3600e3, hs: f.home.totals.pts, as: f.away.totals.pts, periods: playedPeriods(f.periods) };
+        }).catch(function () {}).then(function () {
+          // El fixture trae el tanteador parcial: mientras se juega no cuenta como resultado.
+          if (live[id] ? live[id].status !== 'final' : now < st + 2 * 3600e3) { x.hs = null; x.as = null; }
+        }));
       });
     });
     return Promise.all(jobs).then(function () { state.arg.rev = (state.arg.rev || 0) + 1; });
@@ -1015,6 +1024,7 @@
     var job = API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
     job.then(function (j) {
       if (detail.eid !== eid) return;
+      if (j.status !== 'final') j.periods = playedPeriods(j.periods);
       detail.box = j; renderDetail();
       clearTimeout(detail.timer);
       if (j.status !== 'final') detail.timer = setTimeout(function () { loadArgBox(key, x); }, API ? 30000 : 120000);
