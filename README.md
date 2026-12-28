@@ -39,5 +39,5 @@ Las noticias se cargan solas: el flujo **Noticias** (pestaña **Actions**) corre
 Las ligas argentinas se actualizan al momento con un servidor chico en Cloudflare Workers (carpeta `worker/`).
 Lee el sitio oficial de la liga cuando alguien abre la página y guarda la respuesta 30 segundos.
 Se publica solo desde GitHub Actions (`.github/workflows/worker.yml`) cuando cambia `worker/` o `scripts/adc.mjs`.
-Necesita dos secretos en el repositorio: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
+Necesita un secreto en el repositorio: `CLOUDFLARE_API_TOKEN`. El ID de la cuenta está en `worker/wrangler.toml`.
 La dirección del servidor va en `app.js`, en la variable `API`. Si está vacía, la página usa solo lo que guarda el bot de GitHub.

@@ -1,6 +1,7 @@
 # Configuración del servidor de Tablero Final en Cloudflare Workers.
 # Se publica solo desde GitHub Actions (.github/workflows/worker.yml) cuando cambia algo en worker/ o en scripts/adc.mjs.
 name = "tablero-final"
+account_id = "064720c3f846ddab5fe634b1af04336d"
 main = "index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
