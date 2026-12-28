@@ -311,7 +311,7 @@
     return lg.games.filter(function (x) { return x.date === dateStr; }).map(function (x) { return argNorm(key, x); });
   }
   // Servidor de Cloudflare (worker/): datos del momento de las ligas argentinas. Vacío: solo lo que guarda el bot de GitHub.
-  var API = '';
+  var API = 'https://tablero-final.paterlinifrancisco.workers.dev';
   var live = {};          // partido -> { status: 'vivo' | 'final', hs, as, periods }
   var tablaAt = 0;
   function loadArg() {
