@@ -22,4 +22,17 @@ for (const k of ['ln', 'la', 'lfa', 'ldd']) {
     if (f.s !== 200) { bad++; console.log('PRUEBA', f.raw); }
   }
 }
+// Partidos que empezaron hace menos de 4 horas: se piden dos veces, con 45 segundos en el medio, para ver si avanzan.
+const live = [];
+for (const k of ['ln', 'la', 'lfa', 'ldd']) for (const x of (await j('/vivo?liga=' + k)).d?.games || []) {
+  const st = Date.parse(x.date + 'T' + x.time + ':00-03:00');
+  if (Date.now() >= st && Date.now() < st + 4 * 3600e3) live.push([k, x]);
+}
+for (let i = 0; i < (live.length ? 2 : 0); i++) {
+  if (i) await new Promise((r) => setTimeout(r, 45000));
+  for (const [k, x] of live) {
+    const f = await j('/ficha?url=' + encodeURIComponent(x.url)), d = f.d || {};
+    console.log(`PRUEBA VIVO ${i + 1} ${k} ${x.time} ${x.home}-${x.away} lista=${x.hs}-${x.as} link=${/\/partido\//.test(x.url)} ficha=${f.s} ${d.status} ${d.home?.totals?.pts}-${d.away?.totals?.pts} ${JSON.stringify(d.periods)} ${d.updated || f.raw}`);
+  }
+}
 process.exit(bad ? 1 : 0);
