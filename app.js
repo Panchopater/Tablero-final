@@ -532,7 +532,8 @@
         jobs.push(getJSON(EL_LIVE + 'Header?gamecode=' + x.code + '&seasoncode=' + LEAGUES[k].el).then(function (h) {
           var hs = +h.ScoreA || 0, as = +h.ScoreB || 0, ps = elPeriods(h);
           if (!h.Live && !(hs + as)) return;
-          var final = !h.Live && hs !== as && parseInt(h.GameTime, 10) >= 40;
+          // Al terminar, la fuente lo deja "en vivo" unos minutos con el reloj en cero: con diferencia en el tanteador ya es final.
+          var final = hs !== as && parseInt(h.GameTime, 10) >= 40 && (!h.Live || /^0?0:00$/.test(String(h.RemainingPartialTime || '').trim()));
           live[k + '|' + x.date + '|' + x.home + '|' + x.away] = { status: final ? 'final' : 'vivo', until: st + 4 * 3600e3, hs: hs, as: as, periods: ps, label: elLabel(h, ps) };
           if (final) { x.hs = hs; x.as = as; ended[k] = x.round; }
         }).catch(function () {}));
