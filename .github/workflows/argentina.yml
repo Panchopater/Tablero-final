@@ -25,6 +25,7 @@ jobs:
           node-version: 20
       - run: node scripts/argentina.mjs
       - run: node scripts/fichas.mjs
+        continue-on-error: true
       - name: Guardar datos
         run: |
           if [ -n "$(git status --porcelain data)" ]; then

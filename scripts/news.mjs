@@ -16,7 +16,7 @@ const FEEDS = [
   { tag: 'Femenino', q: 'WNBA OR "básquet femenino" OR "Liga Femenina de Básquet"', must: /wnba|femenin|mujeres|liga femenina/i }
 ];
 // Fuera de tema o de apuestas, en cualquier sección.
-const BLOCK = /pron[oó]stico|apuesta|cuota|betting|casino|golf|f[uú]tbol|tenis|predicci[oó]n/i;
+const BLOCK = /pron[oó]stico|apuesta|cuota|betting|casino|golf|f[uú]tbol|tenis|predicci[oó]n|hora y tv|en directo|en vivo|d[oó]nde ver|a qu[eé] hora|horario/i;
 const BLOCK_SOURCES = /sportytrader|bet|apuesta|casino/i;
 const MAX_AGE_H = 72;
 const MAX_ITEMS = 80;
@@ -28,15 +28,20 @@ const decode = (s) => s
   .trim();
 const pick = (xml, tag) => { const m = new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)</' + tag + '>').exec(xml); return m ? decode(m[1]) : ''; };
 
-async function fetchFeed({ tag, q, must, not }) {
+async function fetchFeed({ tag: feedTag, q, must, not }) {
   const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:3d') + '&hl=es-419&gl=AR&ceid=AR:es-419';
   const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (TableroFinal news bot)' } });
-  if (!res.ok) throw new Error(tag + ': HTTP ' + res.status);
+  if (!res.ok) throw new Error(feedTag + ': HTTP ' + res.status);
   const xml = await res.text();
   const items = xml.split('<item>').slice(1).map((chunk) => {
+    let tag = feedTag;
     const source = pick(chunk, 'source');
     let title = pick(chunk, 'title');
     if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    const tail = title.lastIndexOf(' | ');
+    if (source && tail > 0 && title.slice(tail + 3).trim() === source) title = title.slice(0, tail);
+    // Una búsqueda de Europa a veces trae notas argentinas.
+    if (tag !== 'Argentina' && /liga nacional de b[aá]s|liga argentina de b[aá]s/i.test(title)) tag = 'Argentina';
     return { tag, title, source, url: pick(chunk, 'link'), date: new Date(pick(chunk, 'pubDate')).toISOString() };
   });
   return items.filter((i) => i.title && i.url && i.date &&

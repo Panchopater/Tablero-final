@@ -3,7 +3,7 @@
 // Lo corre GitHub Actions después de scripts/argentina.mjs. Node 18+ sin dependencias.
 import { writeFile, readFile, mkdir, readdir } from 'node:fs/promises';
 
-import { parseFicha } from './adc.mjs';
+import { parseFicha, UA } from './adc.mjs';
 export { parseFicha };
 
 const MAX_PER_RUN = 120;         // fichas nuevas por corrida, para no cargar el sitio de la liga
@@ -57,6 +57,7 @@ async function main() {
     } catch (e) { console.warn(t.key, t.file, e.message); }
     await sleep(PAUSE_MS);
   }
+  if (done === 0 && todo.length) { console.error('No se pudo leer ninguna ficha.'); process.exitCode = 1; }
   console.log(`Fichas: ${todo.length} pendientes, ${done} leídas, ${saved} guardadas.`);
 }
 

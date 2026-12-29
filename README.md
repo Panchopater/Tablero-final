@@ -11,7 +11,7 @@ Resultados de básquet en vivo: partidos del día, próximos y anteriores, tabla
 | Tablas de NBA, G League y WNBA | ESPN | Al abrir la página |
 | Noticias (solo titular y link al medio) | Google Noticias, vía `scripts/news.mjs` | Cada 30 minutos con GitHub Actions |
 
-Las ligas argentinas, sudamericanas, europeas y asiáticas aparecen como «Pronto» hasta conectar sus fuentes. La Liga Federal y la Liga Femenina se van a tomar de la página de la CABB (argentina.basketball).
+Las ligas argentinas (Nacional, Argentina, Femenina y de Desarrollo) salen del sitio oficial de la Asociación de Clubes. Las sudamericanas, europeas y asiáticas aparecen en la sección Ligas como «Próximamente» hasta conectar sus fuentes. La Liga Federal (CABB) vuelve en 2027.
 
 ## Publicar con GitHub Pages (gratis)
 
