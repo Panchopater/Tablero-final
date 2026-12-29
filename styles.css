@@ -330,40 +330,7 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
   .lh-top h2 { font-size: 21px; }
 }
 
-/* Partido destacado: barra que se despliega */
-.feat { background: var(--noche); border-radius: 4px; border-left: 5px solid var(--ambar); overflow: hidden; }
-.feat.live { border-left-color: var(--rojo); }
-.feat-bar { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(0,1fr) 22px; align-items: center; gap: 12px; padding: 10px 14px; border: 0; background: transparent; color: var(--tiza); text-align: left; cursor: pointer; }
-.feat-bar:hover { background: #101E3A; }
-.feat-bar:focus-visible { outline: 2px solid var(--ambar); outline-offset: -2px; }
-.fkick { display: flex; flex-direction: column; font-size: 14px; font-weight: 800; color: var(--ambar); line-height: 1.2; }
-.fkick small { font-size: 12px; font-weight: 600; color: var(--gris); white-space: nowrap; }
-.fteam { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.fteam.away { flex-direction: row-reverse; text-align: right; }
-.fname { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.frec { font-size: 13px; font-weight: 700; color: var(--gris); font-variant-numeric: tabular-nums; flex: none; }
-.fmid { display: flex; flex-direction: column; align-items: center; padding: 3px 10px; border-radius: 3px; background: #060D1C; box-shadow: inset 0 0 0 1px #1D2C4C; }
-.fmid b { font-family: var(--digitos); font-size: 22px; font-weight: 900; color: var(--ambar); line-height: 1.1; white-space: nowrap; }
-.feat.live .fmid b { color: var(--rojo); }
-.fmid small { font-size: 12px; color: var(--tiza-2); font-weight: 600; }
-.fchev { color: var(--gris); transition: transform .25s ease; }
-.feat.open .fchev { transform: rotate(180deg); }
-.feat-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
-.feat.open .feat-more { grid-template-rows: 1fr; }
-.feat-in { overflow: hidden; min-height: 0; padding: 0 14px; }
-.feat.open .feat-in { padding-bottom: 12px; border-top: 1px solid var(--raya); }
-.fform { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 9px 0; font-size: 15px; border-bottom: 1px solid var(--raya); }
-.fform b { min-width: 150px; color: var(--tiza); }
-.fform span { color: var(--tiza-2); }
-.feat-in .ficha-btn { margin-top: 10px; }
-@media (prefers-reduced-motion: reduce) { .feat-more, .fchev { transition: none; } }
 @media (max-width: 640px) {
-  .feat-bar { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) 18px; gap: 8px; padding: 10px; }
-  .fkick { grid-column: 1 / -1; flex-direction: row; gap: 8px; align-items: baseline; }
-  .fteam, .fteam.away { flex-direction: column; text-align: center; gap: 3px; }
-  .fname { font-size: 15px; max-width: 100%; }
-  .fmid b { font-size: 19px; }
-  .fform b { min-width: 0; width: 100%; }
 }
 .tvline { position: relative; margin: 6px 0 0; font-size: 14px; color: var(--tiza-2); }
 
@@ -400,8 +367,6 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 
 
 .crest { box-shadow: inset 0 0 0 1px rgba(242,244,248,.3); }
 .days button .d { white-space: nowrap; }
-.feat-in { visibility: hidden; }
-.feat.open .feat-in { visibility: visible; }
 .gd { display: block; font-size: 13px; font-weight: 700; color: var(--tiza-2); white-space: nowrap; }
 .s-sub { margin: 0; padding: 12px 16px 6px; font-size: 15px; font-weight: 700; color: var(--gris); }
 .tag.on { color: var(--rojo); }
@@ -471,18 +436,7 @@ a.more { display: block; text-align: center; text-decoration: none; }
 .ficha-btn { min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--pelota); color: var(--noche); display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; text-decoration: none; }
 .ficha-btn:hover { background: #F2763F; color: var(--noche); }
 
-/* Destacado */
-.feat { background: var(--tablero); border-left: 0; }
-.feat-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 20px; gap: 6px 16px; padding: 12px 16px 16px; }
-.feat-bar:hover { background: var(--tablero-2); }
-.fkick { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px; color: var(--tiza-2); }
-.fkick small { font-size: 13px; }
 .vivo { color: var(--rojo); }
-.fteam .crest { width: 44px; height: 44px; font-size: 14px; border-radius: 4px; }
-.fname { font-size: 21px; }
-.fmid { background: none; box-shadow: none; padding: 0 6px; }
-.fmid b { font-size: clamp(36px, 4vw, 48px); line-height: 1; color: var(--tiza); }
-.fmid small { font-size: 13px; color: var(--gris); }
 
 /* Ficha */
 .gtabs { display: flex; background: var(--tablero); border-radius: 4px; overflow: hidden; }
@@ -524,11 +478,6 @@ a.more { display: block; text-align: center; text-decoration: none; }
   .tname { font-size: 16px; }
   .tscore { font-size: 27px; }
   .ghead { padding: 8px 12px; }
-  .feat-bar { padding: 8px 12px 12px; gap: 4px 8px; }
-  .fteam .crest { width: 38px; height: 38px; font-size: 13px; }
-  .fname { font-size: 16px; }
-  .fmid b { font-size: 34px; }
-  .fkick { grid-column: 1 / -1; }
   .gtabs button { font-size: 14px; }
   .bnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--noche); border-top: 1px solid var(--raya); padding-bottom: env(safe-area-inset-bottom); }
   .bnav button { flex: 1 1 0; min-height: 57px; border: 0; background: none; color: var(--gris); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 700; }
@@ -548,7 +497,7 @@ a.more { display: grid; place-items: center; }
   .ghead .tag { white-space: nowrap; }
 }
 
-#mine:empty, #hero:empty { display: none; }
+#mine:empty { display: none; }
 .hscore { color: var(--tiza); text-shadow: none; }
 .hscore.live { text-shadow: none; }
 .hcenter { background: none; box-shadow: none; }
@@ -558,3 +507,5 @@ a.more { display: grid; place-items: center; }
 .ghead .star, .dteam .star { width: 40px; height: 40px; border: 0; align-self: center; margin: -6px 0; }
 .dteam .star { margin: 0; }
 .ghead .star svg, .dteam .star svg { width: 21px; height: 21px; }
+.tv { display: flex; align-items: center; gap: 6px; margin-top: 1px; font-size: 13px; color: var(--gris); }
+.tv svg { flex: none; }

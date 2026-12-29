@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/news.mjs', '.github/workflows/news.yml']
+    paths: ['scripts/news.mjs', 'scripts/tv.mjs', '.github/workflows/news.yml']
 
 permissions:
   contents: write
@@ -24,12 +24,14 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/news.mjs
+      - run: node scripts/tv.mjs
+        continue-on-error: true
       - name: Guardar titulares
         run: |
-          if [ -n "$(git status --porcelain data/news.json)" ]; then
+          if [ -n "$(git status --porcelain data/news.json data/tv.json)" ]; then
             git config user.name "tablero-final-bot"
             git config user.email "tablero-final-bot@users.noreply.github.com"
-            git add data/news.json
+            git add data/news.json data/tv.json
             git commit -m "Actualizar noticias"
             git pull --rebase origin main
             git push

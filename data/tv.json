@@ -1,0 +1,163 @@
+{
+ "source": "https://www.unocontraunoweb.com/partidos/",
+ "games": [
+  {
+   "comp": "LNB",
+   "ini": 1798588800,
+   "home": "Oberá",
+   "away": "La Unión (FSA)",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "LNB",
+   "ini": 1798588800,
+   "home": "Instituto",
+   "away": "Independiente (O)",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "LNB",
+   "ini": 1798592700,
+   "home": "San Martín (C)",
+   "away": "Regatas",
+   "tv": [
+    "TyC Sports"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798588800,
+   "home": "Atlanta Hawks",
+   "away": "Chicago Bulls",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798588800,
+   "home": "Charlotte Hornets",
+   "away": "Orlando Magic",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798588800,
+   "home": "Indiana Pacers",
+   "away": "Los Ángeles Clippers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798592400,
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "tv": [
+    "HBO Max",
+    "TNT Sports",
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798592400,
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798592400,
+   "home": "Oklahoma City Thunder",
+   "away": "Milwaukee Bucks",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798599600,
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798599600,
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798601400,
+   "home": "Los Ángeles Lakers",
+   "away": "Houston Rockets",
+   "tv": [
+    "HBO Max",
+    "TNT",
+    "TNT Sports",
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798566300,
+   "home": "Fenerbahce",
+   "away": "Panathinaikos",
+   "tv": [
+    "DSports"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798567200,
+   "home": "Hapoel Tel-Aviv",
+   "away": "Maccabi Tel-Aviv",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798572600,
+   "home": "Baskonia",
+   "away": "Valencia Basket",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798573500,
+   "home": "Partizan",
+   "away": "Zalgiris Kaunas",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798574400,
+   "home": "Real Madrid",
+   "away": "Dubai BC",
+   "tv": [
+    "Basket.tv"
+   ]
+  }
+ ]
+}
