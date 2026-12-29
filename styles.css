@@ -509,3 +509,15 @@ a.more { display: grid; place-items: center; }
 .ghead .star svg, .dteam .star svg { width: 21px; height: 21px; }
 .tv { display: flex; align-items: center; gap: 6px; margin-top: 1px; font-size: 13px; color: var(--gris); }
 .tv svg { flex: none; }
+
+/* Página de jugador */
+.p-sub { margin: 16px 0 0; font-size: 16px; }
+.p-sub + .ttiles { margin-top: 8px; grid-template-columns: repeat(3, 1fr); }
+.p-line { margin: 0 0 14px; font-size: 17px; line-height: 1.45; max-width: 60ch; }
+.p-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; max-width: 460px; }
+.p-bars div { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.p-bars b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.p-bars i { width: 100%; background: var(--pelota); border-radius: 2px 2px 0 0; }
+.p-bars span { font-size: 13px; color: var(--gris); white-space: nowrap; }
+.p-t.box-t { min-width: 620px; }
+.p-t a.pn { display: block; }

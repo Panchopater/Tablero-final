@@ -28,5 +28,7 @@ if (await p.locator('.game.live').count()) {
 await p.click('#days [data-offset="-1"]'); await p.waitForTimeout(6000); (await rows(p)).slice(0, 14).forEach((x) => say('ayer', x));
 const t = await page('#equipo/ln/Boca'); say('equipo', (await t.innerText('#teamView')).replace(/\s+/g, ' ').slice(0, 700));
 say('plantel', (await t.locator('.sq-t tbody tr').count()) + ' jugadores');
+await t.locator('.sq-t .tlink').first().click(); await t.waitForTimeout(2000);
+say('jugador', await t.title(), (await t.innerText('#playerView')).replace(/\s+/g, ' ').slice(0, 420));
 const d = await page('', { width: 1360, height: 900 }); await d.screenshot({ path: 'salida/inicio-compu.png' });
 await b.close();
