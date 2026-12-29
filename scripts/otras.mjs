@@ -6,7 +6,7 @@ const OUT = 'data/otras.json';
 const API = 'https://www.thesportsdb.com/api/v1/json/123/eventsround.php';
 const SEASON = '2026-2027';
 const LEAGUES = { tur: 4475, ita: 4433, ger: 4441, fra: 4423, gre: 4452, ltu: 4478, isr: 4474, pol: 4578, lfe: 5486, jpn: 4977, cba: 4442, nbl: 4434 };
-const STOP = Date.now() + (+process.env.MINUTES || 22) * 60000;      // lo que no entre en una corrida sigue en la próxima
+const STOP = Date.now() + (+process.env.MINUTES || 40) * 60000;      // lo que no entre en una corrida sigue en la próxima
 
 // Un club se llama igual en todas las ligas donde juega.
 const SAME = {
@@ -27,7 +27,7 @@ async function round(id, r) {
   for (let i = 0; i < 3; i++) {
     calls++;
     const res = await fetch(`${API}?id=${id}&r=${r}&s=${SEASON}`, { headers: { 'User-Agent': 'TableroFinalBot/1.0 (+https://panchopater.github.io/Tablero-final/)' } });
-    await wait(2300);                      // el límite gratuito es de 30 pedidos por minuto
+    await wait(4000);                      // el límite gratuito es de 30 pedidos por minuto
     if (res.status === 429) { await wait(61000); continue; }
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return ((await res.json()) || {}).events || [];

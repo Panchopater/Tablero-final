@@ -408,6 +408,7 @@ Elegir idioma|Choose language|Escolher idioma|Choisir la langue|Scegli la lingua
     ['Ver los (\\d+) partidos', 'See all $1 games', 'Ver os $1 jogos', 'Voir les $1 matchs', 'Vedi le $1 partite', 'Alle $1 Spiele'], ['Ver los (\\d+)', 'See all $1', 'Ver os $1', 'Voir les $1', 'Vedi tutte ($1)', 'Alle $1 ansehen'],
     ['1 baja', '1 out', '1 desfalque', '1 absent', '1 assente', '1 Ausfall'], ['(\\d+) bajas', '$1 out', '$1 desfalques', '$1 absents', '$1 assenti', '$1 Ausfälle'], ['(\\d+) en duda', '$1 questionable', '$1 em dúvida', '$1 incertains', '$1 in dubbio', '$1 fraglich'],
     ['vuelve aprox\\. ' + S, 'back around @1', 'volta por volta de @1', 'retour vers le @1', 'rientro verso il @1', 'zurück ca. @1'],
+    ['Tabla provisoria: falta cargar (\\d+) resultados?\\.', 'Provisional table: $1 result(s) still missing.', 'Tabela provisória: falta(m) $1 resultado(s).', 'Classement provisoire : $1 résultat(s) manquant(s).', 'Classifica provvisoria: $1 risultati mancanti.', 'Vorläufige Tabelle: $1 Ergebnis(se) fehlen noch.'],
     ['Grupo ' + S, 'Group $1', 'Grupo $1', 'Groupe $1', 'Girone $1', 'Gruppe $1'],
     ['Dónde verlo: ' + S, 'Where to watch: @1', 'Onde assistir: @1', 'Où le voir : @1', 'Dove vederla: @1', 'Zu sehen auf: @1'],
     ['Ver la página de ' + S, 'Go to the $1 page', 'Ver a página de $1', "Voir la page de $1", 'Vai alla pagina di $1', 'Zur Seite von $1'],

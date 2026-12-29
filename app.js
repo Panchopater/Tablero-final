@@ -1401,6 +1401,11 @@
     });
     return html + (open ? '</div>' : '');
   }
+  // Las tablas que se arman con los resultados quedan cortas si a la fuente le falta alguno: se avisa.
+  function missing(key) {
+    var lg = LEAGUES[key].db && argOn(key) && state.arg.leagues[key], lim = ymdDash(dayDate(-1));
+    return lg ? lg.games.filter(function (x) { return x.hs == null && x.date < lim; }).length : 0;
+  }
   function leagueTableHTML(key, compact) {
     var confs = confsFor(key);
     if (confs === null) {
@@ -1414,6 +1419,7 @@
         return '<button type="button" data-lconf="' + i + '" aria-pressed="' + (ci === i) + '">' + esc(c.name) + '</button>';
       }).join('') + '</div>' : '') +
       '<div class="scroll">' + standingsTable(key, compact ? { name: confs[ci].name, rows: confs[ci].rows.slice(0, 8) } : confs[ci], !compact) + '</div>' +
+      (missing(key) ? '<p class="muted small">' + (missing(key) === 1 ? 'Tabla provisoria: falta cargar 1 resultado.' : 'Tabla provisoria: falta cargar ' + missing(key) + ' resultados.') + '</p>' : '') +
       (key === 'nba' && !compact ? '<div class="legend"><span class="lg po"></span>Playoffs <span class="lg pi"></span>Play-in</div>' : '') + '</div>';
   }
   function renderLeague() {
