@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tablero Final: resultados de básquet en vivo</title>
 <meta name="description" content="Resultados de básquet en vivo: NBA, NCAA y el básquet argentino. Partidos de hoy, próximos, tablas de posiciones y bajas por lesión.">
-<meta name="theme-color" content="#0C1730">
+<meta name="theme-color" content="#0A1326">
 <meta property="og:title" content="Tablero Final: resultados de básquet en vivo">
 <meta property="og:description" content="Partidos de hoy, en vivo, tablas y bajas. NBA, NCAA y básquet argentino.">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <div class="court" aria-hidden="true"><svg viewBox="0 0 1500 1100"><rect x="30" y="30" width="1440" height="1040"/><path d="M750 30v1040"/><circle cx="750" cy="550" r="120"/><rect x="30" y="400" width="380" height="300"/><circle cx="410" cy="550" r="120"/><path d="M30 120h110a430 430 0 0 1 0 860H30"/><rect x="1090" y="400" width="380" height="300"/><circle cx="1090" cy="550" r="120"/><path d="M1470 120h-110a430 430 0 0 0 0 860h110"/></svg></div>
@@ -32,8 +32,9 @@
       <span class="brand-name">Tablero Final</span>
     </a>
     <div class="views" id="views" role="group" aria-label="Sección">
-      <button type="button" data-view="scores" aria-pressed="true">Resultados</button>
+      <button type="button" data-view="scores" aria-pressed="true">Partidos</button>
       <button type="button" data-view="leagues" aria-pressed="false">Ligas</button>
+      <button type="button" data-view="favs" aria-pressed="false">Favoritos</button>
       <button type="button" data-view="news" aria-pressed="false">Noticias</button>
     </div>
     <div class="search">
@@ -41,6 +42,7 @@
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Buscar equipo" autocomplete="off">
     </div>
+    <button id="searchBtn" class="icon-btn" type="button" aria-label="Buscar equipo" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button>
     <button id="liveBtn" class="live-btn" type="button"><span class="dot"></span><span id="liveTxt">En vivo: 0</span></button>
   </div>
   <nav class="wrap chips" id="chips" aria-label="Ligas"></nav>
@@ -49,6 +51,7 @@
 <main class="wrap layout">
   <aside class="card side" id="side" aria-label="Competencias"></aside>
 
+  <section class="center" id="favView" aria-label="Favoritos" hidden></section>
   <section class="center" id="teamView" aria-label="Equipo" hidden></section>
   <section class="center" id="leaguesView" aria-label="Ligas" hidden></section>
   <section class="center" id="newsView" aria-label="Noticias" hidden>
@@ -66,9 +69,8 @@
     <div class="card lhead" id="lhead" hidden></div>
     <div class="controls" id="controls">
       <div class="seg days" id="days" role="group" aria-label="Fecha"></div>
-      <div class="seg" id="filters" role="group" aria-label="Estado"></div>
+      <div class="filters" id="filters" role="group" aria-label="Estado"></div>
     </div>
-    <p class="note" id="note">Horarios de Argentina. Los resultados se actualizan solos.</p>
     <div id="hero"></div>
     <div id="games"><div class="card loading">Cargando partidos…</div></div>
     <div id="lpage"></div>
@@ -76,8 +78,7 @@
 
   <aside class="right" aria-label="Posiciones y bajas">
     <div class="card pad" id="stCard">
-      <div class="card-head"><h2>Posiciones</h2></div>
-      <div class="tabs" id="stLeagues" role="group" aria-label="Liga de la tabla"></div>
+      <div class="card-head st-head"><h2>Posiciones</h2><label class="sr" for="stSel">Liga de la tabla</label><select id="stSel"></select></div>
       <div class="tabs sub" id="confTabs" role="group" aria-label="Grupo"></div>
       <div id="standings"><p class="muted">Cargando…</p></div>
       <div class="legend" id="stLegend"><span class="lg po"></span>Playoffs <span class="lg pi"></span>Play-in</div>
@@ -97,11 +98,18 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <span class="brand-name small">Tablero Final</span>
+    <span>Horarios de Argentina. Los resultados se actualizan solos.</span>
     <span>Ligas argentinas: sitio oficial de la AdC (laliganacional.com.ar). NBA, G League, WNBA y NCAA: ESPN.</span>
     <span>Ligas sudamericanas, europeas y asiáticas: próximamente.</span>
   </div>
 </footer>
 
-<script src="app.js?v=19"></script>
+<nav class="bnav" id="bnav" aria-label="Secciones">
+  <button type="button" data-view="scores" aria-pressed="true"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.600 5.600c3.200 3.600 3.200 9.200 0 12.800M18.400 5.600c-3.200 3.600-3.200 9.200 0 12.800"/></svg><span>Partidos</span></button>
+  <button type="button" data-view="leagues" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4c0 3.500 1 5 3.500 5.500M17 5h3c0 3.500-1 5-3.500 5.500M12 14v4M8 20h8"/></svg><span>Ligas</span></button>
+  <button type="button" data-view="favs" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.8z"/></svg><span>Favoritos</span></button>
+  <button type="button" data-view="news" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>Noticias</span></button>
+</nav>
+<script src="app.js?v=20"></script>
 </body>
 </html>
