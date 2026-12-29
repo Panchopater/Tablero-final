@@ -1,0 +1,8 @@
+name: Sonda ligas
+on: { push: { branches: [sonda5] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node s.mjs
