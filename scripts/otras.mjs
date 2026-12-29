@@ -6,7 +6,7 @@ const OUT = 'data/otras.json';
 const API = 'https://www.thesportsdb.com/api/v1/json/123/eventsround.php';
 const SEASON = '2026-2027';
 const LEAGUES = { tur: 4475, ita: 4433, ger: 4441, fra: 4423, gre: 4452, ltu: 4478, isr: 4474, pol: 4578, lfe: 5486, jpn: 4977, cba: 4442, nbl: 4434 };
-const MAX_CALLS = +process.env.MAX_CALLS || 420;
+const STOP = Date.now() + (+process.env.MINUTES || 22) * 60000;      // lo que no entre en una corrida sigue en la próxima
 
 // Un club se llama igual en todas las ligas donde juega.
 const SAME = {
@@ -54,6 +54,7 @@ function count(games) {
 let old = { leagues: {} };
 try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
 const leagues = JSON.parse(JSON.stringify(old.leagues || {}));
+async function save() { if (JSON.stringify(old.leagues) !== JSON.stringify(leagues)) await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), leagues }) + '\n'); }
 const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 for (const [key, id] of Object.entries(LEAGUES)) {
   const lg = leagues[key] || { games: [], last: 0 };
@@ -61,7 +62,7 @@ for (const [key, id] of Object.entries(LEAGUES)) {
   for (const g of lg.games) (by[g.round] ||= []).push(g);
   try {
     const todo = [];
-    if (!lg.last) for (let r = 1; r <= 60; r++) todo.push(r);
+    if (!lg.full) for (let r = (lg.next || 1); r <= 60; r++) todo.push(r);
     else {
       for (const r in by) if (by[r].some((g) => (g.hs == null && g.date < day(1) && g.date > day(-21)) || (g.date >= day(-2) && g.date <= day(8)))) todo.push(+r);
       const spin = Math.floor(Date.now() / 18e5) % lg.last + 1;          // una más por corrida, por si reprogramaron algo
@@ -69,19 +70,21 @@ for (const [key, id] of Object.entries(LEAGUES)) {
       if (!todo.includes(lg.last + 1) && Math.floor(Date.now() / 18e5) % 8 === 0) todo.push(lg.last + 1);
     }
     let empty = 0;
+    const first = !lg.full;
     for (const r of todo) {
-      if (calls >= MAX_CALLS) break;
+      if (Date.now() > STOP) break;
       const ev = (await round(id, r)).map((e) => norm(key, e, r)).filter(Boolean);
       if (ev.length) { by[r] = ev; empty = 0; lg.last = Math.max(lg.last, r); }
-      else if (!lg.games.length && ++empty >= 3) break;
+      else if (first && ++empty >= 3) { lg.full = true; break; }
+      if (first) { lg.next = r + 1; if (r === 60) lg.full = true; }
     }
   } catch (e) { console.warn('OTRAS', key, e.message); }
   const seen = new Set();
   lg.games = Object.values(by).flat().filter((g) => !seen.has(g.code) && seen.add(g.code)).sort((a, b) => (a.date + a.time + a.code < b.date + b.time + b.code ? -1 : 1));
   lg.tables = lg.games.length ? [{ name: 'Fase regular', rows: count(lg.games) }] : [];
-  if (lg.games.length) leagues[key] = lg;
+  if (lg.games.length) { if (lg.full) delete lg.next; leagues[key] = lg; }
+  await save();
   const late = lg.games.filter((g) => g.hs == null && g.date < day(-1));
-  console.log('OTRAS', key, lg.games.length, 'partidos,', lg.games.filter((g) => g.hs != null).length, 'jugados,', late.length, 'viejos sin resultado,', lg.tables[0]?.rows.length, 'equipos:', (lg.tables[0]?.rows || []).map((r) => r.team + ' ' + r.pg + '-' + r.pp).join(', '));
+  console.log('OTRAS', key, lg.full ? 'completa' : 'parcial hasta ' + lg.last, 'pedidos', calls, '|', lg.games.length, 'partidos,', lg.games.filter((g) => g.hs != null).length, 'jugados,', late.length, 'viejos sin resultado,', lg.tables[0]?.rows.length, 'equipos:', (lg.tables[0]?.rows || []).map((r) => r.team + ' ' + r.pg + '-' + r.pp).join(', '));
 }
 console.log('OTRAS pedidos:', calls);
-if (JSON.stringify(old.leagues) !== JSON.stringify(leagues)) await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), leagues }) + '\n');

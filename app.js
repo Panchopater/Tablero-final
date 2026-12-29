@@ -487,7 +487,8 @@
       if (LEAGUES[k].box) lg.games.forEach(function (x) { x.boxed = true; });
       el[k] = lg; delete state.errors[k];
     }
-    function club(name, abbr, color) { var c = CLUBS[name] || []; CLUBS[name] = [abbr || c[0], color || c[1]]; }
+    // La sigla de la Euroliga manda, llegue primero o después.
+    function club(name, abbr, color, top) { var c = CLUBS[name] || []; if (c[2] && !top) return; CLUBS[name] = [abbr || c[0], color || c[1], top]; }
     // Si falta uno de los archivos, sus ligas quedan vacías y se intenta de nuevo en la próxima vuelta.
     function file(name, keys, use) {
       return getJSON('data/' + name + '.json?t=' + Math.floor(Date.now() / 120000)).then(use).catch(function () { elAt = 0; })
@@ -500,7 +501,7 @@
       base = Promise.all([
         file('euroliga', EL_KEYS, function (j) {
           elClubs = j.clubs || {};
-          Object.keys(elClubs).forEach(function (c) { var x = elClubs[c]; club(x[0], x[1], x[2]); });
+          Object.keys(elClubs).forEach(function (c) { var x = elClubs[c]; club(x[0], x[1], x[2], true); });
           EL_KEYS.forEach(function (k) { if (j.leagues[k]) take(k, j.leagues[k]); });
         }),
         file('ligas', own, function (j) {
