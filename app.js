@@ -875,7 +875,12 @@
     $('lpage').innerHTML = html;
   }
 
+  // Las bajas de la NBA se ven solo adentro de la NBA: en su página o en la ficha de un partido de la NBA.
+  function toggleOuts() {
+    $('outsCard').hidden = !(state.view === 'game' ? detail.key === 'nba' : state.view === 'scores' && state.league === 'nba');
+  }
   function renderOuts() {
+    toggleOuts();
     if (!state.injuries) return;
     // Solo equipos que juegan el día elegido; si no juega nadie, todos.
     var playing = {};
@@ -1376,6 +1381,7 @@
     $('newsView').hidden = state.view !== 'news';
     $('leaguesView').hidden = state.view !== 'leagues';
     if (state.view === 'leagues') renderLeaguesView();
+    toggleOuts();
     Array.prototype.forEach.call(document.querySelectorAll('#views button'), function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.view === state.view));
     });
