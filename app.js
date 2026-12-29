@@ -3,7 +3,31 @@
 (function () {
   'use strict';
 
-  var TZ = 'America/Argentina/Buenos_Aires';
+  // ---------- horario: el del dispositivo, o el del país que elija la persona ----------
+  // Cada línea: región, y país=zona horaria. Los países con varias horas van con la ciudad o la región.
+  var ZONES = [
+    ['Sudamérica', 'Argentina=America/Argentina/Buenos_Aires|Bolivia=America/La_Paz|Brasil (Brasilia)=America/Sao_Paulo|Brasil (Manaos)=America/Manaus|Chile=America/Santiago|Chile (Magallanes)=America/Punta_Arenas|Colombia=America/Bogota|Ecuador=America/Guayaquil|Guyana=America/Guyana|Paraguay=America/Asuncion|Perú=America/Lima|Surinam=America/Paramaribo|Uruguay=America/Montevideo|Venezuela=America/Caracas'],
+    ['Norteamérica', 'Canadá (Toronto)=America/Toronto|Canadá (Vancouver)=America/Vancouver|Estados Unidos (Este)=America/New_York|Estados Unidos (Centro)=America/Chicago|Estados Unidos (Montaña)=America/Denver|Estados Unidos (Pacífico)=America/Los_Angeles|Estados Unidos (Arizona)=America/Phoenix|México (Centro)=America/Mexico_City|México (Cancún)=America/Cancun|México (Sonora)=America/Hermosillo|México (Tijuana)=America/Tijuana'],
+    ['Centroamérica y Caribe', 'Costa Rica=America/Costa_Rica|Cuba=America/Havana|El Salvador=America/El_Salvador|Guatemala=America/Guatemala|Haití=America/Port-au-Prince|Honduras=America/Tegucigalpa|Jamaica=America/Jamaica|Nicaragua=America/Managua|Panamá=America/Panama|Puerto Rico=America/Puerto_Rico|República Dominicana=America/Santo_Domingo|Trinidad y Tobago=America/Port_of_Spain'],
+    ['Europa', 'Alemania=Europe/Berlin|Andorra=Europe/Andorra|Austria=Europe/Vienna|Bélgica=Europe/Brussels|Bosnia y Herzegovina=Europe/Sarajevo|Bulgaria=Europe/Sofia|Croacia=Europe/Zagreb|Dinamarca=Europe/Copenhagen|Eslovaquia=Europe/Bratislava|Eslovenia=Europe/Ljubljana|España=Europe/Madrid|España (Canarias)=Atlantic/Canary|Estonia=Europe/Tallinn|Finlandia=Europe/Helsinki|Francia=Europe/Paris|Grecia=Europe/Athens|Hungría=Europe/Budapest|Irlanda=Europe/Dublin|Islandia=Atlantic/Reykjavik|Italia=Europe/Rome|Letonia=Europe/Riga|Lituania=Europe/Vilnius|Montenegro=Europe/Podgorica|Noruega=Europe/Oslo|Países Bajos=Europe/Amsterdam|Polonia=Europe/Warsaw|Portugal=Europe/Lisbon|Reino Unido=Europe/London|República Checa=Europe/Prague|Rumania=Europe/Bucharest|Rusia (Moscú)=Europe/Moscow|Serbia=Europe/Belgrade|Suecia=Europe/Stockholm|Suiza=Europe/Zurich|Turquía=Europe/Istanbul|Ucrania=Europe/Kyiv'],
+    ['Asia', 'Arabia Saudita=Asia/Riyadh|China=Asia/Shanghai|Corea del Sur=Asia/Seoul|Emiratos Árabes Unidos=Asia/Dubai|Filipinas=Asia/Manila|India=Asia/Kolkata|Indonesia (Yakarta)=Asia/Jakarta|Israel=Asia/Jerusalem|Japón=Asia/Tokyo|Jordania=Asia/Amman|Líbano=Asia/Beirut|Qatar=Asia/Qatar|Singapur=Asia/Singapore|Tailandia=Asia/Bangkok|Taiwán=Asia/Taipei|Vietnam=Asia/Ho_Chi_Minh'],
+    ['África', 'Angola=Africa/Luanda|Cabo Verde=Atlantic/Cape_Verde|Egipto=Africa/Cairo|Guinea Ecuatorial=Africa/Malabo|Marruecos=Africa/Casablanca|Nigeria=Africa/Lagos|Senegal=Africa/Dakar|Sudáfrica=Africa/Johannesburg|Túnez=Africa/Tunis'],
+    ['Oceanía', 'Australia (Perth)=Australia/Perth|Australia (Sídney)=Australia/Sydney|Nueva Zelanda=Pacific/Auckland']
+  ];
+  var TZ_AR = 'America/Argentina/Buenos_Aires';
+  function zoneOk(z) { try { new Intl.DateTimeFormat('en', { timeZone: z }); return !!z; } catch (e) { return false; } }
+  // Las provincias argentinas y el nombre viejo de la zona son la misma hora.
+  function sameZone(z) { return /^America\/(Argentina\/|Buenos_Aires$|Cordoba$|Rosario$|Mendoza$|Jujuy$|Catamarca$)/.test(z) ? TZ_AR : z === 'Europe/Kiev' ? 'Europe/Kyiv' : z === 'Asia/Calcutta' ? 'Asia/Kolkata' : z === 'Asia/Saigon' ? 'Asia/Ho_Chi_Minh' : z; }
+  var TZ_DEV = TZ_AR, TZ_PICK = '';
+  try { TZ_DEV = sameZone(Intl.DateTimeFormat().resolvedOptions().timeZone || TZ_AR); } catch (e) {}
+  if (!zoneOk(TZ_DEV)) TZ_DEV = TZ_AR;
+  try { TZ_PICK = localStorage.getItem('tf-horario') || ''; } catch (e) {}
+  if (TZ_PICK && !zoneOk(TZ_PICK)) TZ_PICK = '';
+  var TZ = TZ_PICK || TZ_DEV;
+  function zoneName(z) {
+    for (var i = 0; i < ZONES.length; i++) { var l = ZONES[i][1].split('|'); for (var j = 0; j < l.length; j++) { var p = l[j].split('='); if (p[1] === z) return p[0]; } }
+    return String(z).split('/').pop().replace(/_/g, ' ');
+  }
   var ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/';
   var ESPN_STANDINGS = 'https://site.api.espn.com/apis/v2/sports/basketball/nba/standings';
 
@@ -108,14 +132,16 @@
   }
   function $(id) { return document.getElementById(id); }
 
-  function artParts(date) {
-    var p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+  var FMT_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+  var FMT_TIME = new Intl.DateTimeFormat('es-AR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function zoneParts(date) {
+    var p = FMT_DAY.formatToParts(date);
     var o = {};
     p.forEach(function (x) { o[x.type] = x.value; });
     return o;
   }
   function dayDate(offset) {
-    var p = artParts(new Date());
+    var p = zoneParts(new Date());
     var d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 15));
     d.setUTCDate(d.getUTCDate() + offset);
     return d;
@@ -134,14 +160,14 @@
   var MIN_OFF = -Math.round((dayDate(0) - Date.UTC(2026, 8, 1, 15)) / 864e5);
   var MAX_OFF = 60;
   var MO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-  function timeART(iso) {
-    return new Intl.DateTimeFormat('es-AR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso));
+  function timeIn(iso) {
+    return FMT_TIME.format(new Date(iso));
   }
   function shortDate(iso) {
     if (!iso) return '';
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
     if (!m) return '';
-    return (+m[3]) + ' ' + MO[+m[2] - 1] + (m[1] !== artParts(new Date()).year ? ' ' + m[1] : '');
+    return (+m[3]) + ' ' + MO[+m[2] - 1] + (m[1] !== zoneParts(new Date()).year ? ' ' + m[1] : '');
   }
   // Porcentaje de victorias, igual para todas las ligas: 75,0
   function pctTxt(w, l) { return (w + l ? w / (w + l) * 100 : 0).toFixed(1).replace('.', ','); }
@@ -211,7 +237,7 @@
       if (type.name === 'STATUS_CANCELED') label = 'Cancelado';
     } else {
       cls = 'pre';
-      label = timeART(ev.date);
+      label = timeIn(ev.date);
       if (type.name === 'STATUS_POSTPONED') label = 'Postergado';
     }
     var venue = comp.venue || {};
@@ -276,8 +302,8 @@
     function T(n) { return teams[n] || (teams[n] = []); }
     lg.games.forEach(function (x) {
       if (x.hs == null) return;
-      T(x.home).push({ date: x.date, time: x.time, opp: x.away, home: true, us: x.hs, them: x.as, win: x.hs > x.as });
-      T(x.away).push({ date: x.date, time: x.time, opp: x.home, home: false, us: x.as, them: x.hs, win: x.as > x.hs });
+      T(x.home).push({ date: x.date, day: dayOf(x), time: x.time, opp: x.away, home: true, us: x.hs, them: x.as, win: x.hs > x.as });
+      T(x.away).push({ date: x.date, day: dayOf(x), time: x.time, opp: x.home, home: false, us: x.as, them: x.hs, win: x.as > x.hs });
     });
     Object.keys(teams).forEach(function (n) { teams[n].sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; }); });
     var pos = {};
@@ -325,23 +351,30 @@
     }
     else if (start && now >= start && now < start + 3 * 3600000) { st = 'in'; cls = 'live'; label = 'En juego'; }
     else if (start && now >= start + 3 * 3600000) { st = 'pre'; cls = 'pre'; label = 'Sin resultado'; }
-    else { st = 'pre'; cls = 'pre'; label = x.time || 'A conf.'; }
+    else { st = 'pre'; cls = 'pre'; label = start ? timeIn(start) : 'A conf.'; }
     var home = argTeam(x.home, x.hs), away = argTeam(x.away, x.as);
     home.home = true;
     var today = ymdDash(dayDate(0));
     [home, away].forEach(function (t) {
       var f = formOf(key, t.name, x.date, x.hs != null);
       t.record = f.n ? f.w + '-' + f.l : '';
-      if (f.pos && x.date >= today) t.record += (t.record ? ', ' : '') + f.pos.pos + 'º';
+      if (f.pos && dayOf(x) >= today) t.record += (t.record ? ', ' : '') + f.pos.pos + 'º';
     });
     var eid = x.date + '|' + x.home + '|' + x.away;
-    return { id: key + eid, eid: eid, key: key, date: start ? new Date(start).toISOString() : x.date + 'T12:00:00-03:00', day: x.date,
+    return { id: key + eid, eid: eid, key: key, date: start ? new Date(start).toISOString() : x.date + 'T12:00:00-03:00', day: dayOf(x), timed: !!start,
       state: st, cls: cls, label: label, home: home, away: away, venue: x.venue, official: x.url };
+  }
+  // Las ligas guardan día y hora de Argentina. dayOf: qué día es ese partido en el horario elegido.
+  var dayMemo = {};
+  function dayOf(x) {
+    if (!x.time || TZ === TZ_AR) return x.date;
+    var k = x.date + x.time;
+    return dayMemo[k] || (dayMemo[k] = gameDay({ date: gameStart(x) }));
   }
   function argGames(key, dateStr) {
     var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
     if (!lg) return [];
-    return lg.games.filter(function (x) { return x.date === dateStr; }).map(function (x) { return argNorm(key, x); });
+    return lg.games.filter(function (x) { return dayOf(x) === dateStr; }).map(function (x) { return argNorm(key, x); });
   }
   // Servidor de Cloudflare (worker/): datos del momento de las ligas argentinas. Vacío: solo lo que guarda el bot de GitHub.
   var API = 'https://tablero-final.paterlinifrancisco.workers.dev';
@@ -510,16 +543,20 @@
   function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
 
   // Empezó después de medianoche, antes de las 4: para la gente es parte de la noche anterior.
-  function lateNight(g) { return gameDay(g) === ymdDash(dayDate(state.offset + 1)) && +timeART(g.date).slice(0, 2) % 24 < 4; }
+  function lateNight(g) { return gameDay(g) === ymdDash(dayDate(state.offset + 1)) && +timeIn(g.date).slice(0, 2) % 24 < 4; }
 
   function loadDay() {
     var token = ++loadToken;
     var ds = ymdDash(dayDate(state.offset)), isToday = state.offset === 0;
+    // Los del día, más los de anoche que siguen en juego; en los días pasados, también los de esa madrugada.
+    function dayGames(k) {
+      return (isToday ? argGames(k, ymdDash(dayDate(-1))).filter(function (g) { return g.state === 'in'; }) : []).concat(argGames(k, ds),
+        state.offset < 0 ? argGames(k, ymdDash(dayDate(state.offset + 1))).filter(function (g) { return g.timed && lateNight(g); }) : []);
+    }
     var argJob = loadArg().then(function () {
       if (token !== loadToken) return;
-      var prev = ymdDash(dayDate(-1));
       ADC_KEYS.forEach(function (k) {
-        state.games[k] = (isToday ? argGames(k, prev).filter(function (g) { return g.state === 'in'; }) : []).concat(argGames(k, ds));
+        state.games[k] = dayGames(k);
       });
       soon();
     });
@@ -533,7 +570,7 @@
       // Hace falta la base argentina para dibujar: si todavía no llegó, se espera.
       return (state.arg ? Promise.resolve() : argJob).then(function () {
         if (token !== loadToken) return;
-        EL_KEYS.forEach(function (k) { state.games[k] = argGames(k, ds); });
+        EL_KEYS.forEach(function (k) { state.games[k] = dayGames(k); });
         soon();
       });
     });
@@ -815,7 +852,7 @@
   function gameHTML(g, withDate) {
     var inj = g.state === 'post' ? [] : injuriesFor(g), outs = inj.filter(isOut).length;
     var tv = tvOf(g), night = withDate !== true && wasLastNight(g);
-    var injTxt = night ? 'Anoche, ' + timeART(g.date) : outs ? gp(outs, 'baja', 'bajas') : inj.length ? inj.length + ' en duda' : '';
+    var injTxt = night ? 'Anoche, ' + timeIn(g.date) : outs ? gp(outs, 'baja', 'bajas') : inj.length ? inj.length + ' en duda' : '';
     function line(t, other) {
       var res = g.state === 'post' && t.score != null && other.score != null ? (t.score > other.score ? ' won' : t.score < other.score ? ' lost' : '') : '';
       return '<span class="line' + res + '">' + crest(t) + '<span class="tname">' + esc(t.name) + '</span><span class="trec">' + esc(t.record) + '</span>' +
@@ -835,7 +872,8 @@
   }
   // Canal de un partido. '' si no hay nada confiable para decir.
   function tvOf(g) {
-    if (g.state === 'post') return '';
+    // Los canales que tenemos son los de Argentina: con otro horario no se muestran.
+    if (g.state === 'post' || TZ !== TZ_AR) return '';
     if (g.key === 'la' || g.key === 'lfa' || g.key === 'ldd') return 'Basket.tv';
     if (LEAGUES[g.key].el) return elTV(g);
     if (g.key !== 'nba' && g.key !== 'ln') return '';
@@ -854,7 +892,7 @@
     return hit ? hit.tv.join(', ') : g.key === 'eur' ? 'Canal a confirmar' : '';
   }
   // Terminó de madrugada: en "Hoy" va primero y dice que fue anoche.
-  function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && !g.day && gameDay(g) === ymdDash(dayDate(0)) && +timeART(g.date).slice(0, 2) % 24 < 4; }
+  function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && g.timed !== false && gameDay(g) === ymdDash(dayDate(0)) && +timeIn(g.date).slice(0, 2) % 24 < 4; }
 
   function renderGames() {
     renderMine();
@@ -991,7 +1029,7 @@
         o.t3 += +String(p.t3).split('/')[0] || 0;
         [p.t2, p.t3, p.tl].forEach(function (t, k) { var q = String(t).split('/'); o.sh[k * 2] += +q[0] || 0; o.sh[k * 2 + 1] += +q[1] || 0; });
         var h = x.home === me.id, us = h ? x.hs : x.as, th = h ? x.as : x.hs, two = String(p.t2).split('/'), three = String(p.t3).split('/');
-        o.games.push({ date: x.date, opp: h ? x.away : x.home, home: h, us: us, them: th, win: us > th, href: '#partido/' + me.key + '/' + encodeURIComponent(x.date + '|' + x.home + '|' + x.away),
+        o.games.push({ date: dayOf(x), opp: h ? x.away : x.home, home: h, us: us, them: th, win: us > th, href: '#partido/' + me.key + '/' + encodeURIComponent(x.date + '|' + x.home + '|' + x.away),
           min: Math.round((m ? +m[1] * 60 + +m[2] : 0) / 60), pts: +p.pts || 0, reb: +p.reb || 0, ast: +p.ast || 0, stl: +p.rob || 0, blk: +p.tap || 0,
           fg: ((+two[0] || 0) + (+three[0] || 0)) + '-' + ((+two[1] || 0) + (+three[1] || 0)), t3: String(p.t3).replace('/', '-'), ft: String(p.tl).replace('/', '-') });
       });
@@ -1245,7 +1283,7 @@
   // ---------- página de una liga ----------
   function gameDay(g) {
     if (g.day) return g.day;
-    var p = artParts(new Date(g.date));
+    var p = zoneParts(new Date(g.date));
     return p.year + '-' + p.month + '-' + p.day;
   }
   // Próximos (prox) o últimos resultados (ult) de una liga. null mientras carga.
@@ -1255,7 +1293,7 @@
       var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
       if (!argOn(key)) return null;
       if (!lg) return [];
-      var list = lg.games.filter(function (x) { return which === 'prox' ? x.hs == null && x.date >= today : x.hs != null; });
+      var list = lg.games.filter(function (x) { return which === 'prox' ? x.hs == null && dayOf(x) >= today : x.hs != null; });
       list.sort(function (a, b) { var A = a.date + (a.time || '99'), B = b.date + (b.time || '99'); return which === 'prox' ? (A < B ? -1 : 1) : (A < B ? 1 : -1); });
       return list.map(function (x) { return argNorm(key, x); });
     }
@@ -1607,7 +1645,7 @@
         '<div><div class="hname">' + teamLink(key, t.name) + '</div><div class="hsub">' + esc(sub) + '</div></div>' + starHTML(key, t.name, t.name) + '</div>';
     }
     var live = !post && bx && bx.home.totals;
-    var score = post ? x.hs + ' - ' + x.as : live ? bx.home.totals.pts + ' - ' + bx.away.totals.pts : esc(x.time || 'A conf.');
+    var score = post ? x.hs + ' - ' + x.as : live ? bx.home.totals.pts + ' - ' + bx.away.totals.pts : esc(x.time ? timeIn(gameStart(x)) : 'A conf.');
     var lines = '';
     if (bx && bx.periods && bx.periods.length) {
       var heads = bx.periods.map(function (q, i) { return '<th scope="col">' + (i < 4 ? (i + 1) + 'C' : 'TS' + (bx.periods.length > 5 ? i - 3 : '')) + '</th>'; }).join('');
@@ -1619,7 +1657,7 @@
       '<div class="hero-top"><span class="kicker">' + (g.state === 'in' ? 'En juego' : post ? 'Finalizado' : 'Previa') + '</span><span class="muted small">' + esc(L.name) + (x.venue ? ', ' + esc(x.venue) : '') + '</span></div>' +
       (tvOf(g) ? '<p class="tvline">Dónde verlo: ' + esc(tvOf(g)) + '</p>' : '') +
       '<div class="hero-mid">' + side(g.home, fh, 'home') +
-      '<div class="hcenter"><div class="hscore' + (live ? ' live' : '') + '">' + score + '</div><div class="hstat">' + esc(dayLabel(x.date)) + '</div></div>' +
+      '<div class="hcenter"><div class="hscore' + (live ? ' live' : '') + '">' + score + '</div><div class="hstat">' + esc(dayLabel(dayOf(x))) + '</div></div>' +
       side(g.away, fa, 'away') + '</div>' + lines + '</section>';
 
     // El relato: previa o resumen
@@ -1650,7 +1688,7 @@
       }
     }
     var lastMeet = h2h.filter(function (m) { return m.date < x.date; }).pop();
-    if (lastMeet) story.push('La última vez que se cruzaron esta temporada, el ' + dayLabel(lastMeet.date).toLowerCase() + ', ganó ' + (lastMeet.hs > lastMeet.as ? lastMeet.home : lastMeet.away) + ' ' + Math.max(lastMeet.hs, lastMeet.as) + ' a ' + Math.min(lastMeet.hs, lastMeet.as) + '.');
+    if (lastMeet) story.push('La última vez que se cruzaron esta temporada, el ' + dayLabel(dayOf(lastMeet)).toLowerCase() + ', ganó ' + (lastMeet.hs > lastMeet.as ? lastMeet.home : lastMeet.away) + ' ' + Math.max(lastMeet.hs, lastMeet.as) + ' a ' + Math.min(lastMeet.hs, lastMeet.as) + '.');
     else if (!post) story.push('Es el primer cruce entre ellos en la temporada.');
     html += '<div class="card pad story"><div class="card-head"><h2>' + (post ? 'Cómo fue' : 'La previa') + '</h2></div>' + story.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>';
     if (bx) html += argBoxHTML(bx, g);
@@ -1686,7 +1724,7 @@
     var lastList = function (f) {
       var rs = f.res.slice(-5).reverse();
       return '<div><div class="inj-title">' + esc(f.team) + '</div>' + (rs.length ? rs.map(function (r) {
-        return '<div class="inj"><div class="inj-txt"><span>' + esc(dayLabel(r.date)) + '</span><br><b>' + (r.home ? 'vs ' : 'en ') + esc(r.opp) + '</b></div>' +
+        return '<div class="inj"><div class="inj-txt"><span>' + esc(dayLabel(r.day || r.date)) + '</span><br><b>' + (r.home ? 'vs ' : 'en ') + esc(r.opp) + '</b></div>' +
           '<span class="pill ' + (r.win ? 'win' : 'loss') + '">' + (r.win ? 'G ' : 'P ') + r.us + '-' + r.them + '</span></div>';
       }).join('') : '<div class="inj"><div class="inj-txt"><span>Sin partidos todavía</span></div></div>') + '</div>';
     };
@@ -1695,7 +1733,7 @@
     // Cara a cara
     if (h2h.length) {
       html += '<div class="card pad"><div class="card-head"><h2>Cara a cara esta temporada</h2></div>' + h2h.map(function (m) {
-        return '<div class="inj"><div class="inj-txt"><span>' + esc(dayLabel(m.date)) + (m.venue ? ', ' + esc(m.venue) : '') + '</span><br><b>' + esc(m.home) + ' ' + m.hs + ', ' + esc(m.away) + ' ' + m.as + '</b></div></div>';
+        return '<div class="inj"><div class="inj-txt"><span>' + esc(dayLabel(dayOf(m))) + (m.venue ? ', ' + esc(m.venue) : '') + '</span><br><b>' + esc(m.home) + ' ' + m.hs + ', ' + esc(m.away) + ' ' + m.as + '</b></div></div>';
       }).join('') + '</div>';
     }
 
@@ -1734,7 +1772,7 @@
       '<div class="hero-top"><span class="kicker">' + (stState === 'in' ? 'En vivo' : stState === 'post' ? 'Finalizado' : 'Previa') + '</span><span class="muted small">' + esc(L.name) + (g.venue ? ', ' + esc(g.venue) : '') + '</span></div>' +
       (tvOf(g) ? '<p class="tvline">Dónde verlo: ' + esc(tvOf(g)) + '</p>' : '') +
       '<div class="hero-mid">' + side(g.home, home, 'home') +
-      '<div class="hcenter"><div class="hscore' + (stState === 'in' ? ' live' : '') + '">' + score + '</div><div class="hstat">' + (stState === 'pre' ? esc(shortDate(comp.date)) : esc(g.label)) + '</div></div>' +
+      '<div class="hcenter"><div class="hscore' + (stState === 'in' ? ' live' : '') + '">' + score + '</div><div class="hstat">' + (stState === 'pre' ? esc(dayLabel(gameDay({ date: comp.date }))) : esc(g.label)) + '</div></div>' +
       side(g.away, away, 'away') + '</div>';
 
     // Resultado por período
@@ -1923,6 +1961,19 @@
 
   function listURL() { return state.league === 'all' ? location.pathname + location.search : '#liga/' + state.league; }
   function clearSearch() { state.q = ''; $('q').value = ''; document.body.classList.remove('s-open'); $('searchBtn').setAttribute('aria-expanded', 'false'); }
+  // Selector de país: en la portada y al pie de todas las páginas.
+  function renderZones() {
+    var now = new Date();
+    function at(z) { try { return new Intl.DateTimeFormat('es-AR', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now); } catch (e) { return ''; } }
+    var html = '<option value="">' + esc(zoneName(TZ_DEV)) + ' (automático)</option>' + ZONES.map(function (r) {
+      return '<optgroup label="' + r[0] + '">' + r[1].split('|').map(function (l) {
+        var p = l.split('='), t = at(p[1]);
+        return t ? '<option value="' + p[1] + '"' + (TZ_PICK === p[1] ? ' selected' : '') + '>' + esc(p[0]) + ', ' + t + '</option>' : '';
+      }).join('') + '</optgroup>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.tzsel'), function (n) { n.innerHTML = html; n.value = TZ_PICK; });
+    Array.prototype.forEach.call(document.querySelectorAll('.tzname'), function (n) { n.textContent = zoneName(TZ); });
+  }
   function renderAll() {
     renderView();
     renderNews();
@@ -2003,6 +2054,12 @@
     if (!LEAGUES[state.stLeague].adc && state.standings[state.stLeague] === undefined) { state.standings[state.stLeague] = null; loadStandings(state.stLeague).then(renderStandings); }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.classList.contains('tzsel')) {
+      // Cambian las horas y también los días: se vuelve a armar la página en el mismo lugar.
+      try { if (e.target.value) localStorage.setItem('tf-horario', e.target.value); else localStorage.removeItem('tf-horario'); } catch (err) {}
+      location.reload();
+      return;
+    }
     if (e.target.id !== 'dpick' || !e.target.value) return;
     var p = e.target.value.split('-');
     var o = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2], 15) - dayDate(0)) / 864e5);
@@ -2016,6 +2073,7 @@
   window.addEventListener('hashchange', route);
 
   // ---------- inicio ----------
+  renderZones();
   renderAll();
   route();
   loadDay();
