@@ -36,7 +36,7 @@ const et = await page('#equipo/eur/' + encodeURIComponent('Real Madrid')); say('
 for (const tz of ['America/Montevideo', 'Europe/Madrid', 'Europe/Istanbul', 'America/Sao_Paulo']) {
   const z = await page('', null, tz); say(tz, (await z.innerText('#controls .tzname')) + ' / ' + (await z.innerText('#controls .langname')), (await z.locator('#chips .chip').allInnerTexts()).slice(1, 8).map((x) => x.trim()).join(' > '), '|', (await z.innerText('#games')).replace(/\s+/g, ' ').slice(0, 260));
 }
-for (const k of ['lub', 'acb', 'tur', 'ita', 'aba', 'mex', 'jpn', 'ecup']) { const z = await page('#liga/' + k); say('liga ' + k, (await rows(z)).slice(0, 3).join(' / '), '|', (await z.innerText('#lpage')).replace(/\s+/g, ' ').slice(0, 130)); }
+for (const k of ['lub', 'acb', 'tur', 'fra', 'gre', 'ltu', 'isr', 'pol', 'jpn', 'ecup']) { const z = await page('#liga/' + k); say('liga ' + k, (await rows(z)).slice(0, 3).join(' / '), '|', (await z.innerText('#lpage')).replace(/\s+/g, ' ').slice(0, 130)); }
 const lu = await page('#liga/lub'); await lu.click('[data-ltab="ult"]'); await lu.locator('#lpage .game').first().click(); await lu.waitForTimeout(5000); say('ficha uruguay', (await lu.innerText('#gameView')).replace(/\s+/g, ' ').slice(0, 330));
 const d = await page('', { width: 1360, height: 900 }); await d.screenshot({ path: 'salida/inicio-compu.png' });
 await b.close();
