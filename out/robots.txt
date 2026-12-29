@@ -1,0 +1,15 @@
+HTTP 200
+User-agent: *
+Allow: /
+
+# Bots de herramientas SEO: mucha carga y ningun lector (30/11/2026)
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+Sitemap: https://www.unocontraunoweb.com/sitemap_index.xml
