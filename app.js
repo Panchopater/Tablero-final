@@ -474,7 +474,7 @@
 
   // ---------- Euroliga y EuroCup: la temporada la guarda el bot (data/euroliga.json); el vivo y las planillas salen de la fuente oficial ----------
   var EL_LIVE = 'https://live.euroleague.net/api/';
-  var el = {}, elClubs = {}, elAt = 0, elJob = null, elTableAt = 0;
+  var el = {}, elClubs = {}, elAt = 0, elJob = null, dbAt = {};
   function argOn(key) { return !!state.arg && (!LEAGUES[key].ext || !!el[key]); }
   function hasBox(x) { return !!x.boxed || /\/partido\//.test(x.url || ''); }
   function attachEl() {
@@ -515,17 +515,17 @@
   }
   // Los que ya empezaron y todavía no figuran con resultado se preguntan de a uno.
   function loadElLive() {
-    var now = Date.now(), jobs = [], ended = {};
+    var now = Date.now(), jobs = [];
     EXT_KEYS.filter(function (k) { return LEAGUES[k].box; }).forEach(function (k) {
       el[k].games.forEach(function (x) {
         var st = gameStart(x);
-        if (!st || x.hs != null || now < st || now > st + 48 * 3600e3) return;
+        if (!st || x.hs != null || now < st || now > st + 96 * 3600e3) return;
         if (!LEAGUES[k].el) {
           jobs.push(getJSON(API + '/planilla?liga=' + k + '&id=' + x.code).then(function (f) {
             if (!f || !f.score || !(f.score[0] + f.score[1])) return;
             var fin = f.status === 'final';
             live[k + '|' + x.date + '|' + x.home + '|' + x.away] = { status: fin ? 'final' : 'vivo', until: st + 4 * 3600e3, hs: f.score[0], as: f.score[1], periods: f.periods, label: f.label };
-            if (fin) { x.hs = f.score[0]; x.as = f.score[1]; }
+            if (fin) settle(k, x, f.score[0], f.score[1]);
           }).catch(function () {}));
           return;
         }
@@ -535,24 +535,49 @@
           // Al terminar, la fuente lo deja "en vivo" unos minutos con el reloj en cero: con diferencia en el tanteador ya es final.
           var final = hs !== as && parseInt(h.GameTime, 10) >= 40 && (!h.Live || /^0?0:00$/.test(String(h.RemainingPartialTime || '').trim()));
           live[k + '|' + x.date + '|' + x.home + '|' + x.away] = { status: final ? 'final' : 'vivo', until: st + 4 * 3600e3, hs: hs, as: as, periods: ps, label: elLabel(h, ps) };
-          if (final) { x.hs = hs; x.as = as; ended[k] = x.round; }
+          if (final) settle(k, x, hs, as);
         }).catch(function () {}));
       });
     });
-    return Promise.all(jobs).then(function () {
-      var ks = Object.keys(ended);
-      if (!ks.length || now - elTableAt < 60000) return;
-      elTableAt = now;
-      // Terminó uno que el bot todavía no guardó: se pide la tabla al día.
-      return Promise.all(ks.map(function (k) {
-        return getJSON('https://api-live.euroleague.net/v3/competitions/' + LEAGUES[k].el[0] + '/seasons/' + LEAGUES[k].el + '/rounds/' + ended[k] + '/basicstandings').then(function (j) {
-          var row = {};
-          (j.teams || []).forEach(function (t) { var c = elClubs[t.club.code]; if (c) row[c[0]] = { team: c[0], pos: t.position, pg: t.gamesWon, pp: t.gamesLost, pf: t.pointsFor, pc: t.pointsAgainst, pts: t.pointsDifference }; });
-          el[k].tables.forEach(function (t) {
-            if (t.rows.every(function (r) { return row[r.team]; })) t.rows = t.rows.map(function (r) { return row[r.team]; }).sort(function (a, b) { return a.pos - b.pos; });
+    // Ligas sin vivo: si un partido ya tendría que haber terminado, se pide su jornada (pocas por vez y cada 10 minutos).
+    var asked = 0;
+    LIVE_KEYS.forEach(function (k) {
+      if (!LEAGUES[k].db) return;
+      var rounds = {};
+      el[k].games.forEach(function (x) { var st = gameStart(x); if (st && x.hs == null && now > st + 1.8 * 3600e3 && now < st + 96 * 3600e3) rounds[x.round] = true; });
+      Object.keys(rounds).forEach(function (n) {
+        var id = k + n;
+        if (asked >= 5 || now - (dbAt[id] || 0) < 600000) return;
+        asked++; dbAt[id] = now;
+        jobs.push(getJSON('https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=' + DB_ID[k] + '&r=' + n + '&s=2026-2027').then(function (j) {
+          var by = {};
+          el[k].games.forEach(function (x) { by[x.code] = x; });
+          (j.events || []).forEach(function (e) {
+            var x = by[e.idEvent], hs = parseInt(e.intHomeScore, 10), as = parseInt(e.intAwayScore, 10);
+            if (x && x.hs == null && hs >= 0 && as >= 0 && hs !== as && /^(FT|AOT|AET)$|finished/i.test(e.strStatus || '')) settle(k, x, hs, as);
           });
-        }).catch(function () {});
-      }));
+        }).catch(function () {}));
+      });
+    });
+    return Promise.all(jobs);
+  }
+  var DB_ID = { tur: 4475, ita: 4433, ger: 4441, fra: 4423, gre: 4452, ltu: 4478, isr: 4474, pol: 4578, lfe: 5486, jpn: 4977, cba: 4442, nbl: 4434 };
+  // Terminó un partido que los datos guardados todavía no tienen: se anota el resultado y se suma en la tabla.
+  function settle(k, x, hs, as) {
+    if (x.hs != null) return;
+    x.hs = hs; x.as = as;
+    el[k].tables.forEach(function (t) {
+      var h = t.rows.filter(function (r) { return r.team === x.home; })[0], a = t.rows.filter(function (r) { return r.team === x.away; })[0];
+      if (!h || !a) return;
+      [[h, hs, as], [a, as, hs]].forEach(function (z) {
+        var r = z[0], w = z[1] > z[2];
+        if (w) r.pg++; else r.pp++;
+        r.pf += z[1]; r.pc += z[2];
+        if (!LEAGUES[k].dif) r.pts = +r.pts + (w ? 2 : 1);
+        else r.pts = typeof r.pts === 'number' ? r.pf - r.pc : (r.pf > r.pc ? '+' : '') + (r.pf - r.pc);
+      });
+      var pct = function (r) { return r.pg / Math.max(1, r.pg + r.pp); }, was = t.rows.slice();
+      t.rows.sort(function (p, q) { return (LEAGUES[k].dif ? pct(q) - pct(p) : q.pts - p.pts) || was.indexOf(p) - was.indexOf(q); }).forEach(function (r, i) { r.pos = i + 1; });
     });
   }
   // El encabezado trae el acumulado al final de cada cuarto: se pasa a puntos por cuarto.

@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '11,41 * * * *'
   workflow_dispatch:
+  # GitHub saltea muchos horarios: también corre cuando corren los otros.
+  workflow_run:
+    workflows: ['Ligas argentinas', 'Noticias']
+    types: [completed]
   push:
     branches: [main]
     paths: ['scripts/euroliga.mjs', 'scripts/ligas.mjs', 'scripts/planillas.mjs', '.github/workflows/euroliga.yml']

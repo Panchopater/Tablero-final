@@ -19,7 +19,7 @@ const SAME = {
   isr: [[/maccabi tel/i, 'Maccabi Tel Aviv'], [/hapoel tel/i, 'Hapoel Tel Aviv'], [/hapoel jerusalem/i, 'Hapoel Jerusalén']],
   pol: [[/[sś]l[aą]sk/i, 'Slask Wroclaw']], jpn: [], cba: [], nbl: [], lfe: []
 };
-const name = (key, s) => (SAME[key].find((x) => x[0].test(s)) || [0, s.replace(/^BC /, '').replace(/ (Basket-Ball|Basketball|Basketbol|Basket|B\.C\.|BC|SK|BK|KK|-SC|Spor)$/i, '').trim()])[1];
+const name = (key, s) => (SAME[key].find((x) => x[0].test(s)) || [0, s.replace(/ Women$/, '').replace(/^BC /, '').replace(/ (Basket-Ball|Basketball|Basketbol|Basket|B\.C\.|BC|SK|BK|KK|-SC|Spor)$/i, '').trim()])[1];
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let calls = 0;
@@ -59,6 +59,7 @@ const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 for (const [key, id] of Object.entries(LEAGUES)) {
   const lg = leagues[key] || { games: [], last: 0 };
   const by = {};
+  for (const g of lg.games) { g.home = name(key, g.home); g.away = name(key, g.away); }
   for (const g of lg.games) (by[g.round] ||= []).push(g);
   try {
     const todo = [];

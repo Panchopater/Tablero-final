@@ -32,7 +32,7 @@ await t.locator('.sq-t .tlink').first().click(); await t.waitForTimeout(2000);
 say('jugador', await t.title(), (await t.innerText('#playerView')).replace(/\s+/g, ' ').slice(0, 420));
 const eu = await page('#liga/eur'); say('euroliga', (await rows(eu)).join(' / ')); say('tabla', (await eu.innerText('#lpage')).replace(/\s+/g, ' ').slice(0, 160));
 const ef = await page('#partido/eur/' + encodeURIComponent('2026-12-22|Virtus Bolonia|Real Madrid')); await ef.click('[data-gtab="Planilla"]'); say('planilla euroliga', (await ef.innerText('#gameView')).replace(/\s+/g, ' ').slice(0, 520));
-const et = await page('#equipo/eur/' + encodeURIComponent('Real Madrid')); say('plantel euroliga', (await et.locator('.sq-t tbody tr').allInnerTexts()).slice(0, 4).join(' / ').replace(/\s+/g, ' '));
+const et = await page('#equipo/eur/' + encodeURIComponent('Real Madrid')); await et.waitForTimeout(9000); say('plantel euroliga', (await et.locator('.sq-t tbody tr').allInnerTexts()).slice(0, 4).join(' / ').replace(/\s+/g, ' '));
 for (const tz of ['America/Montevideo', 'Europe/Madrid', 'Europe/Istanbul', 'America/Sao_Paulo']) {
   const z = await page('', null, tz); say(tz, (await z.innerText('#controls .tzname')) + ' / ' + (await z.innerText('#controls .langname')), (await z.locator('#chips .chip').allInnerTexts()).slice(1, 8).map((x) => x.trim()).join(' > '), '|', (await z.innerText('#games')).replace(/\s+/g, ' ').slice(0, 260));
 }
