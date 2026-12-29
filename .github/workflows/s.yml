@@ -1,0 +1,8 @@
+name: Sonda Euroliga
+on: { push: { branches: [sonda4] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node s.mjs
