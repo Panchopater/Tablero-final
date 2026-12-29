@@ -32,7 +32,7 @@ function count(games) {
 
 // ---------- ACB ----------
 const ACB_NAMES = [[/joventut/i, 'Joventut'], [/bar[cç]a|barcelona/i, 'Barcelona'], [/real madrid/i, 'Real Madrid'], [/baskonia/i, 'Baskonia'], [/valencia/i, 'Valencia Basket'], [/manresa/i, 'Manresa'], [/bilbao/i, 'Bilbao Basket'],
-  [/tenerife|laguna/i, 'La Laguna Tenerife'], [/burgos/i, 'San Pablo Burgos'], [/breog/i, 'Breogán'], [/gran canaria/i, 'Gran Canaria'], [/murcia/i, 'UCAM Murcia'], [/zaragoza/i, 'Zaragoza'], [/andorra/i, 'Andorra'], [/girona/i, 'Girona'], [/coru/i, 'Coruña'], [/obradoiro/i, 'Obradoiro'], [/unicaja/i, 'Unicaja']];
+  [/tenerife|laguna/i, 'La Laguna Tenerife'], [/burgos/i, 'San Pablo Burgos'], [/breog/i, 'Breogán'], [/gran canaria/i, 'Gran Canaria'], [/murcia/i, 'UCAM Murcia'], [/zaragoza/i, 'Zaragoza'], [/andorra/i, 'Andorra'], [/girona/i, 'Girona'], [/lleida/i, 'Lleida'], [/coru/i, 'Coruña'], [/obradoiro/i, 'Obradoiro'], [/unicaja/i, 'Unicaja']];
 const acbName = (t) => (ACB_NAMES.find((x) => x[0].test(t.fullName)) || [0, t.shortName || t.fullName])[1];
 async function acb(clubs) {
   const text = chunk(await get('https://www.acb.com/es/liga/calendario'), 'homeTeamScore');

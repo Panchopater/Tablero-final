@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@700..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <div class="court" aria-hidden="true"><svg viewBox="0 0 1500 1100"><rect x="30" y="30" width="1440" height="1040"/><path d="M750 30v1040"/><circle cx="750" cy="550" r="120"/><rect x="30" y="400" width="380" height="300"/><circle cx="410" cy="550" r="120"/><path d="M30 120h110a430 430 0 0 1 0 860H30"/><rect x="1090" y="400" width="380" height="300"/><circle cx="1090" cy="550" r="120"/><path d="M1470 120h-110a430 430 0 0 0 0 860h110"/></svg></div>
@@ -71,7 +71,7 @@
     <div class="controls" id="controls">
       <div class="seg days" id="days" role="group" aria-label="Fecha"></div>
       <div class="filters" id="filters" role="group" aria-label="Estado"></div>
-      <label class="tzrow"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span>Horarios de</span><span class="tzpick"><b class="tzname">Argentina</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="tzsel" aria-label="Elegir el país para los horarios"></select></span></label>
+      <div class="prefs"><label class="tzrow"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span>Horarios de</span><span class="tzpick"><b class="tzname">Argentina</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="tzsel" aria-label="Elegir el país para los horarios"></select></span></label><label class="tzrow lgrow"><span>Idioma</span><span class="tzpick"><b class="langname">Español</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="langsel" aria-label="Elegir idioma"></select></span></label></div>
     </div>
     <div id="mine"></div>
     <div id="games"><div class="card loading">Cargando partidos…</div></div>
@@ -100,10 +100,10 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <span class="brand-name small">Tablero Final</span>
-    <label class="tzrow"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span>Horarios de</span><span class="tzpick"><b class="tzname">Argentina</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="tzsel" aria-label="Elegir el país para los horarios"></select></span></label>
+    <label class="tzrow"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span>Horarios de</span><span class="tzpick"><b class="tzname">Argentina</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="tzsel" aria-label="Elegir el país para los horarios"></select></span></label><label class="tzrow lgrow"><span>Idioma</span><span class="tzpick"><b class="langname">Español</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m6 9 6 6 6-6"/></svg><select class="langsel" aria-label="Elegir idioma"></select></span></label>
     <span>Los resultados se actualizan solos.</span>
-    <span>Ligas argentinas: sitio oficial de la AdC (laliganacional.com.ar). Euroliga y EuroCup: Euroleague Basketball. NBA, G League, WNBA y NCAA: ESPN. Canales de TV en Argentina: <a href="https://www.unocontraunoweb.com/partidos/" target="_blank" rel="noopener">Uno Contra Uno</a>.</span>
-    <span>Otras ligas de Sudamérica, Europa y Asia: próximamente.</span>
+    <span>Ligas argentinas: sitio oficial de la AdC (laliganacional.com.ar). Euroliga y EuroCup: Euroleague Basketball. ACB: acb.com. Uruguay: FUBB. Liga ABA: aba-liga.com. México: lnbp.mx. Otras ligas de Europa, Asia y Oceanía: <a href="https://www.thesportsdb.com" target="_blank" rel="noopener">TheSportsDB</a>. NBA, G League, WNBA y NCAA: ESPN. Canales de TV en Argentina: <a href="https://www.unocontraunoweb.com/partidos/" target="_blank" rel="noopener">Uno Contra Uno</a>.</span>
+    <span>Más ligas de Sudamérica: próximamente.</span>
   </div>
 </footer>
 
@@ -113,6 +113,7 @@
   <button type="button" data-view="favs" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.8z"/></svg><span>Favoritos</span></button>
   <button type="button" data-view="news" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg><span>Noticias</span></button>
 </nav>
-<script src="app.js?v=25"></script>
+<script src="i18n.js?v=1"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

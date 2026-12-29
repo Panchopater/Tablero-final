@@ -524,9 +524,10 @@ a.more { display: grid; place-items: center; }
 
 /* Selector de horario por país: el <select> nativo va encima, transparente, para que el texto ocupe solo lo necesario. */
 .tzrow { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--gris); }
-#controls .tzrow { padding: 0 14px; min-height: 44px; border-top: 1px solid var(--raya); }
+.prefs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; padding: 0 14px; border-top: 1px solid var(--raya); }
 .tzpick { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--tiza); }
 .tzpick b { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.tzsel { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.tzsel, .langsel { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
 .tzpick:focus-within { outline: 2px solid var(--ambar); outline-offset: 2px; border-radius: 3px; }
-.tzsel option, .tzsel optgroup { color: #111; background: #fff; }
+.langsel option, .tzsel option, .tzsel optgroup { color: #111; background: #fff; }
+@media (max-width: 640px) { .prefs .tzrow > span:first-of-type { display: none; } }

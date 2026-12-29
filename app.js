@@ -24,6 +24,7 @@
   try { TZ_PICK = localStorage.getItem('tf-horario') || ''; } catch (e) {}
   if (TZ_PICK && !zoneOk(TZ_PICK)) TZ_PICK = '';
   var TZ = TZ_PICK || TZ_DEV;
+  function zoneGroup(z) { for (var i = 0; i < ZONES.length; i++) if ((ZONES[i][1] + '|').indexOf('=' + z + '|') >= 0) return ZONES[i][0]; return /^Europe\//.test(z) ? 'Europa' : /^America\//.test(z) ? 'Norteamérica' : ''; }
   function zoneName(z) {
     for (var i = 0; i < ZONES.length; i++) { var l = ZONES[i][1].split('|'); for (var j = 0; j < l.length; j++) { var p = l[j].split('='); if (p[1] === z) return p[0]; } }
     return String(z).split('/').pop().replace(/_/g, ' ');
@@ -47,27 +48,29 @@
     lfa:    { name: 'Liga Femenina', abbr: 'LFB', sub: 'Argentina, femenino', adc: true, period: 'C', reg: 4 },
     bcl:    { name: 'BCL Américas', abbr: 'BCL', sub: 'FIBA Américas' },
     lsb:    { name: 'Liga Sudamericana', abbr: 'LSB', sub: 'FIBA Américas' },
-    lub:    { name: 'Liga Uruguaya', abbr: 'LUB', sub: 'Uruguay' },
+    lub:    { name: 'Liga Uruguaya', abbr: 'LUB', sub: 'Uruguay', adc: true, ext: true, box: true, src: 'Federación Uruguaya de Basketball' },
     chi:    { name: 'Liga Nacional de Chile', abbr: 'CHI', sub: 'Chile' },
     nbb:    { name: 'NBB', abbr: 'NBB', sub: 'Brasil' },
-    mex:    { name: 'LNBP', abbr: 'MEX', sub: 'México' },
+    mex:    { name: 'LNBP', abbr: 'MEX', sub: 'México', adc: true, ext: true, dif: true, src: 'lnbp.mx' },
     bsn:    { name: 'BSN', abbr: 'BSN', sub: 'Puerto Rico' },
-    eur:    { name: 'Euroliga', abbr: 'EL', sub: 'Europa', adc: true, el: 'E2026', period: 'C', reg: 4 },
-    ecup:   { name: 'EuroCup', abbr: 'EC', sub: 'Europa', adc: true, el: 'U2026', period: 'C', reg: 4 },
+    eur:    { name: 'Euroliga', abbr: 'EL', sub: 'Europa', adc: true, ext: true, box: true, dif: true, src: 'Euroleague Basketball', el: 'E2026', period: 'C', reg: 4 },
+    ecup:   { name: 'EuroCup', abbr: 'EC', sub: 'Europa', adc: true, ext: true, box: true, dif: true, src: 'Euroleague Basketball', el: 'U2026', period: 'C', reg: 4 },
     bcle:   { name: 'Champions League', abbr: 'BCL', sub: 'FIBA Europa' },
-    acb:    { name: 'Liga ACB', abbr: 'ACB', sub: 'España' },
-    ita:    { name: 'Lega Serie A', abbr: 'ITA', sub: 'Italia' },
-    tur:    { name: 'Liga de Turquía', abbr: 'TUR', sub: 'Turquía' },
-    gre:    { name: 'Liga de Grecia', abbr: 'GRE', sub: 'Grecia' },
-    fra:    { name: 'Liga de Francia', abbr: 'FRA', sub: 'Francia' },
-    ger:    { name: 'Liga de Alemania', abbr: 'GER', sub: 'Alemania' },
-    aba:    { name: 'Liga ABA', abbr: 'ABA', sub: 'Adriática' },
-    ltu:    { name: 'Liga de Lituania', abbr: 'LTU', sub: 'Lituania' },
+    acb:    { name: 'Liga ACB', abbr: 'ACB', sub: 'España', adc: true, ext: true, box: true, dif: true, src: 'acb.com' },
+    ita:    { name: 'Lega Serie A', abbr: 'ITA', sub: 'Italia', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    tur:    { name: 'Liga de Turquía', abbr: 'TUR', sub: 'Turquía', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    gre:    { name: 'Liga de Grecia', abbr: 'GRE', sub: 'Grecia', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    fra:    { name: 'Liga de Francia', abbr: 'FRA', sub: 'Francia', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    ger:    { name: 'Liga de Alemania', abbr: 'GER', sub: 'Alemania', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    aba:    { name: 'Liga ABA', abbr: 'ABA', sub: 'Adriática', adc: true, ext: true, src: 'aba-liga.com' },
+    ltu:    { name: 'Liga de Lituania', abbr: 'LTU', sub: 'Lituania', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    isr:    { name: 'Liga de Israel', abbr: 'ISR', sub: 'Israel', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    pol:    { name: 'Liga de Polonia', abbr: 'POL', sub: 'Polonia', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
     elw:    { name: 'Euroliga femenina', abbr: 'ELW', sub: 'Europa, femenino' },
-    lfe:    { name: 'Liga Femenina Endesa', abbr: 'LFE', sub: 'España, femenino' },
-    cba:    { name: 'CBA', abbr: 'CBA', sub: 'China' },
-    nbl:    { name: 'NBL', abbr: 'NBL', sub: 'Australia' },
-    jpn:    { name: 'B.League', abbr: 'JPN', sub: 'Japón' },
+    lfe:    { name: 'Liga Femenina Endesa', abbr: 'LFE', sub: 'España, femenino', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    cba:    { name: 'CBA', abbr: 'CBA', sub: 'China', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    nbl:    { name: 'NBL', abbr: 'NBL', sub: 'Australia', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
+    jpn:    { name: 'B.League', abbr: 'JPN', sub: 'Japón', adc: true, ext: true, dif: true, db: true, src: 'TheSportsDB' },
     fiba:   { name: 'Selecciones FIBA', abbr: 'FIBA', sub: 'Eliminatorias y torneos' }
   };
   var REGIONS = [
@@ -75,19 +78,46 @@
     ['Más de Argentina', ['lfa', 'ldd', 'fed']],
     ['Norteamérica y Caribe', ['gl', 'ncaa', 'mex', 'bsn']],
     ['Sudamérica', ['bcl', 'lsb', 'lub', 'chi', 'nbb']],
-    ['Europa', ['eur', 'ecup', 'bcle', 'acb', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu']],
+    ['Europa', ['eur', 'ecup', 'bcle', 'acb', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'isr', 'pol']],
     ['Asia y Oceanía', ['cba', 'nbl', 'jpn']],
     ['Femenino', ['wnba', 'ncaaw', 'elw', 'lfe']],
     ['Selecciones', ['fiba']]
   ];
-  var CHIP_ORDER = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'fed', 'gl', 'wnba', 'ncaa', 'ncaaw', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
   var ESPN_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
   var ADC_KEYS = ['ln', 'la', 'lfa', 'ldd'];
-  var EL_KEYS = ['eur', 'ecup'];   // usan el mismo formato que las argentinas ("adc"), con otra fuente
-  var LIVE_KEYS = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'gl', 'ncaa', 'wnba', 'ncaaw'];   // ligas con datos conectados, en el orden en que se muestran
-  ADC_KEYS.concat(EL_KEYS).forEach(function (k) { LEAGUES[k].live = true; });
-
-  var STANDINGS_KEYS = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'gl', 'wnba'];
+  var EL_KEYS = ['eur', 'ecup'];
+  // Usan el mismo formato que las argentinas ("adc") con otra fuente ("ext").
+  var EXT_KEYS = Object.keys(LEAGUES).filter(function (k) { return LEAGUES[k].ext; });
+  ADC_KEYS.concat(EXT_KEYS).forEach(function (k) { LEAGUES[k].live = true; });
+  // Orden de las ligas según el país del horario: siempre la NBA, después las de ese país y después las de su región.
+  var US = ['ncaa', 'wnba', 'gl', 'ncaaw'], EU = ['eur', 'acb', 'ecup', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'isr', 'pol'], AR = ['ln', 'la', 'lfa', 'ldd'];
+  var HOME = {
+    'Argentina': AR.concat('fed'), 'Uruguay': ['lub'], 'Brasil': ['nbb'], 'Chile': ['chi'], 'México': ['mex'], 'Puerto Rico': ['bsn'], 'Estados Unidos': US, 'Canadá': US,
+    'España': ['acb', 'eur', 'ecup', 'lfe'], 'Andorra': ['acb', 'eur'], 'Italia': ['ita'], 'Turquía': ['tur'], 'Grecia': ['gre'], 'Francia': ['fra'], 'Alemania': ['ger'], 'Lituania': ['ltu'], 'Polonia': ['pol'], 'Israel': ['isr'],
+    'Serbia': ['aba'], 'Croacia': ['aba'], 'Eslovenia': ['aba'], 'Montenegro': ['aba'], 'Bosnia y Herzegovina': ['aba'], 'Emiratos Árabes Unidos': ['eur', 'aba'], 'China': ['cba'], 'Japón': ['jpn'], 'Australia': ['nbl'], 'Nueva Zelanda': ['nbl']
+  };
+  var COUNTRY = zoneName(TZ).replace(/ \(.*/, ''), ZONE = zoneGroup(TZ);
+  var I18 = window.I18N || { lang: 'es', names: { es: 'Español' }, picked: '', auto: 'es', start: function () {}, t: function (x) { return x; }, choose: function () {} };
+  I18.start(COUNTRY);
+  function placeName(n) { var m = /^(.*?) \((.*)\)$/.exec(n); return m ? I18.t(m[1]) + ' (' + I18.t(m[2]) + ')' : I18.t(n); }
+  function uniq(l) { return l.filter(function (k, i) { return LEAGUES[k] && l.indexOf(k) === i; }); }
+  var ORDER = uniq(['nba'].concat(HOME[COUNTRY] || [],
+    ZONE === 'Europa' ? EU.concat('lfe', US, AR, ['lub', 'mex'])
+      : ZONE === 'Norteamérica' ? ['eur', 'acb', 'mex'].concat(US, AR, ['lub'], EU)
+      : COUNTRY === 'Argentina' ? ['eur', 'acb', 'lub', 'ecup'].concat(US, ['mex'], EU)
+      : ZONE === 'Sudamérica' || ZONE === 'Centroamérica y Caribe' ? ['ln', 'la', 'eur', 'acb', 'lub', 'mex', 'ecup'].concat(US, AR, EU)
+      : ['eur', 'acb', 'ncaa'].concat(EU, US, AR), Object.keys(LEAGUES)));
+  var CHIP_ORDER = ORDER;
+  var LIVE_KEYS = ORDER.filter(function (k) { return LEAGUES[k].live; });
+  var STANDINGS_KEYS = LIVE_KEYS.filter(function (k) { return k !== 'ncaa' && k !== 'ncaaw'; });
+  // El grupo "Principales" son las primeras del orden; en los demás no se repiten.
+  (function () {
+    var first = LIVE_KEYS.slice(0, COUNTRY === 'Argentina' ? 3 : 4);
+    REGIONS[0][1] = first;
+    REGIONS[1] = [first.indexOf('ln') < 0 ? 'Argentina' : 'Más de Argentina', ['ln', 'la'].concat(REGIONS[1][1])];
+    REGIONS.slice(1).forEach(function (g) { g[1] = g[1].filter(function (k) { return first.indexOf(k) < 0; }).sort(function (x, y) { return ORDER.indexOf(x) - ORDER.indexOf(y); }); });
+    if (ZONE === 'Europa') REGIONS.splice(1, 0, REGIONS.splice(4, 1)[0]);
+  })();
 
   // Palabras para mostrar las noticias de cada liga que todavía no tiene resultados conectados.
   var KEYWORDS = {
@@ -160,8 +190,10 @@
   var MIN_OFF = -Math.round((dayDate(0) - Date.UTC(2026, 8, 1, 15)) / 864e5);
   var MAX_OFF = 60;
   var MO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var FMT_AMPM = /^(Estados Unidos|Canadá)/.test(zoneName(TZ)) ? new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) : null;
+  function hourIn(iso) { return +FMT_TIME.format(new Date(iso)).slice(0, 2) % 24; }
   function timeIn(iso) {
-    return FMT_TIME.format(new Date(iso));
+    return (FMT_AMPM || FMT_TIME).format(new Date(iso));
   }
   function shortDate(iso) {
     if (!iso) return '';
@@ -361,7 +393,7 @@
       if (f.pos && dayOf(x) >= today) t.record += (t.record ? ', ' : '') + f.pos.pos + 'º';
     });
     var eid = x.date + '|' + x.home + '|' + x.away;
-    return { id: key + eid, eid: eid, key: key, date: start ? new Date(start).toISOString() : x.date + 'T12:00:00-03:00', day: dayOf(x), timed: !!start,
+    return { id: key + eid, eid: eid, key: key, date: start ? new Date(start).toISOString() : x.date + 'T12:00:00-03:00', day: dayOf(x), timed: !!start, tvEs: x.tv,
       state: st, cls: cls, label: label, home: home, away: away, venue: x.venue, official: x.url };
   }
   // Las ligas guardan día y hora de Argentina. dayOf: qué día es ese partido en el horario elegido.
@@ -443,29 +475,59 @@
   // ---------- Euroliga y EuroCup: la temporada la guarda el bot (data/euroliga.json); el vivo y las planillas salen de la fuente oficial ----------
   var EL_LIVE = 'https://live.euroleague.net/api/';
   var el = {}, elClubs = {}, elAt = 0, elJob = null, elTableAt = 0;
-  function argOn(key) { return !!state.arg && (!LEAGUES[key].el || !!el[key]); }
-  function hasBox(x) { return !!x.code || /\/partido\//.test(x.url || ''); }
+  function argOn(key) { return !!state.arg && (!LEAGUES[key].ext || !!el[key]); }
+  function hasBox(x) { return !!x.boxed || /\/partido\//.test(x.url || ''); }
   function attachEl() {
-    if (state.arg) EL_KEYS.forEach(function (k) { if (el[k]) state.arg.leagues[k] = el[k]; });
+    if (state.arg) EXT_KEYS.forEach(function (k) { if (el[k]) state.arg.leagues[k] = el[k]; });
     argRev++;
   }
   function loadEl() {
     if (elJob) return elJob;
-    var base = Date.now() - elAt < 600000 ? Promise.resolve() : getJSON('data/euroliga.json?t=' + Math.floor(Date.now() / 120000)).then(function (j) {
-      elAt = Date.now(); elClubs = j.clubs || {};
-      Object.keys(elClubs).forEach(function (c) { var t = elClubs[c]; CLUBS[t[0]] = [t[1], t[2] || undefined]; });
-      EL_KEYS.forEach(function (k) { el[k] = j.leagues[k] || { games: [], tables: [] }; delete state.errors[k]; });
-    }).catch(function () { EL_KEYS.forEach(function (k) { if (!el[k]) { el[k] = { games: [], tables: [] }; state.errors[k] = true; } }); });
+    function take(k, lg) {
+      if (LEAGUES[k].box) lg.games.forEach(function (x) { x.boxed = true; });
+      el[k] = lg; delete state.errors[k];
+    }
+    function club(name, abbr, color) { var c = CLUBS[name] || []; CLUBS[name] = [abbr || c[0], color || c[1]]; }
+    // Si falta uno de los archivos, sus ligas quedan vacías y se intenta de nuevo en la próxima vuelta.
+    function file(name, keys, use) {
+      return getJSON('data/' + name + '.json?t=' + Math.floor(Date.now() / 120000)).then(use).catch(function () { elAt = 0; })
+        .then(function () { keys.forEach(function (k) { if (!el[k]) { el[k] = { games: [], tables: [] }; state.errors[k] = !LEAGUES[k].db; } }); attachEl(); });
+    }
+    var base = Promise.resolve();
+    if (Date.now() - elAt >= 600000) {
+      elAt = Date.now();
+      var own = EXT_KEYS.filter(function (k) { return EL_KEYS.indexOf(k) < 0 && !LEAGUES[k].db; }), db = EXT_KEYS.filter(function (k) { return LEAGUES[k].db; });
+      base = Promise.all([
+        file('euroliga', EL_KEYS, function (j) {
+          elClubs = j.clubs || {};
+          Object.keys(elClubs).forEach(function (c) { var x = elClubs[c]; club(x[0], x[1], x[2]); });
+          EL_KEYS.forEach(function (k) { if (j.leagues[k]) take(k, j.leagues[k]); });
+        }),
+        file('ligas', own, function (j) {
+          own.forEach(function (k) { if (!j.leagues[k]) return; var cs = j.clubs[k] || {}; Object.keys(cs).forEach(function (n) { club(n, cs[n][0], cs[n][1]); }); take(k, j.leagues[k]); });
+        }),
+        file('otras', db, function (j) { db.forEach(function (k) { if (j.leagues[k]) take(k, j.leagues[k]); }); })
+      ]);
+    }
     elJob = base.then(function () { attachEl(); return loadElLive(); }).then(attachEl).then(function () { elJob = null; });
     return elJob;
   }
   // Los que ya empezaron y todavía no figuran con resultado se preguntan de a uno.
   function loadElLive() {
     var now = Date.now(), jobs = [], ended = {};
-    EL_KEYS.forEach(function (k) {
+    EXT_KEYS.filter(function (k) { return LEAGUES[k].box; }).forEach(function (k) {
       el[k].games.forEach(function (x) {
         var st = gameStart(x);
         if (!st || x.hs != null || now < st || now > st + 48 * 3600e3) return;
+        if (!LEAGUES[k].el) {
+          jobs.push(getJSON(API + '/planilla?liga=' + k + '&id=' + x.code).then(function (f) {
+            if (!f || !f.score || !(f.score[0] + f.score[1])) return;
+            var fin = f.status === 'final';
+            live[k + '|' + x.date + '|' + x.home + '|' + x.away] = { status: fin ? 'final' : 'vivo', until: st + 4 * 3600e3, hs: f.score[0], as: f.score[1], periods: f.periods, label: f.label };
+            if (fin) { x.hs = f.score[0]; x.as = f.score[1]; }
+          }).catch(function () {}));
+          return;
+        }
         jobs.push(getJSON(EL_LIVE + 'Header?gamecode=' + x.code + '&seasoncode=' + LEAGUES[k].el).then(function (h) {
           var hs = +h.ScoreA || 0, as = +h.ScoreB || 0, ps = elPeriods(h);
           if (!h.Live && !(hs + as)) return;
@@ -520,6 +582,11 @@
   function elBox(key, x) {
     var id = key + x.code;
     if (elBoxes[id]) return Promise.resolve(elBoxes[id]);
+    if (!LEAGUES[key].el) return getJSON(API + '/planilla?liga=' + key + '&id=' + x.code).then(function (f) {
+      if (!f || !f.home || !f.away) throw new Error('sin planilla');
+      if (f.status === 'final') elBoxes[id] = f;
+      return f;
+    });
     return getJSON(EL_LIVE + 'Boxscore?gamecode=' + x.code + '&seasoncode=' + LEAGUES[key].el).then(function (j) {
       if (!j || !j.Stats || j.Stats.length < 2) throw new Error('sin planilla');
       function line(p) {
@@ -543,7 +610,7 @@
   function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
 
   // Empezó después de medianoche, antes de las 4: para la gente es parte de la noche anterior.
-  function lateNight(g) { return gameDay(g) === ymdDash(dayDate(state.offset + 1)) && +timeIn(g.date).slice(0, 2) % 24 < 4; }
+  function lateNight(g) { return gameDay(g) === ymdDash(dayDate(state.offset + 1)) && hourIn(g.date) < 4; }
 
   function loadDay() {
     var token = ++loadToken;
@@ -570,7 +637,7 @@
       // Hace falta la base argentina para dibujar: si todavía no llegó, se espera.
       return (state.arg ? Promise.resolve() : argJob).then(function () {
         if (token !== loadToken) return;
-        EL_KEYS.forEach(function (k) { state.games[k] = dayGames(k); });
+        EXT_KEYS.forEach(function (k) { state.games[k] = dayGames(k); });
         soon();
       });
     });
@@ -873,9 +940,12 @@
   // Canal de un partido. '' si no hay nada confiable para decir.
   function tvOf(g) {
     // Los canales que tenemos son los de Argentina: con otro horario no se muestran.
-    if (g.state === 'post' || TZ !== TZ_AR) return '';
+    if (g.state === 'post') return '';
+    // La ACB publica dónde se ve en España.
+    if (g.tvEs && COUNTRY === 'España') return g.tvEs.join(', ');
+    if (TZ !== TZ_AR) return '';
     if (g.key === 'la' || g.key === 'lfa' || g.key === 'ldd') return 'Basket.tv';
-    if (LEAGUES[g.key].el) return elTV(g);
+    if (LEAGUES[g.key].ext) return elTV(g);
     if (g.key !== 'nba' && g.key !== 'ln') return '';
     var start = Date.parse(g.date) / 1000;
     var hit = (state.tv || []).filter(function (x) { return Math.abs(x.ini - start) < 3 * 3600 && sameTeam(g.key, g.home, x.home) && sameTeam(g.key, g.away, x.away); })[0];
@@ -888,12 +958,13 @@
     var words = function (n) { return plain(n).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !skip.test(w); }); };
     var full = function (n) { var c = Object.keys(elClubs).filter(function (k) { return elClubs[k][0] === n; })[0]; return words(n + ' ' + (c ? elClubs[c][3] : '')); };
     var same = function (t, n) { var w = full(t.name); return words(n).some(function (y) { return w.indexOf(y) >= 0; }); };
-    var hit = (state.tv || []).filter(function (x) { return /euro/i.test(x.comp || '') && Math.abs(x.ini - start) < 3 * 3600 && (same(g.home, x.home) || same(g.away, x.away)); })[0];
+    var hit = (state.tv || []).filter(function (x) { return (LEAGUES[g.key].el ? /euro/i : g.key === 'acb' ? /acb|endesa/i : /^$/).test(x.comp || '-') && Math.abs(x.ini - start) < 3 * 3600 && (same(g.home, x.home) || same(g.away, x.away)); })[0];
     return hit ? hit.tv.join(', ') : g.key === 'eur' ? 'Canal a confirmar' : '';
   }
   // Terminó de madrugada: en "Hoy" va primero y dice que fue anoche.
-  function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && g.timed !== false && gameDay(g) === ymdDash(dayDate(0)) && +timeIn(g.date).slice(0, 2) % 24 < 4; }
+  function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && g.timed !== false && gameDay(g) === ymdDash(dayDate(0)) && hourIn(g.date) < 4; }
 
+  var FOLD = Math.max(8, (HOME[COUNTRY] || []).length + 5);
   function renderGames() {
     renderMine();
     if (searching()) { $('games').innerHTML = searchHTML(); return; }
@@ -925,7 +996,8 @@
       }
       var nLive = list.filter(function (g) { return g.state === 'in'; }).length;
       // La NCAA tiene decenas de partidos por día: en la portada va plegada.
-      var limit = (k === 'ncaa' || k === 'ncaaw') && !state.showAll[k] ? (state.league === 'all' && state.filter === 'all' ? 0 : 10) : list.length;
+      // En la portada, las ligas de más abajo en el orden del país también van plegadas.
+      var limit = state.league === 'all' && state.filter === 'all' && !state.showAll[k] && LIVE_KEYS.indexOf(k) >= FOLD ? 0 : (k === 'ncaa' || k === 'ncaaw') && !state.showAll[k] ? (state.league === 'all' && state.filter === 'all' ? 0 : 10) : list.length;
       html += '<div class="card group"><div class="ghead"><span class="lg-badge">' + esc(L.abbr) + '</span><h2>' + esc(L.name) + '</h2><span class="gsub">' + esc(L.sub) + ', ' + gp(list.length, 'partido', 'partidos') + '</span>' + (nLive ? '<span class="tag on">' + nLive + ' en vivo</span>' : '') + '</div>' +
         list.slice(0, limit).map(function (g) { return gameHTML(g); }).join('') +
         (limit < list.length ? '<button class="more" type="button" data-more="' + k + '">Ver los ' + list.length + ' partidos</button>' : '') + '</div>';
@@ -969,7 +1041,7 @@
     return '<table class="t' + (big ? ' big-t' : '') + '"><thead><tr><th scope="col" class="l" style="width:9%">#</th><th scope="col" class="l">Equipo</th>' +
       '<th scope="col" title="Ganados">G</th><th scope="col" title="Perdidos">P</th><th scope="col" title="Porcentaje de victorias">%</th>' +
       (form ? '<th scope="col" class="hide-s" title="Puntos a favor">PF</th><th scope="col" class="hide-s" title="Puntos en contra">PC</th><th scope="col" class="l hide-s">Últimos 5</th>' : '') +
-      '<th scope="col" title="' + (LEAGUES[key].el ? 'Diferencia de puntos' : isAdc ? 'Puntos en la tabla' : 'Diferencia con el primero') + '">' + (isAdc && !LEAGUES[key].el ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
+      '<th scope="col" title="' + (LEAGUES[key].dif ? 'Diferencia de puntos' : isAdc ? 'Puntos en la tabla' : 'Diferencia con el primero') + '">' + (isAdc && !LEAGUES[key].dif ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
       c.rows.map(function (r, i) {
         var cls = !isNba ? '' : i < 6 ? 'po' : i < 10 ? 'pi' : '';
         return '<tr class="' + cls + '"><td class="seed">' + (i + 1) + '</td><th scope="row">' + teamLink(key, r.team, r.id) + '</th><td>' + r.w + '</td><td>' + r.l + '</td><td>' + esc(r.pct) + '</td>' +
@@ -1039,7 +1111,7 @@
     function next() {
       if (i >= games.length) return Promise.resolve();
       var x = games[i++];
-      return (x.code ? elBox(me.key, x) : getJSON(boxFile(me.key, x)).then(function (b) { if (b.status !== 'final') throw new Error('parcial'); return b; })
+      return (x.boxed ? elBox(me.key, x) : getJSON(boxFile(me.key, x)).then(function (b) { if (b.status !== 'final') throw new Error('parcial'); return b; })
         .catch(function () { return API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)) : null; }))
         .then(function (b) { if (b && b.home) add(x, b); }).catch(function () {}).then(next);
     }
@@ -1101,14 +1173,14 @@
     html += block('live', 'En juego', live, 3) + block('next', 'Próximos partidos', next, 4, 'No hay partidos programados por ahora.') + block('last', 'Resultados', last, 5, 'Todavía no jugó en esta temporada.');
     html += '<div class="card pad"><div class="card-head"><h2>Plantel</h2></div>' + (adc ? argSquadHTML() : espnSquadHTML()) + '</div>';
     if (adc) {
-      var also = ADC_KEYS.filter(function (k) { return k !== key && state.arg.leagues[k] && state.arg.leagues[k].games.some(function (x) { return x.home === team.id || x.away === team.id; }); });
+      var also = LIVE_KEYS.filter(function (k) { return LEAGUES[k].adc && k !== key && state.arg.leagues[k] && state.arg.leagues[k].games.some(function (x) { return x.home === team.id || x.away === team.id; }); });
       if (also.length) html += '<div class="card pad talso"><b>' + esc(me.name) + ' también juega en</b> ' + also.map(function (k) { return '<a href="' + teamHref(k, team.id) + '">' + esc(LEAGUES[k].name) + '</a>'; }).join(', ') + '</div>';
     }
     el.innerHTML = html;
   }
   function argSquadHTML() {
     if (!team.squad) return '<p class="muted">Sumando las planillas de la temporada…</p>';
-    if (!team.squad.length) return '<p class="muted">Todavía no hay planillas de este equipo.</p>';
+    if (!team.squad.length) return '<p class="muted">' + (LEAGUES[team.key].ext && !LEAGUES[team.key].box ? 'De esta liga todavía no tenemos las planillas de los jugadores.' : 'Todavía no hay planillas de este equipo.') + '</p>';
     var cols = [['PJ', 'Partidos jugados'], ['MIN', 'Minutos por partido'], ['PTS', 'Puntos por partido'], ['REB', 'Rebotes por partido'], ['AST', 'Asistencias por partido'], ['ROB', 'Robos por partido'], ['TAP', 'Tapones por partido'], ['3P', 'Triples por partido'], ['VAL', 'Valoración por partido']];
     return '<div class="scroll"><table class="t box-t sq-t"><thead><tr><th scope="col" class="l pl">Jugador</th>' + cols.map(function (c) { return '<th scope="col" title="' + c[1] + '">' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
       team.squad.map(function (p) {
@@ -1235,7 +1307,7 @@
         ['PJ', 'PTS', 'REB', 'AST', 'ROB', 'TAP', 'MIN', 'TC%', 'T3%', 'TL%'].map(function (x) { return '<th scope="col">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + seasons.rows.map(function (x) { return srow(x, esc(x.season)); }).join('') + '</tbody>' +
         (seasons.career ? '<tfoot>' + srow(seasons.career, 'Carrera') + '</tfoot>' : '') + '</table></div><p class="muted small">Promedios por partido en temporada regular.</p></div>';
     }
-    html += '<p class="note">' + (adc ? 'Con ' + (team.squadGames < team.squadOf ? team.squadGames + ' de ' : '') + gp(team.squadOf, 'planilla', 'planillas') + ' de ' + esc(tn) + (L.el ? '. Tenemos solo esta temporada de la ' + esc(L.name) + '.' : '. De las ligas argentinas tenemos solo esta temporada.') : 'Datos: ESPN.') + '</p>';
+    html += '<p class="note">' + (adc ? 'Con ' + (team.squadGames < team.squadOf ? team.squadGames + ' de ' : '') + gp(team.squadOf, 'planilla', 'planillas') + ' de ' + esc(tn) + (L.ext ? '. De esta liga tenemos solo la temporada actual.' : '. De las ligas argentinas tenemos solo esta temporada.') : 'Datos: ESPN.') + '</p>';
     el.innerHTML = html;
   }
 
@@ -1531,7 +1603,7 @@
     if (!hasBox(x)) { detail.box = null; return; }
     var file = function () { return getJSON(boxFile(key, x) + '?t=' + Math.floor(Date.now() / 60000)); };
     // Primero el servidor (al momento); si no responde, la planilla que guardó el bot.
-    var job = x.code ? elBox(key, x) : API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
+    var job = x.boxed ? elBox(key, x) : API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
     job.then(function (j) {
       if (detail.eid !== eid) return;
       if (j.status !== 'final') j.periods = playedPeriods(j.periods);
@@ -1738,7 +1810,7 @@
     }
 
     if (post && x.url && !bx) html += '<a class="card pad official" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span><b>Planilla de jugadores</b><small>Puntos, rebotes y asistencias de cada jugador, en el sitio oficial de la liga</small></span>' + EXT + '</a>';
-    html += '<p class="note">Datos: ' + (L.el ? 'Euroleague Basketball.' : 'Asociación de Clubes (laliganacional.com.ar).') + (post ? '' : ' La previa se arma con los resultados de la temporada.') + (live ? ' La planilla se actualiza sola.' : '') + '</p>';
+    html += '<p class="note">Datos: ' + (L.ext ? L.src + '.' : 'Asociación de Clubes (laliganacional.com.ar).') + (L.ext && !L.box && !post ? ' El resultado aparece un rato después de que termina el partido.' : '') + (post ? '' : ' La previa se arma con los resultados de la temporada.') + (live ? ' La planilla se actualiza sola.' : '') + '</p>';
     el.innerHTML = html;
     tabify(el);
   }
@@ -1900,7 +1972,7 @@
         clearTimeout(detail.timer);
         detail = { key: m[1], eid: decodeURIComponent(m[2]), data: null, error: false, team: 0, timer: null, box: undefined, boxReq: false };
       }
-      if (!argOn(m[1])) Promise.all([state.arg || loadArg(), LEAGUES[m[1]].el && loadEl()]).then(function () { if (detail.key === m[1]) { renderDetail(); renderStandings(); } });
+      if (!argOn(m[1])) Promise.all([state.arg || loadArg(), LEAGUES[m[1]].ext && loadEl()]).then(function () { if (detail.key === m[1]) { renderDetail(); renderStandings(); } });
       if (state.stLeague !== m[1]) { state.stLeague = m[1]; state.conf = 0; renderStandings(); }
       state.view = 'game';
       renderDetail();
@@ -1935,7 +2007,7 @@
     if (state.view === 'team' || state.view === 'player') { var h = document.querySelector('#' + state.view + 'View h1'); t = h ? h.textContent : ''; }
     else if (state.view === 'game') t = Array.prototype.map.call(document.querySelectorAll('#gameView .hname'), function (n) { return n.textContent; }).join(' - ');
     else if (state.view === 'scores' && state.league !== 'all') t = LEAGUES[state.league].name;
-    document.title = t ? t + ' | Tablero Final' : 'Tablero Final: resultados de básquet en vivo';
+    document.title = t ? (state.view === 'scores' ? I18.t(t) : t) + ' | Tablero Final' : I18.t('Tablero Final: resultados de básquet en vivo');
   }
   function renderView() {
     $('gameView').hidden = state.view !== 'game';
@@ -1965,14 +2037,16 @@
   function renderZones() {
     var now = new Date();
     function at(z) { try { return new Intl.DateTimeFormat('es-AR', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now); } catch (e) { return ''; } }
-    var html = '<option value="">' + esc(zoneName(TZ_DEV)) + ' (automático)</option>' + ZONES.map(function (r) {
-      return '<optgroup label="' + r[0] + '">' + r[1].split('|').map(function (l) {
+    var html = '<option value="">' + esc(placeName(zoneName(TZ_DEV))) + ' (' + ({ es: 'automático', pt: 'automático', fr: 'automatique', it: 'automatico', de: 'automatisch' }[I18.lang] || 'automatic') + ')</option>' + ZONES.map(function (r) {
+      return '<optgroup label="' + esc(I18.t(r[0])) + '">' + r[1].split('|').map(function (l) {
         var p = l.split('='), t = at(p[1]);
-        return t ? '<option value="' + p[1] + '"' + (TZ_PICK === p[1] ? ' selected' : '') + '>' + esc(p[0]) + ', ' + t + '</option>' : '';
+        return t ? '<option value="' + p[1] + '"' + (TZ_PICK === p[1] ? ' selected' : '') + '>' + esc(placeName(p[0])) + ', ' + t + '</option>' : '';
       }).join('') + '</optgroup>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('.tzsel'), function (n) { n.innerHTML = html; n.value = TZ_PICK; });
-    Array.prototype.forEach.call(document.querySelectorAll('.tzname'), function (n) { n.textContent = zoneName(TZ); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tzname'), function (n) { n.textContent = placeName(zoneName(TZ)); });
+    Array.prototype.forEach.call(document.querySelectorAll('.langsel'), function (n) { n.innerHTML = Object.keys(I18.names).map(function (k) { return '<option value="' + k + '">' + I18.names[k] + '</option>'; }).join(''); n.value = I18.lang; });
+    Array.prototype.forEach.call(document.querySelectorAll('.langname'), function (n) { n.textContent = I18.names[I18.lang]; });
   }
   function renderAll() {
     renderView();
@@ -2054,6 +2128,7 @@
     if (!LEAGUES[state.stLeague].adc && state.standings[state.stLeague] === undefined) { state.standings[state.stLeague] = null; loadStandings(state.stLeague).then(renderStandings); }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.classList.contains('langsel')) { I18.choose(e.target.value === I18.auto ? '' : e.target.value); return; }
     if (e.target.classList.contains('tzsel')) {
       // Cambian las horas y también los días: se vuelve a armar la página en el mismo lugar.
       try { if (e.target.value) localStorage.setItem('tf-horario', e.target.value); else localStorage.removeItem('tf-horario'); } catch (err) {}
