@@ -91,6 +91,7 @@
     standings: {},      // key -> grupos, o [] si falló
     news: null,
     newsTag: 'Todas',
+    depth: 0, ys: {},   // lugar en el historial y scroll de cada página
     ltab: 'res',        // página de la liga: res | tabla | prox | ult
     lconf: 0,
     lrange: {}          // partidos de varios días de las ligas de ESPN
@@ -168,15 +169,19 @@
     });
   }
 
+  var espnColor = {};      // id de equipo de ESPN -> color
+  function scoreOf(v) { if (v && typeof v === 'object') v = v.value != null ? v.value : v.displayValue; return v != null && v !== '' ? +v : null; }
   function normTeam(c) {
     var t = c.team || {};
     var rec = (c.records || []).filter(function (r) { return r.type === 'total' || r.name === 'overall' || r.name === 'All Splits'; })[0] || (c.records || [])[0];
+    if (t.id && t.color) espnColor[t.id] = t.color;
     return {
+      id: t.id || c.id || '',
       name: t.shortDisplayName || t.name || t.displayName || '',
       full: t.displayName || '',
       abbr: t.abbreviation || (t.shortDisplayName || '').slice(0, 3).toUpperCase(),
-      color: t.color,
-      score: c.score != null && c.score !== '' ? +c.score : null,
+      color: t.color || espnColor[t.id || c.id],
+      score: scoreOf(c.score),
       winner: !!c.winner,
       record: rec ? rec.summary : '',
       home: c.homeAway === 'home'
@@ -286,6 +291,11 @@
     var ix = argIndex(key);
     var all = ix && ix.teams[team] || [];
     var res = all.filter(function (r) { return !until || r.date < until || (inclusive && r.date === until); });
+    var f = tally(team, res);
+    f.pos = ix && ix.pos[team] || null;
+    return f;
+  }
+  function tally(team, res) {
     var f = { team: team, res: res, n: res.length, w: 0, l: 0, pf: 0, pa: 0, hw: 0, hl: 0, aw: 0, al: 0, streak: 0, swin: null };
     res.forEach(function (r) {
       if (r.win) f.w++; else f.l++;
@@ -298,7 +308,6 @@
       f.streak++;
     }
     f.ppf = f.n ? f.pf / f.n : 0; f.ppa = f.n ? f.pa / f.n : 0;
-    f.pos = ix && ix.pos[team] || null;
     return f;
   }
   function argNorm(key, x) {
@@ -478,6 +487,7 @@
           (e.stats || []).forEach(function (x) { s[x.name || x.type] = x; });
           var w = s.wins ? +s.wins.value : 0, l = s.losses ? +s.losses.value : 0;
           return {
+            id: (e.team || {}).id || '',
             team: (e.team || {}).shortDisplayName || (e.team || {}).displayName || '',
             seed: s.playoffSeed ? +s.playoffSeed.value : 99,
             w: w, l: l,
@@ -553,7 +563,7 @@
     function add(key, t, g) {
       if (plain(t.name + ' ' + t.full).indexOf(q) < 0 && plain(t.abbr) !== q) return;
       var id = key + '|' + t.full;
-      if (!found[id]) { found[id] = { key: key, name: LEAGUES[key].adc ? t.name : t.full || t.name, games: {} }; order.push(id); }
+      if (!found[id]) { found[id] = { key: key, href: teamHref(key, t.name, t.id), name: LEAGUES[key].adc ? t.name : t.full || t.name, games: {} }; order.push(id); }
       found[id].games[g.id] = g;
     }
     LIVE_KEYS.forEach(function (k) {
@@ -583,7 +593,7 @@
       function block(title, l) { return l.length ? '<h3 class="s-sub">' + title + '</h3>' + l.map(function (g) { return gameHTML(g, true); }).join('') : ''; }
       return '<div class="card group"><div class="ghead"><span class="lg-badge" style="background:' + L.color + '">' + esc(L.abbr) + '</span><h2>' + esc(f.name) + '</h2><span class="gsub">' + esc(L.name) + '</span></div>' +
         block('Próximos partidos', next) + block('Últimos resultados', last) +
-        '<button class="more" type="button" data-league="' + f.key + '">Ir a ' + esc(L.name) + '</button></div>';
+        (f.href ? '<a class="more" href="' + f.href + '">Ver la página de ' + esc(f.name) + '</a>' : '') + '</div>';
     }).join('');
   }
   function passFilter(g) {
@@ -809,6 +819,8 @@
     if (STANDINGS_KEYS.indexOf(key) < 0) return [];
     return state.standings[key] || null;
   }
+  function teamHref(key, name, id) { return LEAGUES[key].adc ? '#equipo/' + key + '/' + encodeURIComponent(name) : id ? '#equipo/' + key + '/' + id : ''; }
+  function teamLink(key, name, id) { var h = teamHref(key, name, id); return h ? '<a class="tlink" href="' + h + '">' + esc(name) + '</a>' : esc(name); }
   function standingsTable(key, c, big) {
     var isNba = key === 'nba', isAdc = !!LEAGUES[key].adc;
     var form = big && isAdc;
@@ -818,7 +830,7 @@
       '<th scope="col" title="' + (isAdc ? 'Puntos en la tabla' : 'Diferencia con el primero') + '">' + (isAdc ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
       c.rows.map(function (r, i) {
         var cls = !isNba ? '' : i < 6 ? 'po' : i < 10 ? 'pi' : '';
-        return '<tr class="' + cls + '"><td class="seed">' + (i + 1) + '</td><th scope="row">' + esc(r.team) + '</th><td>' + r.w + '</td><td>' + r.l + '</td><td>' + esc(r.pct) + '</td>' +
+        return '<tr class="' + cls + '"><td class="seed">' + (i + 1) + '</td><th scope="row">' + teamLink(key, r.team, r.id) + '</th><td>' + r.w + '</td><td>' + r.l + '</td><td>' + esc(r.pct) + '</td>' +
           (form ? '<td class="hide-s">' + esc(r.pf) + '</td><td class="hide-s">' + esc(r.pc) + '</td><td class="l hide-s">' + formDots(formOf(key, r.team).res.slice(-5)) + '</td>' : '') +
           '<td>' + esc(r.gb) + '</td></tr>';
       }).join('') + '</tbody></table>';
@@ -828,6 +840,142 @@
     return '<span class="dots">' + res.map(function (r) {
       return '<span class="dot ' + (r.win ? 'w' : 'l') + '" title="' + esc((r.win ? 'Ganó ' : 'Perdió ') + r.us + '-' + r.them + (r.home ? ' contra ' : ' en cancha de ') + r.opp) + '">' + (r.win ? 'G' : 'P') + '</span>';
     }).join('') + '</span>';
+  }
+
+  // ---------- página de un equipo ----------
+  var team = { key: null, id: null };
+  function fixPlayer(n) { return String(n || '').replace(/ (Ii|Iii|Iv)$/, function (m) { return m.toUpperCase(); }); }
+  function openTeam(key, id) {
+    if (team.key === key && team.id === id) return;
+    team = { key: key, id: id, all: {}, events: null, roster: null, error: false };
+    if (LEAGUES[key].adc) { if (state.arg) loadArgSquad(team); return; }
+    var me = team, base = ESPN + LEAGUES[key].path + '/teams';
+    var colors = getJSON(base + '?limit=500').then(function (j) {
+      ((((j.sports || [])[0] || {}).leagues || [])[0] || { teams: [] }).teams.forEach(function (t) { if (t.team && t.team.color) espnColor[t.team.id] = t.team.color; });
+    }).catch(function () {});
+    colors.then(function () { return getJSON(base + '/' + encodeURIComponent(id) + '/schedule'); }).then(function (j) {
+      me.info = j.team || {};
+      me.events = (j.events || []).map(function (ev) { return normEvent(ev, key); });
+    }).catch(function () { me.error = true; }).then(function () { if (team === me) renderTeam(); });
+    getJSON(base + '/' + encodeURIComponent(id) + '/roster').then(function (j) {
+      var list = j.athletes || [];
+      if (list[0] && list[0].items) list = list.reduce(function (a, g) { return a.concat(g.items || []); }, []);
+      var c = (j.coach || [])[0];
+      me.coach = c ? [c.firstName, c.lastName].filter(Boolean).join(' ') : '';
+      me.roster = list;
+    }).catch(function () { me.roster = []; }).then(function () { if (team === me) renderTeam(); });
+  }
+  // Plantel argentino: se suman las planillas de los partidos jugados.
+  function loadArgSquad(me) {
+    if (me.squadReq) return;
+    me.squadReq = true;
+    var lg = state.arg.leagues[me.key], P = {}, got = 0;
+    var games = (lg ? lg.games : []).filter(function (x) { return x.hs != null && (x.home === me.id || x.away === me.id) && /\/partido\//.test(x.url || ''); })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    function add(x, bx) {
+      var side = x.home === me.id ? bx.home : bx.away;
+      if (!side || !side.players) return;
+      got++;
+      if (side.coach) me.coach = side.coach;
+      side.players.forEach(function (p) {
+        var n = fixPlayer(p.name), o = P[n] || (P[n] = { name: n, n: p.n, pj: 0, sec: 0, pts: 0, reb: 0, ast: 0, rob: 0, tap: 0, val: 0, t3: 0 });
+        o.n = p.n || o.n;
+        if (p.dnp) return;
+        var m = /(\d+):(\d+)/.exec(p.min || '');
+        o.pj++; o.sec += m ? +m[1] * 60 + +m[2] : 0;
+        ['pts', 'reb', 'ast', 'rob', 'tap', 'val'].forEach(function (k) { o[k] += +p[k] || 0; });
+        o.t3 += +String(p.t3).split('/')[0] || 0;
+      });
+    }
+    // De a cuatro, en orden; primero lo guardado y, si falta, el servidor.
+    var i = 0;
+    function next() {
+      if (i >= games.length) return Promise.resolve();
+      var x = games[i++];
+      return getJSON(boxFile(me.key, x)).then(function (b) { if (b.status !== 'final') throw new Error('parcial'); return b; })
+        .catch(function () { return API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)) : null; })
+        .then(function (b) { if (b && b.home) add(x, b); }).catch(function () {}).then(next);
+    }
+    Promise.all([next(), next(), next(), next()]).then(function () {
+      me.squad = Object.keys(P).map(function (k) { return P[k]; }).filter(function (o) { return o.pj; })
+        .sort(function (a, b) { return b.pts / b.pj - a.pts / a.pj; });
+      me.squadGames = got; me.squadOf = games.length;
+      if (team === me) renderTeam();
+    });
+  }
+  function renderTeam() {
+    var el = $('teamView'), key = team.key, L = LEAGUES[key], adc = !!L.adc;
+    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver</button>';
+    function msg(t) { el.innerHTML = back + '<div class="card empty">' + t + '</div>'; }
+    var games, me, f, pos = null;
+    if (adc) {
+      if (!state.arg) return msg('Cargando el equipo…');
+      loadArgSquad(team);
+      var lg = state.arg.leagues[key];
+      games = (lg ? lg.games : []).filter(function (x) { return x.home === team.id || x.away === team.id; }).map(function (x) { return argNorm(key, x); });
+      if (!games.length) return msg('No encontramos este equipo en la ' + esc(L.name) + '.');
+      me = argTeam(team.id);
+      f = formOf(key, team.id); pos = f.pos;
+    } else {
+      if (team.error) return msg('No pudimos cargar este equipo. Probá de nuevo en un rato.');
+      if (!team.events) return msg('Cargando el equipo…');
+      // Los de hoy se toman de la lista en vivo, que está más al día.
+      var fresh = {}; (state.games[key] || []).forEach(function (g) { fresh[g.eid] = g; });
+      games = team.events.map(function (g) { return fresh[g.eid] || g; });
+      me = { name: team.info.displayName || '', abbr: team.info.abbreviation || '', color: team.info.color || espnColor[team.id] };
+      var res = [];
+      games.forEach(function (g) {
+        if (g.state !== 'post' || g.home.score == null || g.away.score == null || !(g.home.score + g.away.score)) return;
+        var h = String(g.home.id) === String(team.id), us = h ? g.home : g.away, th = h ? g.away : g.home;
+        res.push({ date: gameDay(g), opp: th.name, home: h, us: us.score, them: th.score, win: us.score > th.score });
+      });
+      f = tally(me.name, res);
+      (state.standings[key] || []).forEach(function (c) { c.rows.forEach(function (r, i) { if (String(r.id) === String(team.id)) pos = { pos: i + 1, group: c.name, multi: true }; }); });
+    }
+    games.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var today = ymdDash(dayDate(0));
+    var live = games.filter(function (g) { return g.state === 'in'; });
+    var next = games.filter(function (g) { return g.state === 'pre' && gameDay(g) >= today && g.label !== 'Sin resultado'; });
+    var last = games.filter(function (g) { return g.state === 'post'; }).reverse();
+    var cc = crestColors(me.color);
+    function tile(k, v) { return '<div class="ttile"><span>' + k + '</span><b>' + v + '</b></div>'; }
+    var html = back + '<section class="card pad thead"><div class="thead-top"><span class="crest big" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(me.abbr) + '</span><div><h1>' + esc(me.name) + '</h1>' +
+      '<p>' + '<button type="button" class="link-btn" data-league="' + key + '">' + esc(L.name) + '</button>' + (pos ? ', ' + pos.pos + 'º ' + (pos.multi ? 'en ' + esc(pos.group) : 'en la tabla') : '') + (team.coach ? '. Entrenador: ' + esc(team.coach) : '') + '</p></div></div>' +
+      (f.n ? '<div class="ttiles">' + tile('Ganados y perdidos', f.w + '-' + f.l) + tile('De local', f.hw + '-' + f.hl) + tile('De visitante', f.aw + '-' + f.al) +
+        tile('Puntos por partido', fmt1(f.ppf)) + tile('Le hacen', fmt1(f.ppa)) + tile(f.swin ? 'Triunfos seguidos' : 'Derrotas seguidas', f.streak) + '</div><div class="tform"><span>Últimos 5</span>' + formDots(f.res.slice(-5)) + '</div>' : '') + '</section>';
+    function block(id, title, list, n, none) {
+      if (!list.length && !none) return '';
+      var all = team.all[id];
+      return '<div class="card group"><div class="ghead"><h2>' + title + '</h2></div>' + (list.length ? (all ? list : list.slice(0, n)).map(function (g) { return gameHTML(g, true); }).join('') : '<div class="empty">' + none + '</div>') +
+        (list.length > n && !all ? '<button class="more" type="button" data-tall="' + id + '">Ver los ' + list.length + '</button>' : '') + '</div>';
+    }
+    html += block('live', 'En juego', live, 3) + block('next', 'Próximos partidos', next, 4, 'No hay partidos programados por ahora.') + block('last', 'Resultados', last, 5, 'Todavía no jugó en esta temporada.');
+    html += '<div class="card pad"><div class="card-head"><h2>Plantel</h2></div>' + (adc ? argSquadHTML() : espnSquadHTML()) + '</div>';
+    if (adc) {
+      var also = ADC_KEYS.filter(function (k) { return k !== key && state.arg.leagues[k] && state.arg.leagues[k].games.some(function (x) { return x.home === team.id || x.away === team.id; }); });
+      if (also.length) html += '<div class="card pad talso"><b>' + esc(me.name) + ' también juega en</b> ' + also.map(function (k) { return '<a href="' + teamHref(k, team.id) + '">' + esc(LEAGUES[k].name) + '</a>'; }).join(', ') + '</div>';
+    }
+    el.innerHTML = html;
+  }
+  function argSquadHTML() {
+    if (!team.squad) return '<p class="muted">Sumando las planillas de la temporada…</p>';
+    if (!team.squad.length) return '<p class="muted">Todavía no hay planillas de este equipo.</p>';
+    var cols = [['PJ', 'Partidos jugados'], ['MIN', 'Minutos por partido'], ['PTS', 'Puntos por partido'], ['REB', 'Rebotes por partido'], ['AST', 'Asistencias por partido'], ['ROB', 'Robos por partido'], ['TAP', 'Tapones por partido'], ['3P', 'Triples por partido'], ['VAL', 'Valoración por partido']];
+    return '<div class="scroll"><table class="t box-t sq-t"><thead><tr><th scope="col" class="l pl">Jugador</th>' + cols.map(function (c) { return '<th scope="col" title="' + c[1] + '">' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      team.squad.map(function (p) {
+        var a = function (v) { return fmt1(v / p.pj); };
+        return '<tr><th scope="row" class="l pl"><span class="pn">' + esc(p.name) + '</span><span class="pp">#' + esc(p.n) + '</span></th><td>' + p.pj + '</td><td>' + a(p.sec / 60) + '</td><td class="pts">' + a(p.pts) + '</td><td>' + a(p.reb) + '</td><td>' + a(p.ast) + '</td><td>' + a(p.rob) + '</td><td>' + a(p.tap) + '</td><td>' + a(p.t3) + '</td><td>' + a(p.val) + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="muted small">Promedios por partido, con ' + (team.squadGames < team.squadOf ? team.squadGames + ' de ' : '') + gp(team.squadOf, 'planilla', 'planillas') + ' de la temporada. Incluye a los que ya no están en el equipo.</p>';
+  }
+  var POS_ES = { G: 'Base o escolta', PG: 'Base', SG: 'Escolta', F: 'Alero', SF: 'Alero', PF: 'Ala-pivote', C: 'Pivote' };
+  function espnSquadHTML() {
+    if (!team.roster) return '<p class="muted">Cargando el plantel…</p>';
+    if (!team.roster.length) return '<p class="muted">No pudimos cargar el plantel.</p>';
+    return '<table class="t sq-t"><thead><tr><th scope="col" class="l" style="width:12%">#</th><th scope="col" class="l">Jugador</th><th scope="col" class="l">Puesto</th><th scope="col">Altura</th><th scope="col" class="hide-s">Edad</th></tr></thead><tbody>' +
+      team.roster.map(function (a) {
+        var h = /(\d+)'\s*(\d+)?/.exec(a.displayHeight || ''), pa = (a.position || {}).abbreviation || '';
+        return '<tr><td class="seed">' + esc(a.jersey || '-') + '</td><th scope="row">' + esc(a.displayName) + '</th><td class="l">' + esc(POS_ES[pa] || pa || '-') + '</td><td>' + (h ? ((+h[1] * 30.48 + (+h[2] || 0) * 2.54) / 100).toFixed(2).replace('.', ',') : '-') + '</td><td class="hide-s">' + esc(a.age || '-') + '</td></tr>';
+      }).join('') + '</tbody></table>';
   }
 
   // ---------- sección Ligas: todas las ligas para entrar a cada una ----------
@@ -970,7 +1118,7 @@
 
   // Las bajas de la NBA se ven solo adentro de la NBA: en su página o en la ficha de un partido de la NBA.
   function toggleOuts() {
-    $('outsCard').hidden = !(state.view === 'game' ? detail.key === 'nba' : state.view === 'scores' && state.league === 'nba');
+    $('outsCard').hidden = !(state.view === 'game' ? detail.key === 'nba' : state.view === 'team' ? team.key === 'nba' : state.view === 'scores' && state.league === 'nba');
   }
   function renderOuts() {
     toggleOuts();
@@ -1196,7 +1344,7 @@
   function renderArgDetail() {
     var el = $('gameView');
     var key = detail.key, L = LEAGUES[key];
-    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver a los partidos</button>';
+    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver</button>';
     if (!state.arg) { el.innerHTML = back + '<div class="card empty">Cargando la ficha…</div>'; return; }
     var p = String(detail.eid).split('|');
     if (p.length === 3) { p[1] = canon(p[1]); p[2] = canon(p[2]); }
@@ -1214,7 +1362,7 @@
       var cc = crestColors(t.color);
       var sub = (t.home ? 'Local' : 'Visitante') + (f.n ? ', ' + f.w + '-' + f.l : '') + (f.pos ? ', ' + f.pos.pos + 'º' : '');
       return '<div class="dteam ' + cls + '"><span class="crest" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(t.abbr) + '</span>' +
-        '<div><div class="hname">' + esc(t.name) + '</div><div class="hsub">' + esc(sub) + '</div></div></div>';
+        '<div><div class="hname">' + teamLink(key, t.name) + '</div><div class="hsub">' + esc(sub) + '</div></div></div>';
     }
     var live = !post && bx && bx.home.totals;
     var score = post ? x.hs + ' - ' + x.as : live ? bx.home.totals.pts + ' - ' + bx.away.totals.pts : esc(x.time || 'A conf.');
@@ -1318,7 +1466,7 @@
     if (LEAGUES[detail.key] && LEAGUES[detail.key].adc) return renderArgDetail();
     var el = $('gameView');
     var L = LEAGUES[detail.key] || {};
-    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver a los partidos</button>';
+    var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver</button>';
     if (detail.error) { el.innerHTML = back + '<div class="card empty">No pudimos cargar la ficha de este partido. Probá de nuevo en un rato.</div>'; return; }
     var j = detail.data;
     if (!j) { el.innerHTML = back + '<div class="card empty">Cargando la ficha…</div>'; return; }
@@ -1334,7 +1482,7 @@
     function side(t, c, cls) {
       var cc = crestColors(t.color);
       return '<div class="dteam ' + cls + '"><span class="crest" style="background:' + cc.bg + ';color:' + cc.fg + '">' + esc(t.abbr) + '</span>' +
-        '<div><div class="hname">' + esc(t.name) + '</div><div class="hsub">' + (t.home ? 'Local' : 'Visitante') + (t.record ? ', ' + esc(t.record) : '') + '</div></div></div>';
+        '<div><div class="hname">' + teamLink(detail.key, t.name, t.id) + '</div><div class="hsub">' + (t.home ? 'Local' : 'Visitante') + (t.record ? ', ' + esc(t.record) : '') + '</div></div></div>';
     }
     var recOf = function (c) { var r = (c.record || [])[0]; return r ? (r.summary || r.displayValue || '') : ''; };
     g.home.record = g.home.record || recOf(home); g.away.record = g.away.record || recOf(away);
@@ -1444,10 +1592,24 @@
 
   function route(e) {
     var m = /^#partido\/([a-z]+)\/([^/]+)$/.exec(location.hash);
-    var wasGame = state.view === 'game', y = 0;
-    if (m && !wasGame) state.backY = window.scrollY;
-    if (m) state.fromList = !wasGame && !!e;       // se llegó tocando un partido en una lista de la página
-    else if (wasGame && state.fromList) y = state.backY || 0;
+    var tm = /^#equipo\/([a-z]+)\/([^/]+)$/.exec(location.hash);
+    if (tm && !(LEAGUES[tm[1]] && LEAGUES[tm[1]].live)) tm = null;
+    // Cada página guarda su lugar en el historial: así "Volver" nunca sale del sitio y se recupera el scroll.
+    var y = 0;
+    if (e) state.ys[state.depth] = window.scrollY;
+    if (history.state && history.state.d != null) { state.depth = history.state.d; y = state.ys[state.depth] || 0; }
+    else { state.depth = e ? state.depth + 1 : 0; history.replaceState({ d: state.depth }, ''); }
+    if (tm) {
+      clearTimeout(detail.timer); detail.eid = null;
+      openTeam(tm[1], LEAGUES[tm[1]].adc ? canon(decodeURIComponent(tm[2])) : decodeURIComponent(tm[2]));
+      if (STANDINGS_KEYS.indexOf(tm[1]) >= 0 && state.stLeague !== tm[1]) {
+        state.stLeague = tm[1]; state.conf = 0; renderStandings();
+      }
+      if (!LEAGUES[tm[1]].adc && STANDINGS_KEYS.indexOf(tm[1]) >= 0 && state.standings[tm[1]] === undefined) { state.standings[tm[1]] = null; loadStandings(tm[1]).then(renderAll); }
+      state.view = 'team';
+      renderView(); renderLeague(); window.scrollTo(0, y);
+      return;
+    }
     if (m && ADC_KEYS.indexOf(m[1]) >= 0) {
       if (detail.key !== m[1] || detail.eid !== decodeURIComponent(m[2])) {
         clearTimeout(detail.timer);
@@ -1483,8 +1645,18 @@
     window.scrollTo(0, y);
   }
 
+  function pageTitle() {
+    var t = '';
+    if (state.view === 'team') { var h = document.querySelector('#teamView h1'); t = h ? h.textContent : ''; }
+    else if (state.view === 'game') t = Array.prototype.map.call(document.querySelectorAll('#gameView .hname'), function (n) { return n.textContent; }).join(' - ');
+    else if (state.view === 'scores' && state.league !== 'all') t = LEAGUES[state.league].name;
+    document.title = t ? t + ' | Tablero Final' : 'Tablero Final: resultados de básquet en vivo';
+  }
   function renderView() {
     $('gameView').hidden = state.view !== 'game';
+    $('teamView').hidden = state.view !== 'team';
+    if (state.view === 'team') renderTeam();
+    pageTitle();
     $('scoresView').hidden = state.view !== 'scores';
     $('newsView').hidden = state.view !== 'news';
     $('leaguesView').hidden = state.view !== 'leagues';
@@ -1516,9 +1688,10 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.back) { if (state.fromList) history.back(); else location.hash = '#liga/' + detail.key; return; }
+    if (b.dataset.back) { if (state.depth > 0) history.back(); else location.hash = '#liga/' + (state.view === 'team' ? team.key : detail.key); return; }
+    if (b.dataset.tall) { team.all[b.dataset.tall] = true; renderTeam(); return; }
     if (b.dataset.dteam != null) { detail.team = +b.dataset.dteam; renderDetail(); return; }
-    if (b.dataset.view) { if (/^#partido/.test(location.hash)) history.replaceState(null, '', listURL()); clearSearch(); renderHero(); renderGames(); state.view = b.dataset.view; renderLeague(); renderView(); window.scrollTo(0, 0); return; }
+    if (b.dataset.view) { if (/^#(partido|equipo)/.test(location.hash)) history.replaceState({ d: state.depth }, '', listURL()); clearSearch(); renderHero(); renderGames(); state.view = b.dataset.view; renderLeague(); renderView(); window.scrollTo(0, 0); return; }
     if (b.dataset.ntag) { state.newsTag = b.dataset.ntag; renderNews(); return; }
     if (b.dataset.st) {
       state.stLeague = b.dataset.st; state.conf = 0; renderStandings();
@@ -1526,7 +1699,7 @@
       return;
     }
     if (b.dataset.league) {
-      if (/^#partido/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+      if (/^#(partido|equipo)/.test(location.hash)) history.replaceState({ d: state.depth }, '', location.pathname + location.search);
       clearSearch();
       state.league = b.dataset.league; state.view = 'scores'; state.ltab = 'res'; state.lconf = 0;
       if (STANDINGS_KEYS.indexOf(state.league) >= 0) {
@@ -1534,7 +1707,7 @@
         if (!LEAGUES[state.league].adc && state.standings[state.league] === undefined) { state.standings[state.league] = null; loadStandings(state.league).then(renderAll); }
       }
       var h = state.league === 'all' ? '' : '#liga/' + state.league;
-      if (location.hash !== h) history.pushState(null, '', h || location.pathname + location.search);
+      if (location.hash !== h) history.pushState({ d: ++state.depth }, '', h || location.pathname + location.search);
       renderAll(); renderView(); window.scrollTo(0, 0); return;
     }
     if (b.dataset.ltab) { state.ltab = b.dataset.ltab; state.lconf = 0; renderLeague(); if (b.classList.contains('more') || b.classList.contains('link-btn')) window.scrollTo(0, 0); return; }
@@ -1552,7 +1725,7 @@
       var reload = state.offset !== 0;
       clearSearch();
       state.offset = 0; state.filter = 'live'; state.league = 'all'; state.view = 'scores';
-      if (location.hash) history.pushState(null, '', location.pathname + location.search);
+      if (location.hash) history.pushState({ d: ++state.depth }, '', location.pathname + location.search);
       window.scrollTo(0, 0);
       if (reload) { state.games = {}; renderAll(); loadDay(); } else renderAll();
     }
@@ -1560,7 +1733,7 @@
   $('q').addEventListener('input', function (e) { 
     state.q = e.target.value.trim();
     if (searching() && state.view !== 'scores') {
-      if (/^#partido/.test(location.hash)) history.replaceState(null, '', listURL());
+      if (/^#(partido|equipo)/.test(location.hash)) history.replaceState({ d: state.depth }, '', listURL());
       state.view = 'scores'; renderView();
     }
     renderHero(); renderGames(); renderLeague();
