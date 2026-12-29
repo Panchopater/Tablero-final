@@ -47,4 +47,5 @@ for (const k of ['acb', 'lub']) {
     }
   } catch (e) { console.log('PRUEBA', k, e.message); }
 }
+for (const q of ['ita&r=13', 'pol&r=13', 'ger&r=14']) { const f = await j('/jornada?liga=' + q); console.log('PRUEBA jornada', q, f.s, JSON.stringify(f.d || f.raw).slice(0, 220)); }
 process.exit(bad ? 1 : 0);

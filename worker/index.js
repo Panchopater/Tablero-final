@@ -3,6 +3,7 @@
 // así la página no depende de los horarios de GitHub. Rutas (todas GET, responden JSON):
 //   /vivo?liga=ln|la|lfa|ldd   partidos desde dos días atrás hasta dos adelante
 //   /tabla?liga=ln|la|lfa|ldd  tablas de posiciones
+//   /jornada?liga=tur&r=N          resultados de una jornada (TheSportsDB)
 //   /planilla?liga=acb|lub&id=N  planilla y vivo de la ACB y la Liga Uruguaya
 //   /ficha?url=<link oficial>  planilla de un partido: estado (vivo o final), cuartos y jugadores
 import { BASE, LEAGUES, get, parseGames, fixtureURL, tables, parseFicha } from '../scripts/adc.mjs';
@@ -47,6 +48,16 @@ async function ficha(raw) {
   return json(f, f.status === 'final' ? 86400 : 30);
 }
 
+// Resultados de una jornada de las ligas de TheSportsDB: [código, local, visitante] de los terminados.
+async function jornada(key, r) {
+  if (!DB[key] || !/^\d{1,2}$/.test(r || '')) return json({ error: 'Jornada inválida' }, 3600, 400);
+  const res = await fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=${DB[key]}&r=${r}&s=2026-2027`, { headers: { 'User-Agent': 'TableroFinalBot/1.0 (+https://panchopater.github.io/Tablero-final/)' } });
+  if (!res.ok) return json({ games: [], error: 'HTTP ' + res.status }, 120);
+  const games = ((await res.json()) || {}).events || [];
+  return json({ games: games.filter((e) => /^(FT|AOT|AET)$|finished/i.test(e.strStatus || '') && +e.intHomeScore !== +e.intAwayScore).map((e) => [+e.idEvent, +e.intHomeScore, +e.intAwayScore]) }, 600);
+}
+const DB = { tur: 4475, ita: 4433, ger: 4441, fra: 4423, gre: 4452, ltu: 4478, isr: 4474, pol: 4578, lfe: 5486, jpn: 4977, cba: 4442, nbl: 4434 };
+
 async function planilla(key, id) {
   if (!BOX[key] || !/^\d{3,9}$/.test(id || '')) return json({ error: 'Partido inválido' }, 3600, 400);
   const f = await BOX[key](id);
@@ -71,6 +82,8 @@ export default {
         res = url.pathname === '/vivo' ? await vivo(key) : await tabla(key);
       } else if (url.pathname === '/ficha') {
         res = await ficha(url.searchParams.get('url') || '');
+      } else if (url.pathname === '/jornada') {
+        res = await jornada(key, url.searchParams.get('r'));
       } else if (url.pathname === '/planilla') {
         res = await planilla(key, url.searchParams.get('id'));
       } else if (url.pathname === '/') {

@@ -549,19 +549,15 @@
         var id = k + n;
         if (asked >= 5 || now - (dbAt[id] || 0) < 600000) return;
         asked++; dbAt[id] = now;
-        jobs.push(getJSON('https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=' + DB_ID[k] + '&r=' + n + '&s=2026-2027').then(function (j) {
+        jobs.push(getJSON(API + '/jornada?liga=' + k + '&r=' + n).then(function (j) {
           var by = {};
           el[k].games.forEach(function (x) { by[x.code] = x; });
-          (j.events || []).forEach(function (e) {
-            var x = by[e.idEvent], hs = parseInt(e.intHomeScore, 10), as = parseInt(e.intAwayScore, 10);
-            if (x && x.hs == null && hs >= 0 && as >= 0 && hs !== as && /^(FT|AOT|AET)$|finished/i.test(e.strStatus || '')) settle(k, x, hs, as);
-          });
+          (j.games || []).forEach(function (e) { if (by[e[0]]) settle(k, by[e[0]], e[1], e[2]); });
         }).catch(function () {}));
       });
     });
     return Promise.all(jobs);
   }
-  var DB_ID = { tur: 4475, ita: 4433, ger: 4441, fra: 4423, gre: 4452, ltu: 4478, isr: 4474, pol: 4578, lfe: 5486, jpn: 4977, cba: 4442, nbl: 4434 };
   // Terminó un partido que los datos guardados todavía no tienen: se anota el resultado y se suma en la tabla.
   function settle(k, x, hs, as) {
     if (x.hs != null) return;
