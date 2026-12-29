@@ -1,0 +1,36 @@
+name: Euroliga
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/euroliga.mjs', '.github/workflows/euroliga.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: euroliga
+  cancel-in-progress: false
+
+jobs:
+  euroliga:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/euroliga.mjs
+      - name: Guardar
+        run: |
+          if [ -n "$(git status --porcelain data/euroliga.json)" ]; then
+            git config user.name "tablero-final-bot"
+            git config user.email "tablero-final-bot@users.noreply.github.com"
+            git add data/euroliga.json
+            git commit -m "Actualizar Euroliga y EuroCup"
+            git pull --rebase origin main
+            git push
+          fi
