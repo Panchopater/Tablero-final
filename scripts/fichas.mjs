@@ -42,7 +42,7 @@ async function main() {
   }
   // Primero lo que se está jugando y lo más reciente.
   todo.sort((a, b) => (b.fresh - a.fresh) || (b.when - a.when));
-  let done = 0, saved = 0;
+  let done = 0, saved = 0, refused = 0;
   for (const t of todo.slice(0, MAX_PER_RUN)) {
     try {
       const r = await fetch(t.g.url, { headers: UA });
@@ -54,7 +54,12 @@ async function main() {
         await writeFile(`data/partidos/${t.key}/${t.file}`, JSON.stringify(f) + '\n');
         saved++;
       }
-    } catch (e) { console.warn(t.key, t.file, e.message); }
+      refused = 0;
+    } catch (e) {
+      console.warn(t.key, t.file, e.message);
+      // Si el sitio de la liga rechaza los pedidos, se corta acá y se prueba en la próxima corrida.
+      if (/HTTP (403|429)/.test(e.message) && ++refused >= 3) { console.warn('El sitio de la liga está rechazando los pedidos: se corta.'); break; }
+    }
     await sleep(PAUSE_MS);
   }
   if (done === 0 && todo.length) { console.error('No se pudo leer ninguna ficha.'); process.exitCode = 1; }
