@@ -8,7 +8,8 @@ async function page(hash, vp) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => say('ERROR JS', e.message));
   p.on('response', (r) => { if (r.status() >= 400) say('RESPUESTA', r.status(), r.url().slice(0, 140)); });
-  p.on('requestfailed', (r) => say('FALLO', r.url().slice(0, 140), r.failure()?.errorText));
+  // ESPN no le responde a las máquinas de GitHub: la NBA hay que mirarla en un navegador común.
+  p.on('requestfailed', (r) => { if (!r.url().includes('espn.com')) say('FALLO', r.url().slice(0, 140), r.failure()?.errorText); });
   await p.goto(URL + hash); await p.waitForTimeout(9000);
   return p;
 }
@@ -25,8 +26,7 @@ if (await p.locator('.game.live').count()) {
   const f = await page(h); say('ficha en vivo', (await f.innerText('#gameView')).replace(/\s+/g, ' ').slice(0, 400)); await f.screenshot({ path: 'salida/ficha-vivo.png' });
 }
 await p.click('#days [data-offset="-1"]'); await p.waitForTimeout(6000); (await rows(p)).slice(0, 14).forEach((x) => say('ayer', x));
-const t = await page('#equipo/nba/2'); say('equipo NBA', (await t.innerText('#teamView')).replace(/\s+/g, ' ').slice(0, 900)); await t.screenshot({ path: 'salida/equipo-nba.png', fullPage: true });
-const g = await t.locator('#teamView a.game.fin').first().getAttribute('href');
-const n = await page(g); say('ficha NBA', (await n.innerText('#gameView')).replace(/\s+/g, ' ').slice(0, 500)); await n.screenshot({ path: 'salida/ficha-nba.png' });
+const t = await page('#equipo/ln/Boca'); say('equipo', (await t.innerText('#teamView')).replace(/\s+/g, ' ').slice(0, 700));
+say('plantel', (await t.locator('.sq-t tbody tr').count()) + ' jugadores');
 const d = await page('', { width: 1360, height: 900 }); await d.screenshot({ path: 'salida/inicio-compu.png' });
 await b.close();
