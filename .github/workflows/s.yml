@@ -1,5 +1,5 @@
 name: Sonda ligas
-on: { push: { branches: [sonda5] } }
+on: { push: { branches: [sonda6] } }
 jobs:
   s:
     runs-on: ubuntu-latest
