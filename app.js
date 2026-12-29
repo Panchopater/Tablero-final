@@ -28,8 +28,8 @@
     nbb:    { name: 'NBB', abbr: 'NBB', sub: 'Brasil' },
     mex:    { name: 'LNBP', abbr: 'MEX', sub: 'México' },
     bsn:    { name: 'BSN', abbr: 'BSN', sub: 'Puerto Rico' },
-    eur:    { name: 'Euroliga', abbr: 'EL', sub: 'Europa' },
-    ecup:   { name: 'EuroCup', abbr: 'EC', sub: 'Europa' },
+    eur:    { name: 'Euroliga', abbr: 'EL', sub: 'Europa', adc: true, el: 'E2026', period: 'C', reg: 4 },
+    ecup:   { name: 'EuroCup', abbr: 'EC', sub: 'Europa', adc: true, el: 'U2026', period: 'C', reg: 4 },
     bcle:   { name: 'Champions League', abbr: 'BCL', sub: 'FIBA Europa' },
     acb:    { name: 'Liga ACB', abbr: 'ACB', sub: 'España' },
     ita:    { name: 'Lega Serie A', abbr: 'ITA', sub: 'Italia' },
@@ -56,13 +56,14 @@
     ['Femenino', ['wnba', 'ncaaw', 'elw', 'lfe']],
     ['Selecciones', ['fiba']]
   ];
-  var CHIP_ORDER = ['nba', 'ln', 'la', 'lfa', 'ldd', 'fed', 'gl', 'wnba', 'ncaa', 'ncaaw', 'eur', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'ecup', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
+  var CHIP_ORDER = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'fed', 'gl', 'wnba', 'ncaa', 'ncaaw', 'acb', 'bcl', 'lsb', 'lub', 'chi', 'nbb', 'mex', 'bsn', 'bcle', 'ita', 'tur', 'gre', 'fra', 'ger', 'aba', 'ltu', 'elw', 'lfe', 'cba', 'nbl', 'jpn', 'fiba'];
   var ESPN_KEYS = ['nba', 'gl', 'ncaa', 'wnba', 'ncaaw'];
   var ADC_KEYS = ['ln', 'la', 'lfa', 'ldd'];
-  var LIVE_KEYS = ['nba', 'ln', 'la', 'lfa', 'ldd', 'gl', 'ncaa', 'wnba', 'ncaaw'];   // ligas con datos conectados, en el orden en que se muestran
-  ADC_KEYS.forEach(function (k) { LEAGUES[k].live = true; });
+  var EL_KEYS = ['eur', 'ecup'];   // usan el mismo formato que las argentinas ("adc"), con otra fuente
+  var LIVE_KEYS = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'gl', 'ncaa', 'wnba', 'ncaaw'];   // ligas con datos conectados, en el orden en que se muestran
+  ADC_KEYS.concat(EL_KEYS).forEach(function (k) { LEAGUES[k].live = true; });
 
-  var STANDINGS_KEYS = ['nba', 'ln', 'la', 'lfa', 'ldd', 'gl', 'wnba'];
+  var STANDINGS_KEYS = ['nba', 'ln', 'la', 'eur', 'lfa', 'ldd', 'ecup', 'gl', 'wnba'];
 
   // Palabras para mostrar las noticias de cada liga que todavía no tiene resultados conectados.
   var KEYWORDS = {
@@ -262,15 +263,15 @@
   }
   function cleanGroup(name) {
     return String(name || '').replace(/SERIE REGULAR · /i, '').replace(/^SERIE REGULAR$/i, 'Fase regular').replace(/ \| /g, ', ').replace(/ · /g, ', ')
-      .toLowerCase().replace(/^\S/, function (m) { return m.toUpperCase(); });
+      .toLowerCase().replace(/^\S/, function (m) { return m.toUpperCase(); }).replace(/(Grupo) ([a-z])$/i, function (m, g, l) { return g + ' ' + l.toUpperCase(); });
   }
   // Índice de la temporada de una liga argentina: resultados de cada equipo y su lugar en la tabla.
-  var argIdx = {};
+  var argIdx = {}, argRev = 0, argIdxRev = -1;
   function argIndex(key) {
     var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
     if (!lg) return null;
-    var ck = key + '|' + (state.arg.updated || '') + '|' + (state.arg.rev || 0);
-    if (argIdx[ck]) return argIdx[ck];
+    if (argIdxRev !== argRev) { argIdx = {}; argIdxRev = argRev; }
+    if (argIdx[key]) return argIdx[key];
     var teams = {};
     function T(n) { return teams[n] || (teams[n] = []); }
     lg.games.forEach(function (x) {
@@ -283,7 +284,7 @@
     (lg.tables || []).forEach(function (t) {
       t.rows.forEach(function (r, i) { if (!pos[r.team]) pos[r.team] = { pos: r.pos || i + 1, group: cleanGroup(t.name), of: t.rows.length, multi: (lg.tables || []).length > 1 }; });
     });
-    return (argIdx[ck] = { teams: teams, pos: pos, games: lg.games });
+    return (argIdx[key] = { teams: teams, pos: pos, games: lg.games });
   }
   // Cómo viene un equipo hasta una fecha (sin contar ese día, salvo que inclusive sea true).
   function formOf(key, team, until, inclusive) {
@@ -316,7 +317,7 @@
     var lv = live[key + '|' + x.date + '|' + x.home + '|' + x.away];
     if (lv && lv.status === 'vivo' && now < lv.until) {
       x = Object.assign({}, x, { hs: lv.hs, as: lv.as });
-      st = 'in'; cls = 'live'; label = lv.periods && lv.periods.length ? (lv.periods.length <= 4 ? lv.periods.length + 'C' : 'Suplementario') : 'En juego';
+      st = 'in'; cls = 'live'; label = lv.label || (lv.periods && lv.periods.length ? (lv.periods.length <= 4 ? lv.periods.length + 'C' : 'Suplementario') : 'En juego');
     }
     else if (x.hs != null || (lv && lv.status === 'final')) {
       if (x.hs == null) x = Object.assign({}, x, { hs: lv.hs, as: lv.as });
@@ -349,8 +350,8 @@
   function loadArg() {
     return getJSON('data/argentina.json?t=' + Math.floor(Date.now() / 120000)).then(function (j) {
       Object.keys(j.leagues || {}).forEach(function (k) { canonGames(j.leagues[k].games || []); canonTables(j.leagues[k].tables || []); });
-      state.arg = j;
-    }).catch(function () { state.arg = state.arg || { leagues: {} }; })
+      state.arg = j; attachEl();
+    }).catch(function () { state.arg = state.arg || { leagues: {} }; attachEl(); })
       .then(function () { if (API) return loadArgLive(); });
   }
   function gameStart(x) { return x.time ? Date.parse(x.date + 'T' + x.time + ':00-03:00') : null; }
@@ -367,7 +368,7 @@
       });
     }
     if (tables && tables.length) lg.tables = canonTables(tables);
-    state.arg.rev = (state.arg.rev || 0) + 1;
+    argRev++;
   }
   function loadArgLive() {
     var withTables = Date.now() - tablaAt > 300000;
@@ -403,7 +404,108 @@
         }));
       });
     });
-    return Promise.all(jobs).then(function () { state.arg.rev = (state.arg.rev || 0) + 1; });
+    return Promise.all(jobs).then(function () { argRev++; });
+  }
+
+  // ---------- Euroliga y EuroCup: la temporada la guarda el bot (data/euroliga.json); el vivo y las planillas salen de la fuente oficial ----------
+  var EL_LIVE = 'https://live.euroleague.net/api/';
+  var el = {}, elClubs = {}, elAt = 0, elJob = null, elTableAt = 0;
+  function argOn(key) { return !!state.arg && (!LEAGUES[key].el || !!el[key]); }
+  function hasBox(x) { return !!x.code || /\/partido\//.test(x.url || ''); }
+  function attachEl() {
+    if (state.arg) EL_KEYS.forEach(function (k) { if (el[k]) state.arg.leagues[k] = el[k]; });
+    argRev++;
+  }
+  function loadEl() {
+    if (elJob) return elJob;
+    var base = Date.now() - elAt < 600000 ? Promise.resolve() : getJSON('data/euroliga.json?t=' + Math.floor(Date.now() / 120000)).then(function (j) {
+      elAt = Date.now(); elClubs = j.clubs || {};
+      Object.keys(elClubs).forEach(function (c) { var t = elClubs[c]; CLUBS[t[0]] = [t[1], t[2] || undefined]; });
+      EL_KEYS.forEach(function (k) { el[k] = j.leagues[k] || { games: [], tables: [] }; delete state.errors[k]; });
+    }).catch(function () { EL_KEYS.forEach(function (k) { if (!el[k]) { el[k] = { games: [], tables: [] }; state.errors[k] = true; } }); });
+    elJob = base.then(function () { attachEl(); return loadElLive(); }).then(attachEl).then(function () { elJob = null; });
+    return elJob;
+  }
+  // Los que ya empezaron y todavía no figuran con resultado se preguntan de a uno.
+  function loadElLive() {
+    var now = Date.now(), jobs = [], ended = {};
+    EL_KEYS.forEach(function (k) {
+      el[k].games.forEach(function (x) {
+        var st = gameStart(x);
+        if (!st || x.hs != null || now < st || now > st + 48 * 3600e3) return;
+        jobs.push(getJSON(EL_LIVE + 'Header?gamecode=' + x.code + '&seasoncode=' + LEAGUES[k].el).then(function (h) {
+          var hs = +h.ScoreA || 0, as = +h.ScoreB || 0, ps = elPeriods(h);
+          if (!h.Live && !(hs + as)) return;
+          var final = !h.Live && hs !== as && parseInt(h.GameTime, 10) >= 40;
+          live[k + '|' + x.date + '|' + x.home + '|' + x.away] = { status: final ? 'final' : 'vivo', until: st + 4 * 3600e3, hs: hs, as: as, periods: ps, label: elLabel(h, ps) };
+          if (final) { x.hs = hs; x.as = as; ended[k] = x.round; }
+        }).catch(function () {}));
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      var ks = Object.keys(ended);
+      if (!ks.length || now - elTableAt < 60000) return;
+      elTableAt = now;
+      // Terminó uno que el bot todavía no guardó: se pide la tabla al día.
+      return Promise.all(ks.map(function (k) {
+        return getJSON('https://api-live.euroleague.net/v3/competitions/' + LEAGUES[k].el[0] + '/seasons/' + LEAGUES[k].el + '/rounds/' + ended[k] + '/basicstandings').then(function (j) {
+          var row = {};
+          (j.teams || []).forEach(function (t) { var c = elClubs[t.club.code]; if (c) row[c[0]] = { team: c[0], pos: t.position, pg: t.gamesWon, pp: t.gamesLost, pf: t.pointsFor, pc: t.pointsAgainst, pts: t.pointsDifference }; });
+          el[k].tables.forEach(function (t) {
+            if (t.rows.every(function (r) { return row[r.team]; })) t.rows = t.rows.map(function (r) { return row[r.team]; }).sort(function (a, b) { return a.pos - b.pos; });
+          });
+        }).catch(function () {});
+      }));
+    });
+  }
+  // El encabezado trae el acumulado al final de cada cuarto: se pasa a puntos por cuarto.
+  function elPeriods(h) {
+    var out = [], pa = 0, pb = 0;
+    [1, 2, 3, 4].forEach(function (q) {
+      var a = +h['ScoreQuarter' + q + 'A'] || 0, b = +h['ScoreQuarter' + q + 'B'] || 0;
+      if (a < pa || b < pb || a + b === pa + pb) return;
+      out.push([a - pa, b - pb]); pa = a; pb = b;
+    });
+    var ea = (+h.ScoreA || 0) - pa, eb = (+h.ScoreB || 0) - pb;
+    if (ea + eb > 0 && ea >= 0 && eb >= 0) out.push([ea, eb]);
+    return out;
+  }
+  function elLabel(h, ps) {
+    var q = parseInt(h.Quarter, 10) || ps.length, c = String(h.RemainingPartialTime || '').trim();
+    if (!q) return 'En juego';
+    if (/^0?0:00$/.test(c)) return q === 2 ? 'Entretiempo' : 'Fin ' + (q > 4 ? 'TS' : q + 'C');
+    return (q > 4 ? 'TS' : q + 'C') + (/^\d+:\d\d$/.test(c) ? ' ' + c.replace(/^0(\d:)/, '$1') : '');
+  }
+  // "BUTLER, JARED" -> "Jared Butler"
+  function elName(n) {
+    var p = String(n || '').split(',').map(function (x) { return x.trim(); });
+    return [p[1], p[0]].filter(Boolean).join(' ').toLowerCase().replace(/(^|[\s'.-])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/\bMc(\S)/g, function (m, a) { return 'Mc' + a.toUpperCase(); }).replace(/ (Ii|Iii|Iv)$/, function (m) { return m.toUpperCase(); });
+  }
+  var elBoxes = {};
+  // Planilla de la Euroliga con la forma de las argentinas.
+  function elBox(key, x) {
+    var id = key + x.code;
+    if (elBoxes[id]) return Promise.resolve(elBoxes[id]);
+    return getJSON(EL_LIVE + 'Boxscore?gamecode=' + x.code + '&seasoncode=' + LEAGUES[key].el).then(function (j) {
+      if (!j || !j.Stats || j.Stats.length < 2) throw new Error('sin planilla');
+      function line(p) {
+        return { pts: +p.Points || 0, reb: +p.TotalRebounds || 0, ast: +p.Assistances || 0, rob: +p.Steals || 0, per: +p.Turnovers || 0, tap: +p.BlocksFavour || 0, mm: +p.Plusminus || 0,
+          t2: (p.FieldGoalsMade2 || 0) + '/' + (p.FieldGoalsAttempted2 || 0), t3: (p.FieldGoalsMade3 || 0) + '/' + (p.FieldGoalsAttempted3 || 0), tl: (p.FreeThrowsMade || 0) + '/' + (p.FreeThrowsAttempted || 0),
+          ro: +p.OffensiveRebounds || 0, rd: +p.DefensiveRebounds || 0, fp: +p.FoulsCommited || 0, val: +p.Valuation || 0 };
+      }
+      function side(s) {
+        return { coach: elName(s.Coach), totals: line(s.totr || {}), players: (s.PlayersStats || []).map(function (p) {
+          var o = line(p); o.n = String(p.Dorsal || '').trim(); o.name = elName(p.Player); o.st = p.IsStarter ? 1 : 0; o.min = String(p.Minutes || '').trim(); o.dnp = !/\d:\d/.test(o.min); return o;
+        }) };
+      }
+      var flip = ((((j.Stats[1].PlayersStats || [])[0] || {}).Team || '').trim() === x.hc) ? 1 : 0, Q = j.ByQuarter || [], ks = ['Quarter1', 'Quarter2', 'Quarter3', 'Quarter4', 'Extra1', 'Extra2', 'Extra3', 'Extra4', 'Extra5'];
+      var b = { home: side(j.Stats[flip]), away: side(j.Stats[1 - flip]), periods: Q.length < 2 ? [] : ks.filter(function (q) { return Q[0][q] != null; }).map(function (q) { return [+Q[flip][q] || 0, +Q[1 - flip][q] || 0]; }) };
+      var ended = x.hs != null || (!j.Live && b.home.totals.pts !== b.away.totals.pts && Date.now() > gameStart(x) + 100 * 60000);
+      b.status = ended ? 'final' : 'vivo';
+      if (ended) elBoxes[id] = b;
+      return b;
+    });
   }
   function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
 
@@ -426,7 +528,16 @@
       clearTimeout(paintTimer);
       paintTimer = setTimeout(function () { if (token === loadToken) renderAll(); }, 80);
     }
-    var jobs = [argJob].concat(ESPN_KEYS.map(function (key) {
+    var elLoad = loadEl().then(function () {
+      if (token !== loadToken) return;
+      // Hace falta la base argentina para dibujar: si todavía no llegó, se espera.
+      return (state.arg ? Promise.resolve() : argJob).then(function () {
+        if (token !== loadToken) return;
+        EL_KEYS.forEach(function (k) { state.games[k] = argGames(k, ds); });
+        soon();
+      });
+    });
+    var jobs = [argJob, elLoad].concat(ESPN_KEYS.map(function (key) {
       var L = LEAGUES[key];
       // ESPN agrupa por fecha de Estados Unidos: se piden dos días y se arma el día con hora argentina.
       // En "Hoy" se suman los que empezaron ayer y todavía se están jugando; en los días pasados, los de esa madrugada.
@@ -577,7 +688,7 @@
     LIVE_KEYS.forEach(function (k) {
       var list = [];
       if (LEAGUES[k].adc) {
-        var lg = state.arg && state.arg.leagues && state.arg.leagues[k];
+        var lg = argOn(k) && state.arg.leagues[k];
         list = (lg ? lg.games : []).filter(function (x) { return match(k, argTeam(x.home)) || match(k, argTeam(x.away)); }).map(function (x) { return argNorm(k, x); });
       } else {
         // NBA y G League: diez días para cada lado. Universitarias y WNBA: el día elegido.
@@ -726,11 +837,21 @@
   function tvOf(g) {
     if (g.state === 'post') return '';
     if (g.key === 'la' || g.key === 'lfa' || g.key === 'ldd') return 'Basket.tv';
+    if (LEAGUES[g.key].el) return elTV(g);
     if (g.key !== 'nba' && g.key !== 'ln') return '';
     var start = Date.parse(g.date) / 1000;
     var hit = (state.tv || []).filter(function (x) { return Math.abs(x.ini - start) < 3 * 3600 && sameTeam(g.key, g.home, x.home) && sameTeam(g.key, g.away, x.away); })[0];
     // League Pass da todos los partidos de la NBA; en la Liga Nacional el canal se anuncia semana a semana.
     return hit ? hit.tv.join(', ') : g.key === 'nba' ? 'NBA League Pass' : 'Canal a confirmar';
+  }
+  // La agenda escribe distinto los clubes de Europa: alcanza con que coincida una palabra propia de alguno de los dos.
+  function elTV(g) {
+    var start = Date.parse(g.date) / 1000, skip = /^(basket|basketball|club|city|aviv|bursa|real)$/;
+    var words = function (n) { return plain(n).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !skip.test(w); }); };
+    var full = function (n) { var c = Object.keys(elClubs).filter(function (k) { return elClubs[k][0] === n; })[0]; return words(n + ' ' + (c ? elClubs[c][3] : '')); };
+    var same = function (t, n) { var w = full(t.name); return words(n).some(function (y) { return w.indexOf(y) >= 0; }); };
+    var hit = (state.tv || []).filter(function (x) { return /euro/i.test(x.comp || '') && Math.abs(x.ini - start) < 3 * 3600 && (same(g.home, x.home) || same(g.away, x.away)); })[0];
+    return hit ? hit.tv.join(', ') : g.key === 'eur' ? 'Canal a confirmar' : '';
   }
   // Terminó de madrugada: en "Hoy" va primero y dice que fue anoche.
   function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && !g.day && gameDay(g) === ymdDash(dayDate(0)) && +timeART(g.date).slice(0, 2) % 24 < 4; }
@@ -795,7 +916,7 @@
   function confsFor(key) {
     if (LEAGUES[key].adc) {
       var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
-      return !state.arg ? null : !lg ? [] : (lg.tables || []).map(function (t) {
+      return !argOn(key) ? null : !lg ? [] : (lg.tables || []).map(function (t) {
         return { name: cleanGroup(t.name), rows: t.rows.map(function (r) { return { team: r.team, w: r.pg, l: r.pp, pct: pctTxt(+r.pg, +r.pp), gb: r.pts, pf: r.pf, pc: r.pc }; }) };
       });
     }
@@ -810,7 +931,7 @@
     return '<table class="t' + (big ? ' big-t' : '') + '"><thead><tr><th scope="col" class="l" style="width:9%">#</th><th scope="col" class="l">Equipo</th>' +
       '<th scope="col" title="Ganados">G</th><th scope="col" title="Perdidos">P</th><th scope="col" title="Porcentaje de victorias">%</th>' +
       (form ? '<th scope="col" class="hide-s" title="Puntos a favor">PF</th><th scope="col" class="hide-s" title="Puntos en contra">PC</th><th scope="col" class="l hide-s">Últimos 5</th>' : '') +
-      '<th scope="col" title="' + (isAdc ? 'Puntos en la tabla' : 'Diferencia con el primero') + '">' + (isAdc ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
+      '<th scope="col" title="' + (LEAGUES[key].el ? 'Diferencia de puntos' : isAdc ? 'Puntos en la tabla' : 'Diferencia con el primero') + '">' + (isAdc && !LEAGUES[key].el ? 'Pts' : 'Dif') + '</th></tr></thead><tbody>' +
       c.rows.map(function (r, i) {
         var cls = !isNba ? '' : i < 6 ? 'po' : i < 10 ? 'pi' : '';
         return '<tr class="' + cls + '"><td class="seed">' + (i + 1) + '</td><th scope="row">' + teamLink(key, r.team, r.id) + '</th><td>' + r.w + '</td><td>' + r.l + '</td><td>' + esc(r.pct) + '</td>' +
@@ -831,7 +952,7 @@
   function openTeam(key, id) {
     if (team.key === key && team.id === id) return;
     team = { key: key, id: id, all: {}, events: null, roster: null, error: false };
-    if (LEAGUES[key].adc) { if (state.arg) loadArgSquad(team); return; }
+    if (LEAGUES[key].adc) { if (argOn(key)) loadArgSquad(team); return; }
     var me = team, base = ESPN + LEAGUES[key].path + '/teams';
     var colors = getJSON(base + '?limit=500').then(function (j) {
       ((((j.sports || [])[0] || {}).leagues || [])[0] || { teams: [] }).teams.forEach(function (t) { if (t.team && t.team.color) espnColor[t.team.id] = t.team.color; });
@@ -853,7 +974,7 @@
     if (me.squadReq) return;
     me.squadReq = true;
     var lg = state.arg.leagues[me.key], P = {}, got = 0;
-    var games = (lg ? lg.games : []).filter(function (x) { return x.hs != null && (x.home === me.id || x.away === me.id) && /\/partido\//.test(x.url || ''); })
+    var games = (lg ? lg.games : []).filter(function (x) { return x.hs != null && (x.home === me.id || x.away === me.id) && hasBox(x); })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     function add(x, bx) {
       var side = x.home === me.id ? bx.home : bx.away;
@@ -880,8 +1001,8 @@
     function next() {
       if (i >= games.length) return Promise.resolve();
       var x = games[i++];
-      return getJSON(boxFile(me.key, x)).then(function (b) { if (b.status !== 'final') throw new Error('parcial'); return b; })
-        .catch(function () { return API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)) : null; })
+      return (x.code ? elBox(me.key, x) : getJSON(boxFile(me.key, x)).then(function (b) { if (b.status !== 'final') throw new Error('parcial'); return b; })
+        .catch(function () { return API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)) : null; }))
         .then(function (b) { if (b && b.home) add(x, b); }).catch(function () {}).then(next);
     }
     Promise.all([next(), next(), next(), next()]).then(function () {
@@ -898,7 +1019,7 @@
     function msg(t) { el.innerHTML = back + '<div class="card empty">' + t + '</div>'; }
     var games, me, f, pos = null;
     if (adc) {
-      if (!state.arg) return msg('Cargando el equipo…');
+      if (!argOn(key)) return msg('Cargando el equipo…');
       loadArgSquad(team);
       var lg = state.arg.leagues[key];
       games = (lg ? lg.games : []).filter(function (x) { return x.home === team.id || x.away === team.id; }).map(function (x) { return argNorm(key, x); });
@@ -1030,8 +1151,8 @@
     var name, num, line, tiles, log, seasons = null, teamA, color;
     if (adc) {
       var tn = canon(player.id.split('|')[0]);
-      if (state.arg) loadArgSquad(team);
-      if (!state.arg || !team.squad) return msg('Sumando las planillas de la temporada…');
+      if (argOn(key)) loadArgSquad(team);
+      if (!argOn(key) || !team.squad) return msg('Sumando las planillas de la temporada…');
       var o = team.squad.filter(function (p) { return p.name === player.id.split('|')[1]; })[0];
       if (!o) return msg('No encontramos a este jugador en las planillas de ' + esc(tn) + '.');
       name = o.name; num = o.n; color = argTeam(tn).color; teamA = teamLink(key, tn); line = esc(L.name);
@@ -1076,7 +1197,7 @@
         ['PJ', 'PTS', 'REB', 'AST', 'ROB', 'TAP', 'MIN', 'TC%', 'T3%', 'TL%'].map(function (x) { return '<th scope="col">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + seasons.rows.map(function (x) { return srow(x, esc(x.season)); }).join('') + '</tbody>' +
         (seasons.career ? '<tfoot>' + srow(seasons.career, 'Carrera') + '</tfoot>' : '') + '</table></div><p class="muted small">Promedios por partido en temporada regular.</p></div>';
     }
-    html += '<p class="note">' + (adc ? 'Con ' + (team.squadGames < team.squadOf ? team.squadGames + ' de ' : '') + gp(team.squadOf, 'planilla', 'planillas') + ' de ' + esc(tn) + '. De las ligas argentinas tenemos solo esta temporada.' : 'Datos: ESPN.') + '</p>';
+    html += '<p class="note">' + (adc ? 'Con ' + (team.squadGames < team.squadOf ? team.squadGames + ' de ' : '') + gp(team.squadOf, 'planilla', 'planillas') + ' de ' + esc(tn) + (L.el ? '. Tenemos solo esta temporada de la ' + esc(L.name) + '.' : '. De las ligas argentinas tenemos solo esta temporada.') : 'Datos: ESPN.') + '</p>';
     el.innerHTML = html;
   }
 
@@ -1132,7 +1253,7 @@
     var today = ymdDash(dayDate(0));
     if (LEAGUES[key].adc) {
       var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
-      if (!state.arg) return null;
+      if (!argOn(key)) return null;
       if (!lg) return [];
       var list = lg.games.filter(function (x) { return which === 'prox' ? x.hs == null && x.date >= today : x.hs != null; });
       list.sort(function (a, b) { var A = a.date + (a.time || '99'), B = b.date + (b.time || '99'); return which === 'prox' ? (A < B ? -1 : 1) : (A < B ? 1 : -1); });
@@ -1369,14 +1490,14 @@
   }
   function loadArgBox(key, x) {
     var eid = detail.eid, lid = key + '|' + x.date + '|' + x.home + '|' + x.away;
-    if (!x.url || !/\/partido\//.test(x.url)) { detail.box = null; return; }
+    if (!hasBox(x)) { detail.box = null; return; }
     var file = function () { return getJSON(boxFile(key, x) + '?t=' + Math.floor(Date.now() / 60000)); };
     // Primero el servidor (al momento); si no responde, la planilla que guardó el bot.
-    var job = API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
+    var job = x.code ? elBox(key, x) : API ? getJSON(API + '/ficha?url=' + encodeURIComponent(x.url)).then(function (j) { if (!j || !j.home) throw new Error('sin planilla'); return j; }).catch(file) : file();
     job.then(function (j) {
       if (detail.eid !== eid) return;
       if (j.status !== 'final') j.periods = playedPeriods(j.periods);
-      else if (x.hs == null && j.home.totals) { x.hs = j.home.totals.pts; x.as = j.away.totals.pts; state.arg.rev = (state.arg.rev || 0) + 1; }
+      else if (x.hs == null && j.home.totals) { x.hs = j.home.totals.pts; x.as = j.away.totals.pts; argRev++; }
       if (j.home.totals && live[lid]) { live[lid].status = j.status; live[lid].hs = j.home.totals.pts; live[lid].as = j.away.totals.pts; live[lid].periods = j.periods; }
       detail.box = j; renderDetail();
       clearTimeout(detail.timer);
@@ -1466,7 +1587,7 @@
     var el = $('gameView');
     var key = detail.key, L = LEAGUES[key];
     var back = '<button class="back-btn" type="button" data-back="1"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg>Volver</button>';
-    if (!state.arg) { el.innerHTML = back + '<div class="card empty">Cargando la ficha…</div>'; return; }
+    if (!argOn(key)) { el.innerHTML = back + '<div class="card empty">Cargando la ficha…</div>'; return; }
     var p = String(detail.eid).split('|');
     if (p.length === 3) { p[1] = canon(p[1]); p[2] = canon(p[2]); }
     var lg = state.arg.leagues && state.arg.leagues[key];
@@ -1579,7 +1700,7 @@
     }
 
     if (post && x.url && !bx) html += '<a class="card pad official" href="' + esc(x.url) + '" target="_blank" rel="noopener"><span><b>Planilla de jugadores</b><small>Puntos, rebotes y asistencias de cada jugador, en el sitio oficial de la liga</small></span>' + EXT + '</a>';
-    html += '<p class="note">Datos: Asociación de Clubes (laliganacional.com.ar).' + (post ? '' : ' La previa se arma con los resultados de la temporada.') + (live ? ' La planilla se actualiza cada pocos minutos.' : '') + '</p>';
+    html += '<p class="note">Datos: ' + (L.el ? 'Euroleague Basketball.' : 'Asociación de Clubes (laliganacional.com.ar).') + (post ? '' : ' La previa se arma con los resultados de la temporada.') + (live ? ' La planilla se actualiza sola.' : '') + '</p>';
     el.innerHTML = html;
     tabify(el);
   }
@@ -1736,12 +1857,12 @@
       renderView(); renderLeague(); window.scrollTo(0, y);
       return;
     }
-    if (m && ADC_KEYS.indexOf(m[1]) >= 0) {
+    if (m && LEAGUES[m[1]] && LEAGUES[m[1]].adc) {
       if (detail.key !== m[1] || detail.eid !== decodeURIComponent(m[2])) {
         clearTimeout(detail.timer);
         detail = { key: m[1], eid: decodeURIComponent(m[2]), data: null, error: false, team: 0, timer: null, box: undefined, boxReq: false };
       }
-      if (!state.arg) loadArg().then(function () { if (detail.key === m[1]) { renderDetail(); renderStandings(); } });
+      if (!argOn(m[1])) Promise.all([state.arg || loadArg(), LEAGUES[m[1]].el && loadEl()]).then(function () { if (detail.key === m[1]) { renderDetail(); renderStandings(); } });
       if (state.stLeague !== m[1]) { state.stLeague = m[1]; state.conf = 0; renderStandings(); }
       state.view = 'game';
       renderDetail();

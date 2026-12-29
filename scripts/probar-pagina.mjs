@@ -30,5 +30,8 @@ const t = await page('#equipo/ln/Boca'); say('equipo', (await t.innerText('#team
 say('plantel', (await t.locator('.sq-t tbody tr').count()) + ' jugadores');
 await t.locator('.sq-t .tlink').first().click(); await t.waitForTimeout(2000);
 say('jugador', await t.title(), (await t.innerText('#playerView')).replace(/\s+/g, ' ').slice(0, 420));
+const eu = await page('#liga/eur'); say('euroliga', (await rows(eu)).join(' / ')); say('tabla', (await eu.innerText('#lpage')).replace(/\s+/g, ' ').slice(0, 160));
+const ef = await page('#partido/eur/' + encodeURIComponent('2026-12-22|Virtus Bolonia|Real Madrid')); await ef.click('[data-gtab="Planilla"]'); say('planilla euroliga', (await ef.innerText('#gameView')).replace(/\s+/g, ' ').slice(0, 520));
+const et = await page('#equipo/eur/' + encodeURIComponent('Real Madrid')); say('plantel euroliga', (await et.locator('.sq-t tbody tr').allInnerTexts()).slice(0, 4).join(' / ').replace(/\s+/g, ' '));
 const d = await page('', { width: 1360, height: 900 }); await d.screenshot({ path: 'salida/inicio-compu.png' });
 await b.close();
