@@ -16,7 +16,7 @@ const FEEDS = [
   { tag: 'Femenino', q: 'WNBA OR "básquet femenino" OR "Liga Femenina de Básquet"', must: /wnba|femenin|mujeres|liga femenina/i }
 ];
 // Fuera de tema o de apuestas, en cualquier sección.
-const BLOCK = /pron[oó]stico|apuesta|cuota|betting|casino|golf|f[uú]tbol|tenis|predicci[oó]n|hora y tv|en directo|en vivo|d[oó]nde ver|a qu[eé] hora|horario/i;
+const BLOCK = /pron[oó]stico|apuesta|cuota|betting|casino|golf|f[uú]tbol|tenis|predicci[oó]n|hora y tv|en directo|en vivo|d[oó]nde ver|a qu[eé] hora|horario|resultados (de )?(la )?nba\b|resultados en vivo|cl[ií]nic\b|campus de (navidad|verano|b[aá]squet|baloncesto)/i;
 const BLOCK_SOURCES = /sportytrader|bet|apuesta|casino/i;
 const MAX_AGE_H = 72;
 const MAX_ITEMS = 80;
@@ -38,6 +38,7 @@ async function fetchFeed({ tag: feedTag, q, must, not }) {
     const source = pick(chunk, 'source');
     let title = pick(chunk, 'title');
     if (source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3));
+    title = title.replace(/^La Liga (Nacional|Argentina) de B[aá]squetbol \| Noticia \| /i, '');
     const tail = title.lastIndexOf(' | ');
     if (source && tail > 0 && title.slice(tail + 3).trim() === source) title = title.slice(0, tail);
     // Una búsqueda de Europa a veces trae notas argentinas.

@@ -6,9 +6,9 @@
   --pelota: #E8622A;
   --pelota-osc: #C94E1B;
   --noche: #0C1730;
-  --tablero: #13223F;
-  --tablero-2: #192B4D;
-  --raya: #243A63;
+  --tablero: #182A4F;
+  --tablero-2: #20355F;
+  --raya: #2E4673;
   --tiza: #F2F4F8;
   --tiza-2: #C9D3E6;
   --gris: #93A3C2;
@@ -466,7 +466,7 @@ a.more { display: block; text-align: center; text-decoration: none; }
 .tscore { text-align: right; font-family: var(--digitos); font-size: 29px; font-weight: 900; line-height: .95; color: var(--tiza); }
 .line.won .tname { font-weight: 800; }
 .line.lost .tname { color: var(--gris); font-weight: 500; }
-.line.lost .tscore { color: #6F80A3; }
+.line.lost .tscore { color: #9AA9C8; }
 .game.live .tscore { color: var(--rojo); }
 .ficha-btn { min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--pelota); color: var(--noche); display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; text-decoration: none; }
 .ficha-btn:hover { background: #F2763F; color: var(--noche); }
@@ -547,3 +547,14 @@ a.more { display: grid; place-items: center; }
   .gsub { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ghead .tag { white-space: nowrap; }
 }
+
+#mine:empty, #hero:empty { display: none; }
+.hscore { color: var(--tiza); text-shadow: none; }
+.hscore.live { text-shadow: none; }
+.hcenter { background: none; box-shadow: none; }
+.ttile b { font-family: var(--marca); font-size: 22px; font-weight: 800; color: var(--tiza); font-variant-numeric: tabular-nums; }
+.st-head h2 { flex: none; }
+#stSel { flex: 0 1 190px; min-width: 0; max-width: none; margin-left: auto; text-overflow: ellipsis; }
+.ghead .star, .dteam .star { width: 40px; height: 40px; border: 0; align-self: center; margin: -6px 0; }
+.dteam .star { margin: 0; }
+.ghead .star svg, .dteam .star svg { width: 21px; height: 21px; }
