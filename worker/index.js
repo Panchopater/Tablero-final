@@ -3,8 +3,10 @@
 // así la página no depende de los horarios de GitHub. Rutas (todas GET, responden JSON):
 //   /vivo?liga=ln|la|lfa|ldd   partidos desde dos días atrás hasta dos adelante
 //   /tabla?liga=ln|la|lfa|ldd  tablas de posiciones
+//   /planilla?liga=acb|lub&id=N  planilla y vivo de la ACB y la Liga Uruguaya
 //   /ficha?url=<link oficial>  planilla de un partido: estado (vivo o final), cuartos y jugadores
 import { BASE, LEAGUES, get, parseGames, fixtureURL, tables, parseFicha } from '../scripts/adc.mjs';
+import { BOX } from '../scripts/planillas.mjs';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
 
@@ -45,6 +47,13 @@ async function ficha(raw) {
   return json(f, f.status === 'final' ? 86400 : 30);
 }
 
+async function planilla(key, id) {
+  if (!BOX[key] || !/^\d{3,9}$/.test(id || '')) return json({ error: 'Partido inválido' }, 3600, 400);
+  const f = await BOX[key](id);
+  if (!f || f.status === 'pre') return json({ status: 'pre' }, 60);
+  return json(f, f.status === 'final' && f.home ? 86400 : 30);
+}
+
 export default {
   async fetch(request, env, ctx) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -62,6 +71,8 @@ export default {
         res = url.pathname === '/vivo' ? await vivo(key) : await tabla(key);
       } else if (url.pathname === '/ficha') {
         res = await ficha(url.searchParams.get('url') || '');
+      } else if (url.pathname === '/planilla') {
+        res = await planilla(key, url.searchParams.get('id'));
       } else if (url.pathname === '/') {
         return json({ ok: true, rutas: ['/vivo?liga=ln', '/tabla?liga=ln', '/ficha?url=...'] }, 60);
       } else {

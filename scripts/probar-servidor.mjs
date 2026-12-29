@@ -35,4 +35,16 @@ for (let i = 0; i < (live.length ? 2 : 0); i++) {
     console.log(`PRUEBA VIVO ${i + 1} ${k} ${x.time} ${x.home}-${x.away} lista=${x.hs}-${x.as} link=${/\/partido\//.test(x.url)} ficha=${f.s} ${d.status} ${d.home?.totals?.pts}-${d.away?.totals?.pts} ${JSON.stringify(d.periods)} ${d.updated || f.raw}`);
   }
 }
+// ACB y Liga Uruguaya: el último partido terminado de cada una.
+for (const k of ['acb', 'lub']) {
+  try {
+    const d = JSON.parse(await (await import('node:fs/promises')).readFile('data/ligas.json', 'utf8')).leagues[k];
+    for (const g of d.games.filter((x) => x.hs != null).slice(-3)) {
+      const f = await j('/planilla?liga=' + k + '&id=' + g.code), b = f.d || {};
+      const sum = (s) => (s?.players || []).reduce((n, p) => n + p.pts, 0);
+      console.log(`PRUEBA ${k} ${g.home}-${g.away} ${g.hs}-${g.as} | ${f.s} ${f.ms}ms ${b.status} ${b.score} ${JSON.stringify(b.periods)} suma ${sum(b.home)}-${sum(b.away)} ${JSON.stringify(b.home?.players?.[0])} totales ${JSON.stringify(b.home?.totals)} ${b.home?.coach}`);
+      if (f.s !== 200 || b.score?.[0] !== g.hs) { bad++; console.log('PRUEBA MAL', f.raw); }
+    }
+  } catch (e) { console.log('PRUEBA', k, e.message); }
+}
 process.exit(bad ? 1 : 0);

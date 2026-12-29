@@ -1,4 +1,4 @@
-name: Euroliga
+name: Euroliga y otras ligas
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/euroliga.mjs', '.github/workflows/euroliga.yml']
+    paths: ['scripts/euroliga.mjs', 'scripts/ligas.mjs', 'scripts/planillas.mjs', '.github/workflows/euroliga.yml']
 
 permissions:
   contents: write
@@ -24,13 +24,16 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/euroliga.mjs
+        continue-on-error: true
+      - run: node scripts/ligas.mjs
+        continue-on-error: true
       - name: Guardar
         run: |
-          if [ -n "$(git status --porcelain data/euroliga.json)" ]; then
+          if [ -n "$(git status --porcelain data/euroliga.json data/ligas.json)" ]; then
             git config user.name "tablero-final-bot"
             git config user.email "tablero-final-bot@users.noreply.github.com"
-            git add data/euroliga.json
-            git commit -m "Actualizar Euroliga y EuroCup"
+            git add data/euroliga.json data/ligas.json
+            git commit -m "Actualizar ligas de Europa, Uruguay y México"
             git pull --rebase origin main
             git push
           fi

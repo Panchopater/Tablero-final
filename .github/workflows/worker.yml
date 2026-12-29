@@ -3,7 +3,7 @@ name: Servidor Cloudflare
 on:
   push:
     branches: [main]
-    paths: ['worker/**', 'scripts/adc.mjs', 'scripts/probar-servidor.mjs', '.github/workflows/worker.yml']
+    paths: ['worker/**', 'scripts/adc.mjs', 'scripts/planillas.mjs', 'scripts/probar-servidor.mjs', '.github/workflows/worker.yml']
   workflow_dispatch:
 
 jobs:
