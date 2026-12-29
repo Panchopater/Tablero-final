@@ -1,0 +1,9 @@
+name: Sonda TV
+on: { push: { branches: [sonda3] } }
+permissions: { contents: write }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node s.mjs && git config user.name bot && git config user.email bot@users.noreply.github.com && git add out && git commit -qm r && git push
