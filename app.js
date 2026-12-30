@@ -269,7 +269,7 @@
       if (type.name === 'STATUS_CANCELED') label = 'Cancelado';
     } else {
       cls = 'pre';
-      label = timeIn(ev.date);
+      label = comp.timeValid === false ? 'A conf.' : timeIn(ev.date);
       if (type.name === 'STATUS_POSTPONED') label = 'Postergado';
     }
     var venue = comp.venue || {};
@@ -278,6 +278,9 @@
       eid: ev.id,
       key: key,
       date: ev.date,
+      // Sin hora confirmada, ESPN pone la medianoche de Nueva York: vale solo el día.
+      day: comp.timeValid === false ? new Date(Date.parse(ev.date) - 4 * 3600e3).toISOString().slice(0, 10) : undefined,
+      timed: comp.timeValid !== false,
       state: state,
       cls: cls,
       label: label,
@@ -633,15 +636,15 @@
   function ymdDash(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
 
   // Empezó después de medianoche, antes de las 4: para la gente es parte de la noche anterior.
-  function lateNight(g) { return gameDay(g) === ymdDash(dayDate(state.offset + 1)) && hourIn(g.date) < 4; }
 
   function loadDay() {
     var token = ++loadToken;
     var ds = ymdDash(dayDate(state.offset)), isToday = state.offset === 0;
-    // Los del día, más los de anoche que siguen en juego; en los días pasados, también los de esa madrugada.
+    // Cada partido va en un solo día (ver gameDay). Los de anoche que no terminaron van en "Hoy", y al terminar pasan a "Ayer".
+    function open(g) { return g.state === 'in' || (g.state === 'pre' && g.timed !== false && +new Date(g.date) > Date.now() - 6 * 3600e3); }
+    function other(g) { return state.offset === -1 && open(g); }
     function dayGames(k) {
-      return (isToday ? argGames(k, ymdDash(dayDate(-1))).filter(function (g) { return g.state === 'in'; }) : []).concat(argGames(k, ds),
-        state.offset < 0 ? argGames(k, ymdDash(dayDate(state.offset + 1))).filter(function (g) { return g.timed && lateNight(g); }) : []);
+      return (isToday ? argGames(k, ymdDash(dayDate(-1))).filter(open) : []).concat(argGames(k, ds).filter(function (g) { return !other(g); }));
     }
     var argJob = loadArg().then(function () {
       if (token !== loadToken) return;
@@ -667,7 +670,6 @@
     var jobs = [argJob, elLoad].concat(ESPN_KEYS.map(function (key) {
       var L = LEAGUES[key];
       // ESPN agrupa por fecha de Estados Unidos: se piden dos días y se arma el día con hora argentina.
-      // En "Hoy" se suman los que empezaron ayer y todavía se están jugando; en los días pasados, los de esa madrugada.
       function ask(o) { return getJSON(ESPN + L.path + '/scoreboard?dates=' + ymd(dayDate(o)) + (L.extra || '')); }
       return Promise.all([ask(state.offset - 1).catch(function () { return {}; }), ask(state.offset)])
         .then(function (two) {
@@ -675,7 +677,7 @@
           var seen = {};
           state.games[key] = (two[0].events || []).concat(two[1].events || []).map(function (ev) { return normEvent(ev, key); })
             .filter(function (g) {
-              if (seen[g.id] || !(gameDay(g) === ds || (isToday && g.state === 'in') || (state.offset < 0 && lateNight(g)))) return false;
+              if (seen[g.id] || other(g) || !(gameDay(g) === ds || (isToday && open(g) && gameDay(g) === ymdDash(dayDate(-1))))) return false;
               return (seen[g.id] = true);
             })
             .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -941,8 +943,8 @@
   // Una fila por partido: toda la fila abre la ficha.
   function gameHTML(g, withDate) {
     var inj = g.state === 'post' ? [] : injuriesFor(g), outs = inj.filter(isOut).length;
-    var tv = tvOf(g), night = withDate !== true && wasLastNight(g);
-    var injTxt = night ? 'Anoche, ' + timeIn(g.date) : outs ? gp(outs, 'baja', 'bajas') : inj.length ? inj.length + ' en duda' : '';
+    var tv = tvOf(g);
+    var injTxt = outs ? gp(outs, 'baja', 'bajas') : inj.length ? inj.length + ' en duda' : '';
     function line(t, other) {
       var res = g.state === 'post' && t.score != null && other.score != null ? (t.score > other.score ? ' won' : t.score < other.score ? ' lost' : '') : '';
       return '<span class="line' + res + '">' + crest(t) + '<span class="tname">' + esc(t.name) + '</span><span class="trec">' + esc(t.record) + '</span>' +
@@ -984,8 +986,6 @@
     var hit = (state.tv || []).filter(function (x) { return (LEAGUES[g.key].el ? /euro/i : g.key === 'acb' ? /acb|endesa/i : /^$/).test(x.comp || '-') && Math.abs(x.ini - start) < 3 * 3600 && (same(g.home, x.home) || same(g.away, x.away)); })[0];
     return hit ? hit.tv.join(', ') : g.key === 'eur' ? 'Canal a confirmar' : '';
   }
-  // Terminó de madrugada: en "Hoy" va primero y dice que fue anoche.
-  function wasLastNight(g) { return state.offset === 0 && g.state === 'post' && g.timed !== false && gameDay(g) === ymdDash(dayDate(0)) && hourIn(g.date) < 4; }
 
   var FOLD = Math.max(8, (HOME[COUNTRY] || []).length + 5);
   function renderGames() {
@@ -1012,7 +1012,7 @@
       var list = (state.games[k] || []).filter(passFilter);
       // en vivo primero, después próximos, después terminados
       var rank = { 'in': 0, 'pre': 1, 'post': 2 };
-      list.sort(function (a, b) { return wasLastNight(b) - wasLastNight(a) || rank[a.state] - rank[b.state] || (a.date < b.date ? -1 : 1); });
+      list.sort(function (a, b) { return rank[a.state] - rank[b.state] || (a.date < b.date ? -1 : 1); });
       if (!list.length) {
         if (state.errors[k]) html += '<div class="card group"><div class="ghead"><h2>' + esc(L.name) + '</h2></div><div class="empty">No pudimos cargar los partidos. Reintentamos en unos minutos.</div></div>';
         return;
@@ -1178,7 +1178,7 @@
     games.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var today = ymdDash(dayDate(0));
     var live = games.filter(function (g) { return g.state === 'in'; });
-    var next = games.filter(function (g) { return g.state === 'pre' && gameDay(g) >= today && g.label !== 'Sin resultado'; });
+    var next = games.filter(function (g) { return g.state === 'pre' && (gameDay(g) >= today || Date.parse(g.date) > Date.now()) && g.label !== 'Sin resultado'; });
     var last = games.filter(function (g) { return g.state === 'post'; }).reverse();
     var cc = crestColors(me.color);
     function tile(k, v) { return '<div class="ttile"><span>' + k + '</span><b>' + v + '</b></div>'; }
@@ -1376,11 +1376,15 @@
   }
 
   // ---------- página de una liga ----------
+  // La noche es una sola: el que empieza a las 00:30 cuenta para el día anterior. En Europa, donde la NBA va hasta más tarde, el corte es a las 6.
+  var NIGHT = (ZONE === 'Europa' || ZONE === 'África' ? 6 : 4) * 3600e3;
   function gameDay(g) {
     if (g.day) return g.day;
-    var p = zoneParts(new Date(g.date));
+    var p = zoneParts(new Date(+new Date(g.date) - NIGHT));
     return p.year + '-' + p.month + '-' + p.day;
   }
+  // En la ficha de un partido por jugarse va la fecha del almanaque, para no confundir la noche.
+  function realDay(d) { var p = zoneParts(new Date(d)); return p.year + '-' + p.month + '-' + p.day; }
   // Próximos (prox) o últimos resultados (ult) de una liga. null mientras carga.
   function leagueList(key, which) {
     var today = ymdDash(dayDate(0));
@@ -1388,7 +1392,7 @@
       var lg = state.arg && state.arg.leagues && state.arg.leagues[key];
       if (!argOn(key)) return null;
       if (!lg) return [];
-      var list = lg.games.filter(function (x) { return which === 'prox' ? x.hs == null && dayOf(x) >= today : x.hs != null; });
+      var list = lg.games.filter(function (x) { return which === 'prox' ? x.hs == null && (dayOf(x) >= today || gameStart(x) > Date.now()) : x.hs != null; });
       list.sort(function (a, b) { var A = a.date + (a.time || '99'), B = b.date + (b.time || '99'); return which === 'prox' ? (A < B ? -1 : 1) : (A < B ? 1 : -1); });
       return list.map(function (x) { return argNorm(key, x); });
     }
@@ -1400,7 +1404,7 @@
       getJSON(ESPN + LEAGUES[key].path + '/scoreboard?dates=' + ymd(dayDate(from)) + '-' + ymd(dayDate(to)) + (LEAGUES[key].extra || '&limit=300'))
         .then(function (j) {
           var gs = (j.events || []).map(function (ev) { return normEvent(ev, key); })
-            .filter(function (g) { return which === 'prox' ? g.state === 'in' || (g.state === 'pre' && gameDay(g) >= today) : g.state === 'post'; });
+            .filter(function (g) { return which === 'prox' ? g.state === 'in' || (g.state === 'pre' && (gameDay(g) >= today || Date.parse(g.date) > Date.now())) : g.state === 'post'; });
           gs.sort(function (a, b) { return which === 'prox' ? (a.date < b.date ? -1 : 1) : (a.date < b.date ? 1 : -1); });
           state.lrange[ck] = gs;
         })
@@ -1758,7 +1762,7 @@
       '<div class="hero-top"><span class="kicker">' + (g.state === 'in' ? 'En juego' : post ? 'Finalizado' : 'Previa') + '</span><span class="muted small">' + esc(L.name) + (x.venue ? ', ' + esc(x.venue) : '') + '</span></div>' +
       (tvOf(g) ? '<p class="tvline">Dónde verlo: ' + esc(tvOf(g)) + '</p>' : '') +
       '<div class="hero-mid">' + side(g.home, fh, 'home') +
-      '<div class="hcenter"><div class="hscore' + (live ? ' live' : '') + '">' + score + '</div><div class="hstat">' + esc(dayLabel(dayOf(x))) + '</div></div>' +
+      '<div class="hcenter"><div class="hscore' + (live ? ' live' : '') + '">' + score + '</div><div class="hstat">' + esc(dayLabel(x.hs == null && x.time ? realDay(gameStart(x)) : dayOf(x))) + '</div></div>' +
       side(g.away, fa, 'away') + '</div>' + lines + '</section>';
 
     // El relato: previa o resumen
@@ -1873,7 +1877,7 @@
       '<div class="hero-top"><span class="kicker">' + (stState === 'in' ? 'En vivo' : stState === 'post' ? 'Finalizado' : 'Previa') + '</span><span class="muted small">' + esc(L.name) + (g.venue ? ', ' + esc(g.venue) : '') + '</span></div>' +
       (tvOf(g) ? '<p class="tvline">Dónde verlo: ' + esc(tvOf(g)) + '</p>' : '') +
       '<div class="hero-mid">' + side(g.home, home, 'home') +
-      '<div class="hcenter"><div class="hscore' + (stState === 'in' ? ' live' : '') + '">' + score + '</div><div class="hstat">' + (stState === 'pre' ? esc(dayLabel(gameDay({ date: comp.date }))) : esc(g.label)) + '</div></div>' +
+      '<div class="hcenter"><div class="hscore' + (stState === 'in' ? ' live' : '') + '">' + score + '</div><div class="hstat">' + (stState === 'pre' ? esc(dayLabel(comp.timeValid === false ? new Date(Date.parse(comp.date) - 4 * 3600e3).toISOString().slice(0, 10) : realDay(comp.date))) : esc(g.label)) + '</div></div>' +
       side(g.away, away, 'away') + '</div>';
 
     // Resultado por período
