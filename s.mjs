@@ -4,4 +4,6 @@ const nx=t=>[...t.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)<\/script>
 const strip=h=>h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ');
 const around=(tag,t,re,a=300,b=1500)=>{const i=t.search(re);console.log('S '+tag,i,i<0?'-':t.slice(Math.max(0,i-a),i+b).replace(/\s+/g,' '))};
 const links=(t,re)=>[...new Set([...t.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).filter(x=>re.test(x)))];
-for(const u of ['https://www.thesportsdb.com/api/v1/json/123/eventsround.php?id=4578&r=13&s=2026-2027','https://api-live.euroleague.net/v3/competitions/E/seasons/E2026/rounds/20/basicstandings','https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games/193','https://www.aba-liga.com/calendar/26/1/']){const [s,t,c]=await g(u);console.log('S',s,'cors',c,t.length,u,t.slice(0,160).replace(/\s+/g,' '));}
+const J=JSON.stringify,B='https://www.thesportsdb.com/api/v1/json/123/',W=ms=>new Promise(r=>setTimeout(r,ms));
+async function q(p){for(let i=0;i<3;i++){const [s,t]=await g(B+p);await W(3500);if(s===429){await W(62000);continue}try{return JSON.parse(t)||{}}catch{return {}}}return {}}
+for(const c of ['World','Europe','South America','International','Africa','Asia','Americas','Argentina','North America']){const j=await q('search_all_leagues.php?s=Basketball&c='+encodeURIComponent(c));console.log('S C',c,J((j.countries||j.leagues||[]).map(l=>l.idLeague+'='+l.strLeague+'/'+l.strCurrentSeason)));}
