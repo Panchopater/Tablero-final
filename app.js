@@ -2156,6 +2156,12 @@
     state.stLeague = e.target.value; state.conf = 0; renderStandings();
     if (!LEAGUES[state.stLeague].adc && state.standings[state.stLeague] === undefined) { state.standings[state.stLeague] = null; loadStandings(state.stLeague).then(renderStandings); }
   });
+  // El logo lleva al inicio: se recarga la portada desde arriba de todo.
+  document.querySelector('.brand').addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    try { history.scrollRestoration = 'manual'; } catch (err) {}
+    window.scrollTo(0, 0);
+  });
   document.addEventListener('change', function (e) {
     if (e.target.classList.contains('langsel')) { I18.choose(e.target.value === I18.auto ? '' : e.target.value); return; }
     if (e.target.classList.contains('tzsel')) {

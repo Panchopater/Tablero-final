@@ -539,3 +539,7 @@ a.more { display: grid; place-items: center; }
 @media (max-width: 640px) { .logo { height: 52px; margin: 4px 0; } }
 @media (max-width: 400px) { .logo { height: 46px; } }
 @media (max-width: 350px) { .logo { height: 38px; } }
+
+/* La franja del logo queda fija; las ligas se van con la página. */
+.top { position: sticky; top: 0; z-index: 30; border-bottom: 0; box-shadow: 0 1px 0 var(--raya); padding-top: env(safe-area-inset-top); }
+.chipbar { background: var(--fondo); border-bottom: 1px solid var(--raya); }
