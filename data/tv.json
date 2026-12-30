@@ -158,6 +158,150 @@
     "TNT Sports",
     "NBA League Pass"
    ]
+  },
+  {
+   "comp": "Liga Endesa",
+   "ini": 1798650000,
+   "home": "Bilbao Basket",
+   "away": "Lleida",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Liga Endesa",
+   "ini": 1798650000,
+   "home": "Breogán",
+   "away": "Coruña",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798651800,
+   "home": "Anadolu Efes",
+   "away": "FC Barcelona",
+   "tv": [
+    "DSports"
+   ]
+  },
+  {
+   "comp": "Liga Endesa",
+   "ini": 1798655400,
+   "home": "Girona",
+   "away": "Andorra",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798657200,
+   "home": "FC Bayern Múnich",
+   "away": "Besiktas",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798657200,
+   "home": "ASVEL",
+   "away": "Olympiacos",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798659000,
+   "home": "Virtus Bologna",
+   "away": "Olimpia Milano",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Euroliga",
+   "ini": 1798659900,
+   "home": "Paris Basketball",
+   "away": "Estrella Roja",
+   "tv": [
+    "DSports"
+   ]
+  },
+  {
+   "comp": "Liga Endesa",
+   "ini": 1798660800,
+   "home": "UCAM Murcia",
+   "away": "Joventut",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "Liga Endesa",
+   "ini": 1798660800,
+   "home": "Unicaja",
+   "away": "Obradoiro",
+   "tv": [
+    "Basket.tv"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798675200,
+   "home": "Detroit Pistons",
+   "away": "New Orleans Pelicans",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798677000,
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "tv": [
+    "NBA TV"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798678800,
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798682400,
+   "home": "Phoenix Suns",
+   "away": "Philadelphia 76ers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798682400,
+   "home": "Utah Jazz",
+   "away": "New York Knicks",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798686000,
+   "home": "Golden State Warriors",
+   "away": "Houston Rockets",
+   "tv": [
+    "NBA TV"
+   ]
   }
  ]
 }
