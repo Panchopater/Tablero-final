@@ -29,13 +29,17 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/otras.mjs
+      # Base propia: suma los partidos terminados a data/historial, que nunca se borra.
+      - run: node scripts/historial.mjs data/otras.json
+        if: always()
+        continue-on-error: true
       - name: Guardar
         if: always()
         run: |
-          if [ -n "$(git status --porcelain data/otras.json)" ]; then
+          if [ -n "$(git status --porcelain data/otras.json data/historial)" ]; then
             git config user.name "tablero-final-bot"
             git config user.email "tablero-final-bot@users.noreply.github.com"
-            git add data/otras.json
+            git add data/otras.json data/historial
             git commit -m "Actualizar otras ligas"
             git pull --rebase origin main
             git push

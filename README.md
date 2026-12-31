@@ -13,6 +13,16 @@ Resultados de básquet en vivo: partidos del día, próximos y anteriores, tabla
 
 Las ligas argentinas (Nacional, Argentina, Femenina y de Desarrollo) salen del sitio oficial de la Asociación de Clubes. Las sudamericanas, europeas y asiáticas aparecen en la sección Ligas como «Próximamente» hasta conectar sus fuentes. La Liga Federal (CABB) vuelve en 2027.
 
+## Base propia de partidos (`data/historial/`)
+
+Cada partido terminado que traen las fuentes queda guardado en `data/historial/<liga>.json`, un partido por renglón, con su resultado y su temporada (`temp`). Ese archivo nunca se borra: si el sitio de una liga deja de mostrar partidos, por ejemplo cuando pasa a la temporada siguiente, acá siguen estando.
+
+- Lo arma `scripts/historial.mjs`, que corren las actualizaciones después de bajar los datos.
+- Si una fuente deja de mostrar partidos jugados de la misma temporada, la página los sigue mostrando.
+- Cuando una liga arranca otra temporada, cambiá su temporada en `SEASON`, dentro de `scripts/historial.mjs`, además del script de esa liga.
+- Las planillas de las ligas argentinas se guardan aparte, en `data/partidos/`.
+- La NBA, la G League, la WNBA y la NCAA no se guardan: la página las pide en el momento a ESPN.
+
 ## Publicar con GitHub Pages (gratis)
 
 1. En el repositorio: **Settings → Pages**.

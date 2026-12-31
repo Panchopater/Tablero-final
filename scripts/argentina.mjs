@@ -3,6 +3,7 @@
 // Lo corre GitHub Actions; los datos del momento los sirve el servidor de Cloudflare (worker/).
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { BASE, LEAGUES, get, parseGames, fixtureURL, tables } from './adc.mjs';
+import { keepFinished } from './historial.mjs';
 
 const SEASON_START = '2026-09-01';
 const DAYS_AHEAD = 60;
@@ -14,11 +15,16 @@ async function league(key, slug) {
   return { games, tables: await tables(slug) };
 }
 
+let prev = null;
+try { prev = JSON.parse(await readFile('data/argentina.json', 'utf8')); } catch {}
 const out = { updated: new Date().toISOString(), source: BASE, leagues: {} };
 let ok = 0;
 for (const [key, slug] of Object.entries(LEAGUES)) {
   try {
-    out.leagues[key] = await league(key, slug);
+    const lg = await league(key, slug);
+    // Los partidos ya jugados que el sitio deje de mostrar se conservan.
+    if (prev && prev.leagues && prev.leagues[key]) lg.games = keepFinished(prev.leagues[key].games, lg.games);
+    out.leagues[key] = lg;
     ok++;
     console.log(key + ': ' + out.leagues[key].games.length + ' partidos, ' + out.leagues[key].tables.length + ' tablas');
   } catch (e) {
@@ -26,8 +32,6 @@ for (const [key, slug] of Object.entries(LEAGUES)) {
   }
 }
 
-let prev = null;
-try { prev = JSON.parse(await readFile('data/argentina.json', 'utf8')); } catch {}
 // Si una liga falló, se conserva lo anterior.
 if (prev && prev.leagues) for (const k of Object.keys(LEAGUES)) if (!out.leagues[k] && prev.leagues[k]) out.leagues[k] = prev.leagues[k];
 if (!ok) { console.warn('No se pudo leer ninguna liga; se deja el archivo anterior.'); process.exit(0); }

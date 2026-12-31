@@ -3,6 +3,7 @@
 // Si una liga falla, queda lo que había de esa liga.
 import { writeFile, readFile } from 'node:fs/promises';
 import { chunk, valueOf } from './planillas.mjs';
+import { keepFinished } from './historial.mjs';
 
 const OUT = 'data/ligas.json';
 const UA = 'TableroFinalBot/1.0 (+https://panchopater.github.io/Tablero-final/)';
@@ -134,6 +135,8 @@ for (const [key, fn] of Object.entries({ acb, lub, aba, mex })) {
     const own = {}, r = await fn(own);
     if (r.games.length < 20 || !r.tables[0]?.rows.length) throw new Error('datos incompletos: ' + r.games.length + ' partidos, ' + (r.tables[0]?.rows.length || 0) + ' en la tabla');
     r.games.sort(byDate);
+    // Los partidos ya jugados que el sitio deje de mostrar se conservan, mientras siga la misma temporada.
+    if (old.leagues[key]) r.games = keepFinished(old.leagues[key].games, r.games);
     leagues[key] = r; clubs[key] = own;
     const names = new Set(r.games.flatMap((g) => [g.home, g.away])), lost = r.tables.flatMap((t) => t.rows).filter((x) => !names.has(x.team)).map((x) => x.team);
     console.log('LIGA', key, r.games.length, 'partidos,', r.games.filter((g) => g.hs != null).length, 'jugados,', names.size, 'equipos | 1º', JSON.stringify(r.tables.map((t) => [t.name, t.rows.length, t.rows[0]])), lost.length ? 'NO COINCIDEN: ' + lost : '');
