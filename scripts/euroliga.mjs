@@ -1,6 +1,7 @@
 // Temporada de la Euroliga y la EuroCup desde la fuente pública de la Euroleague: partidos, resultados y tablas.
 // Guarda data/euroliga.json con el mismo formato que las ligas argentinas. El vivo y las planillas los pide la página.
 import { writeFile, readFile } from 'node:fs/promises';
+import { keepFinished } from './historial.mjs';
 
 const API = 'https://api-live.euroleague.net';
 const OUT = 'data/euroliga.json';
@@ -40,7 +41,7 @@ for (const [key, [comp, season]] of Object.entries(COMPS)) {
   const base = `/competitions/${comp}/seasons/${season}`;
   const { data } = await get(`/v2${base}/games?limit=600`);
   if (!data || !data.length) throw new Error('Sin partidos en ' + season);
-  const games = data.filter((g) => g.local?.club && g.road?.club && !g.local.club.isVirtual && !g.road.club.isVirtual).map((g) => {
+  let games = data.filter((g) => g.local?.club && g.road?.club && !g.local.club.isVirtual && !g.road.club.isVirtual).map((g) => {
     const p = Object.fromEntries(art.formatToParts(new Date(g.utcDate)).map((x) => [x.type, x.value]));
     return {
       date: `${p.year}-${p.month}-${p.day}`, time: g.confirmedHour ? `${p.hour}:${p.minute}` : '', home: nameOf(g.local.club), away: nameOf(g.road.club),
@@ -58,6 +59,8 @@ for (const [key, [comp, season]] of Object.entries(COMPS)) {
       rows: by[n].sort((a, b) => a.position - b.position).map((t) => ({ team: nameOf(t.club), pos: t.position, pg: t.gamesWon, pp: t.gamesLost, pf: t.pointsFor, pc: t.pointsAgainst, pts: t.pointsDifference }))
     }));
   }
+  // Los partidos ya jugados que la fuente deje de mostrar se conservan, si es la misma temporada.
+  if (old && old.leagues && old.leagues[key] && old.leagues[key].season === season) games = keepFinished(old.leagues[key].games, games);
   leagues[key] = { season, games, tables };
   console.log(key, games.length, 'partidos,', done.length, 'jugados,', tables.map((t) => t.name + ' ' + t.rows.length).join(', '));
 }
