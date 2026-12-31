@@ -302,6 +302,42 @@
    "tv": [
     "NBA TV"
    ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798758000,
+   "home": "Sacramento Kings",
+   "away": "Brooklyn Nets",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798765200,
+   "home": "New Orleans Pelicans",
+   "away": "Los Ángeles Lakers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798765200,
+   "home": "Oklahoma City Thunder",
+   "away": "Miami Heat",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798768800,
+   "home": "Phoenix Suns",
+   "away": "New York Knicks",
+   "tv": [
+    "NBA TV"
+   ]
   }
  ]
 }
