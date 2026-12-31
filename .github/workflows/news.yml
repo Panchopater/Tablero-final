@@ -19,7 +19,11 @@ jobs:
   news:
     runs-on: ubuntu-latest
     steps:
+      # Bajar la última versión de main, no la del momento en que se pidió la corrida:
+      # si la corrida queda en espera, otra pudo haber guardado datos más nuevos.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -33,6 +37,11 @@ jobs:
             git config user.email "tablero-final-bot@users.noreply.github.com"
             git add data/news.json data/tv.json
             git commit -m "Actualizar noticias"
-            git pull --rebase origin main
-            git push
+            # Si otra corrida guardó mientras tanto, se reintenta y gana lo que acaba de traer esta corrida.
+            for intento in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((intento * 10))
+            done
+            exit 1
           fi
