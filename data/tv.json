@@ -2,51 +2,6 @@
  "source": "https://www.unocontraunoweb.com/partidos/",
  "games": [
   {
-   "comp": "Euroliga",
-   "ini": 1798566300,
-   "home": "Fenerbahce",
-   "away": "Panathinaikos",
-   "tv": [
-    "DSports"
-   ]
-  },
-  {
-   "comp": "Euroliga",
-   "ini": 1798567200,
-   "home": "Hapoel Tel-Aviv",
-   "away": "Maccabi Tel-Aviv",
-   "tv": [
-    "Basket.tv"
-   ]
-  },
-  {
-   "comp": "Euroliga",
-   "ini": 1798572600,
-   "home": "Baskonia",
-   "away": "Valencia Basket",
-   "tv": [
-    "Basket.tv"
-   ]
-  },
-  {
-   "comp": "Euroliga",
-   "ini": 1798573500,
-   "home": "Partizan",
-   "away": "Zalgiris Kaunas",
-   "tv": [
-    "Basket.tv"
-   ]
-  },
-  {
-   "comp": "Euroliga",
-   "ini": 1798574400,
-   "home": "Real Madrid",
-   "away": "Dubai BC",
-   "tv": [
-    "Basket.tv"
-   ]
-  },
-  {
    "comp": "LNB",
    "ini": 1798588800,
    "home": "Oberá",
@@ -337,6 +292,51 @@
    "away": "New York Knicks",
    "tv": [
     "NBA TV"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798849800,
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798849800,
+   "home": "Toronto Raptors",
+   "away": "Los Ángeles Clippers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798851600,
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "tv": [
+    "NBA League Pass"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798853400,
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "tv": [
+    "NBA TV"
+   ]
+  },
+  {
+   "comp": "NBA",
+   "ini": 1798857000,
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "tv": [
+    "NBA League Pass"
    ]
   }
  ]
